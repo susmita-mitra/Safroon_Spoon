@@ -140,6 +140,15 @@ try {
   }
   const { error: capErr } = await b.client.from("chef_businesses").select("daily_order_limit").limit(1);
   check("capacity hidden from signed-in non-members", Boolean(capErr), capErr?.code);
+  // Security review finding A: owner ids hidden from signed-in users too (members included).
+  const { error: ownerErrB } = await b.client.from("businesses").select("owner_id").limit(1);
+  const { error: ownerErrA } = await a.client.from("businesses").select("owner_id").eq("id", bizId);
+  check("owner_id hidden from signed-in users (non-member and member)", Boolean(ownerErrB) && Boolean(ownerErrA), `${ownerErrB?.code}/${ownerErrA?.code}`);
+  // Finding C: closure reasons private; dates public.
+  const { error: reasonErr } = await anon.from("business_closures").select("reason").limit(1);
+  const { error: reasonErrAuth } = await b.client.from("business_closures").select("reason").limit(1);
+  const { error: datesErr } = await anon.from("business_closures").select("starts_on, ends_on").limit(1);
+  check("closure reasons private, dates public", Boolean(reasonErr) && Boolean(reasonErrAuth) && !datesErr, `${reasonErr?.code}/${reasonErrAuth?.code}/${datesErr?.message ?? "dates ok"}`);
   const { data: pubCols, error: pubErr } = await anon.from("businesses").select("slug, name, city, time_zone, is_demo").limit(1);
   check("public business columns still readable", !pubErr && Array.isArray(pubCols), pubErr?.message);
   const { data: hits, error: searchErr } = await anon.rpc("search_dishes", { p_query: "biryani" });

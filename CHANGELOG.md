@@ -7,6 +7,9 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 ### Phase 2 · Milestone 2 — discover, search, filters, kitchen & dish pages (2026-12-04)
 
 #### Security
+- **Security review of 0009 (before applying):** also hide `owner_id` from signed-in users (finding A) and make
+  `business_closures.reason` private — kitchen pages show closure dates and the reopening date only (finding C).
+  Capacity columns stay hidden from members too (finding B, accepted; Phase 3 needs a membership-checked function).
 - **Column privacy (0009):** signed-out visitors could read kitchen owner ids and capacity limits (`owner_id`, `daily_order_limit`, `max_per_day`) because grants were table-wide; RLS filters rows, not columns. Public access is now column-scoped; capacity is hidden from all API roles except service.
 
 #### Added

@@ -492,7 +492,8 @@
       "delivery": "Delivery",
       "leadTime": "Usually needs {duration} notice",
       "cuisines": "Cuisines",
-      "uncategorised": "More dishes"
+      "uncategorised": "More dishes",
+      "reopens": "reopens {date}"
     },
     "dish": {
       "illustration": "Illustrated preview — photos coming soon",

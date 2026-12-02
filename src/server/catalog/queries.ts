@@ -214,7 +214,8 @@ export interface KitchenDetail extends Omit<KitchenSummary, "dishCount"> {
   timeZone: string;
   defaultLeadMinutes: number;
   hours: HoursRow[];
-  closures: { startsOn: string; endsOn: string; reason: string | null }[];
+  /** Dates only — closure reasons are private (security review finding C). */
+  closures: { startsOn: string; endsOn: string }[];
 }
 
 const BUSINESS_PUBLIC_COLUMNS =
@@ -244,7 +245,7 @@ export const getKitchen = cache(async (slug: string): Promise<KitchenDetail | nu
     supabase.from("chef_availability").select("weekday, opens_at, closes_at").eq("business_id", b.id),
     supabase
       .from("business_closures")
-      .select("starts_on, ends_on, reason")
+      .select("starts_on, ends_on")
       .eq("business_id", b.id)
       .gte("ends_on", today)
       .order("starts_on")
@@ -267,7 +268,7 @@ export const getKitchen = cache(async (slug: string): Promise<KitchenDetail | nu
     offersDelivery: chef.data?.offers_delivery ?? false,
     defaultLeadMinutes: chef.data?.default_lead_time_minutes ?? 0,
     hours: (hours.data ?? []) as HoursRow[],
-    closures: (closures.data ?? []).map((c) => ({ startsOn: c.starts_on, endsOn: c.ends_on, reason: c.reason })),
+    closures: (closures.data ?? []).map((c) => ({ startsOn: c.starts_on, endsOn: c.ends_on })),
   };
 });
 

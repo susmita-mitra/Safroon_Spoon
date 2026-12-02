@@ -216,3 +216,114 @@ describe("search_dishes — editorial slugs", () => {
     expect(slugs(rows)).toEqual(["shahi-firni", "lamb-mandi"]);
   });
 });
+
+/**
+ * Security review of 0009 (2026-12-04): findings A (owner_id), B (capacity,
+ * accepted limitation) and C (closure reasons). Column grants apply to the
+ * whole role, so private columns are hidden from members and admins too;
+ * internal reads come later via membership/permission-checked functions.
+ */
+describe("security review A/B/C", () => {
+  let owner: string; // owner of the active "ruma-kitchen" fixture kitchen
+  let outsider: string;
+  let platformAdmin: string;
+  let ruma: string;
+
+  beforeAll(async () => {
+    [{ id: owner }] = await t.admin<{ id: string }>(`select id from auth.users where email = 'seed+ruma-kitchen@khaikhai.test'`);
+    [{ id: ruma }] = await t.admin<{ id: string }>(`select id from businesses where slug = 'ruma-kitchen'`);
+    outsider = await t.createUser("outsider-review@example.test");
+    platformAdmin = await t.createUser("admin-review@example.test");
+    await t.admin(`insert into user_roles (user_id, role) values ($1, 'platform_admin')`, [platformAdmin]);
+    await t.admin(`insert into business_closures (business_id, starts_on, ends_on, reason) values ($1, '2026-12-20', '2026-12-22', 'Private medical reason')`, [ruma]);
+  });
+
+  describe("A — owner_id is not readable through the API by any end-user role", () => {
+    it.each([
+      ["anon", () => anon],
+      ["signed-in non-member", () => U(outsider)],
+      ["kitchen owner (member)", () => U(owner)],
+      ["platform admin", () => U(platformAdmin)],
+    ])("%s cannot select owner_id (nor select *)", async (_label, actor) => {
+      await expectDenied(t.as(actor(), `select owner_id from businesses`));
+      await expectDenied(t.as(actor(), `select * from businesses`));
+      await expectDenied(t.as(actor(), `select id from businesses where owner_id is not null`)); // no filtering side channel
+    });
+
+    it("service role still reads owner_id (server-side paths)", async () => {
+      const rows = await t.as<{ owner_id: string }>({ kind: "service" }, `select owner_id from businesses where id = $1`, [ruma]);
+      expect(rows[0].owner_id).toBe(owner);
+    });
+  });
+
+  describe("members keep their legitimate access; tenant isolation intact", () => {
+    it("owner sees their own kitchen's public columns, membership and menu", async () => {
+      expect(await t.as(U(owner), `select slug, status from businesses where id = $1`, [ruma])).toEqual([{ slug: "ruma-kitchen", status: "active" }]);
+      expect((await t.as(U(owner), `select member_role from business_members where business_id = $1`, [ruma]))[0]).toEqual({ member_role: "owner" });
+      expect((await t.as(U(owner), `select id from menu_items where business_id = $1`, [ruma])).length).toBe(5);
+    });
+
+    it("draft-kitchen owner still sees their draft; outsiders and anon do not", async () => {
+      expect((await t.as(U(draftOwner), `select slug from businesses where slug = 'secret-draft-kitchen'`)).length).toBe(1);
+      expect(await t.as(U(outsider), `select slug from businesses where slug = 'secret-draft-kitchen'`)).toEqual([]);
+      expect(await t.as(anon, `select slug from businesses where slug = 'secret-draft-kitchen'`)).toEqual([]);
+      expect(await t.as(U(outsider), `select menu_item_id from menu_item_allergens join menu_items on id = menu_item_id where slug = 'secret-biryani'`)).toEqual([]);
+    });
+
+    it("owner can still edit permitted business fields, not moderation fields", async () => {
+      const ok = await t.as(U(owner), `update businesses set tagline = 'Updated by owner' where id = $1 returning id`, [ruma]);
+      expect(ok).toEqual([{ id: ruma }]);
+      await expectDenied(t.as(U(owner), `update businesses set status = 'suspended' where id = $1`, [ruma]));
+      expect(await t.as(U(outsider), `update businesses set tagline = 'x' where id = $1 returning id`, [ruma])).toEqual([]);
+    });
+  });
+
+  describe("B — capacity (accepted limitation, documented)", () => {
+    it("is hidden from members and admins, readable by the service role", async () => {
+      for (const actor of [U(owner), U(platformAdmin), U(outsider), anon]) {
+        await expectDenied(t.as(actor, `select daily_order_limit from chef_businesses`));
+        await expectDenied(t.as(actor, `select max_per_day from preorder_rules`));
+      }
+      const [svc] = await t.as<{ daily_order_limit: number }>({ kind: "service" }, `select daily_order_limit from chef_businesses where business_id = $1`, [ruma]);
+      expect(svc.daily_order_limit).toBe(25);
+    });
+
+    it("owner can still UPDATE their own daily_order_limit; others cannot", async () => {
+      const r = await t.as(U(owner), `update chef_businesses set daily_order_limit = 30 where business_id = $1 returning business_id`, [ruma]);
+      expect(r).toEqual([{ business_id: ruma }]);
+      const [{ daily_order_limit }] = await t.admin<{ daily_order_limit: number }>(`select daily_order_limit from chef_businesses where business_id = $1`, [ruma]);
+      expect(daily_order_limit).toBe(30);
+      expect(await t.as(U(outsider), `update chef_businesses set daily_order_limit = 1 where business_id = $1 returning business_id`, [ruma])).toEqual([]);
+      await t.admin(`update chef_businesses set daily_order_limit = 25 where business_id = $1`, [ruma]);
+    });
+
+    it("preorder rules were never writable through the API in Phase 2 (unchanged by 0009)", async () => {
+      await expectDenied(t.as(U(owner), `update preorder_rules set max_per_day = 1`));
+    });
+  });
+
+  describe("C — closure reasons are private; dates stay public", () => {
+    it.each([
+      ["anon", () => anon],
+      ["signed-in non-member", () => U(outsider)],
+      ["kitchen owner (member)", () => U(owner)],
+    ])("%s cannot read the reason but can read the dates", async (_label, actor) => {
+      await expectDenied(t.as(actor(), `select reason from business_closures`));
+      await expectDenied(t.as(actor(), `select * from business_closures`));
+      await expectDenied(t.as(actor(), `select id from business_closures where reason ilike '%medical%'`)); // no filtering side channel
+      const dates = await t.as<{ starts_on: string }>(actor(), `select starts_on, ends_on from business_closures where business_id = $1`, [ruma]);
+      expect(dates.length).toBe(1);
+    });
+
+    it("the reason is preserved for internal (service-role) use", async () => {
+      const [r] = await t.as<{ reason: string }>({ kind: "service" }, `select reason from business_closures where business_id = $1`, [ruma]);
+      expect(r.reason).toBe("Private medical reason");
+    });
+
+    it("closures of draft kitchens stay hidden by RLS", async () => {
+      const [{ id: draftBiz }] = await t.admin<{ id: string }>(`select id from businesses where slug = 'secret-draft-kitchen'`);
+      await t.admin(`insert into business_closures (business_id, starts_on, ends_on) values ($1, '2026-12-25', '2026-12-25')`, [draftBiz]);
+      expect(await t.as(anon, `select starts_on from business_closures where business_id = $1`, [draftBiz])).toEqual([]);
+    });
+  });
+});

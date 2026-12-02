@@ -492,7 +492,8 @@
       "delivery": "ডেলিভারি",
       "leadTime": "সাধারণত {duration} আগে জানাতে হয়",
       "cuisines": "রান্নার ধারা",
-      "uncategorised": "আরও পদ"
+      "uncategorised": "আরও পদ",
+      "reopens": "খুলবে {date}"
     },
     "dish": {
       "illustration": "আঁকা প্রিভিউ — ছবি শিগগিরই আসছে",

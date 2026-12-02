@@ -43,6 +43,16 @@ Last updated: 2026-12-02 (Phase 1 — foundation & visual identity).
   tracking, external social publishing, outbound email/SMS — until real credentials and tests exist.
 
 ## Known issues
+- **Private columns are hidden from every end-user role, members included** (migration 0009; column grants apply
+  to a role, not a row): `businesses.owner_id`, `chef_businesses.daily_order_limit`, `preorder_rules.max_per_day`,
+  `business_closures.reason`. Consequences (accepted, security review 2026-12-04, finding B):
+  - Kitchen owners cannot READ their own capacity settings or closure reasons through the API yet. They can still
+    UPDATE `daily_order_limit` (owner-only RLS policy). `preorder_rules` has never been writable by end users in
+    Phase 2 (menus are read-only until the Phase 3 menu editor).
+  - **Phase 3 requirement:** the Chef Dashboard must read these values through a SECURITY DEFINER function that
+    checks `private.is_business_member` — never by re-granting the columns.
+  - **Phase 5 requirement:** admin access to owner information must go through a permission-checked function
+    (`admin.users.manage`), likewise.
 - **Dish images are illustrations.** No image storage yet (uploads arrive with the Phase 3 menu editor); dish pages
   say "Illustrated preview — photos coming soon".
 - **"Popular" dishes need real orders** (Milestone 4); /discover shows an honest note instead of a ranking.

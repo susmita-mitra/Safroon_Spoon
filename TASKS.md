@@ -135,7 +135,10 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 - [x] /chefs directory (name/city search, cuisine filter) · /chefs/[slug] (public details, Mon–Sun hours in kitchen time zone, closures, menu by course) · /food/[slug] (variants, portion, min order, prep, fulfilment, ingredients, allergens + warning, declared dietary, cutoff/lead/weekday rules, earliest slot in kitchen time zone)
 - [x] Loading skeletons; 404 for unknown slugs; Sample labelling; bilingual UI
 - [x] Tests: 22 DB (privacy, search, filters, facets, kitchens, slugs) · 23 unit (params, formatting) · Playwright spec (17 tests) + 4 axe pages — **e2e pending migration 0009 on live**
+- [x] Security review of 0009 (2026-12-04): A owner_id now hidden from authenticated too · C closure reasons private (public shows dates + reopening) · B capacity hidden from members = accepted, documented · 16 regression tests (6 fail on the pre-review 0009)
 - [ ] **Owner:** apply 0009 · **then (with approval):** `db:seed` (sets featured dishes) · run e2e + axe + visual check
+- [ ] **Phase 3 prerequisite:** membership-checked SECURITY DEFINER read for owners' capacity + closure reasons (do NOT re-grant columns)
+- [ ] **Phase 5 prerequisite:** permission-checked admin function for owner information
 - [~] "Popular" dishes: needs real order data (Milestone 4); page shows an honest note instead
 - [ ] Rating filter (reviews, 0012) · distance filter (maps, Phase 3) · dish photos (Storage uploads, Phase 3)
 

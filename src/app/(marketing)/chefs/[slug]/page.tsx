@@ -12,6 +12,9 @@ import { getFacets, getKitchen, searchDishes, type DishSummary } from "@/server/
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
+/** "2026-12-09" → "2026-12-10" (calendar date, no time zone involved). */
+const nextDay = (isoDate: string) => new Date(Date.parse(`${isoDate}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+
 export async function generateMetadata({ params }: PageProps<"/chefs/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const k = SLUG.test(slug) ? await getKitchen(slug) : null;
@@ -146,7 +149,7 @@ export default async function KitchenPage({ params }: PageProps<"/chefs/[slug]">
                   {kitchen.closures.map((c) => (
                     <li key={`${c.startsOn}-${c.endsOn}`}>
                       {c.startsOn === c.endsOn ? date(c.startsOn) : t("kitchen.closureRange", { from: date(c.startsOn), to: date(c.endsOn) })}
-                      {c.reason ? ` — ${c.reason}` : ""}
+                      <span className="text-muted-foreground"> · {t("kitchen.reopens", { date: date(nextDay(c.endsOn)) })}</span>
                     </li>
                   ))}
                 </ul>

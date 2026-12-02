@@ -12,20 +12,37 @@
 -- 3. Editorial "featured" list is configuration data (platform_settings).
 
 -- ---------------------------------------------------------------- 1. column privacy
-revoke select on public.businesses from anon;
+-- Column grants apply to a ROLE, not a row, so a private column is hidden
+-- from every anon/authenticated caller (members and admins included).
+-- Legitimate internal reads go through SECURITY DEFINER functions that check
+-- membership/permission (Phase 3 chef dashboard, Phase 5 admin tools).
+-- RLS policies and membership checks never read these columns.
+
+-- Security review finding A: authenticated users could read owner ids too.
+revoke select on public.businesses from anon, authenticated;
 grant select (id, kind, slug, name, tagline, description, story, city, country_code, currency,
   time_zone, status, accepting_orders, temporarily_closed, is_demo, created_at, updated_at, deleted_at)
-  on public.businesses to anon;                      -- not: owner_id
+  on public.businesses to anon, authenticated;       -- not: owner_id (admin access: Phase 5 function)
 
 revoke select on public.chef_businesses from anon, authenticated;
 grant select (business_id, cuisine_tags, offers_pickup, offers_delivery, default_lead_time_minutes, updated_at)
   on public.chef_businesses to anon, authenticated;  -- not: daily_order_limit (capacity)
+-- Owners keep UPDATE on chef_businesses (0005 grant + owner-only RLS policy),
+-- so they can still change daily_order_limit; reading it back is Phase 3.
 
 revoke select on public.preorder_rules from anon, authenticated;
 grant select (menu_item_id, lead_time_minutes, cutoff_time, cutoff_days_before, allowed_weekdays, updated_at)
   on public.preorder_rules to anon, authenticated;   -- not: max_per_day (capacity)
--- service_role keeps full access (0005/0007). Capacity for the owner's own
--- dashboard (Phase 3) will be served by a member-checked function.
+
+-- Security review finding C: closure reasons are free text a chef writes and
+-- may be personal (e.g. health, family). Public sees dates only.
+revoke select on public.business_closures from anon, authenticated;
+grant select (id, business_id, starts_on, ends_on, created_at)
+  on public.business_closures to anon, authenticated; -- not: reason
+
+-- service_role keeps full access to every column (0005/0007).
+-- Phase 3: the chef dashboard MUST read daily_order_limit, max_per_day and
+-- closure reasons through a membership-checked SECURITY DEFINER function.
 
 -- ---------------------------------------------------------------- 2. featured config
 insert into public.platform_settings (key, value, description, is_public) values
