@@ -50,6 +50,10 @@ notifications, AI · honest labelling of simulated/synthetic/estimated data.
 | ADR-006 | PostgreSQL full-text + trigram retrieval as RAG baseline; pgvector optional | Free tier friendly, no embedding cost, tenant filters stay in SQL/RLS. | Retrieval quality insufficient |
 | ADR-007 | Demo = isolated synthetic tenant(s) flagged `is_demo`, anonymous sign-in per visitor, admin demo is a read-mostly sandbox with no real privileges | Public judge access without exposing real data or privileged mutations. | — |
 | ADR-008 | One vendor per checkout | Simplifies fulfilment and transaction boundaries (spec §7). | Multi-vendor carts requested |
+| ADR-009 | `businesses` is the single tenant root; `chef_businesses` / `caterer_businesses` are 1:1 detail tables | Every tenant-owned table gets one real FK (`business_id`) usable by RLS and indexes, instead of an unenforceable polymorphic reference. | — |
+| ADR-010 | Authorization denials inside SQL functions are audited and **returned** (`{ok:false}`), not raised | A raised exception rolls back the transaction, silently discarding the denial's audit row (found by the RLS test suite). Validation errors still raise. | — |
+| ADR-011 | DB tests run on PGlite (Postgres WASM) with a minimal Supabase shim | No Docker on the dev machine; tests our SQL/RLS in `npm test`. Live checks (`db:verify-live`) cover the real Supabase stack. | Docker available → add `supabase start` CI job |
+| ADR-012 | Locale switcher is a `<form>` posting to a Server Action | Works before hydration and without JS (progressive enhancement); hydration-time clicks were being lost on heavy pages. | — |
 
 ## 3. Technology stack (verified versions, 2026-12-02)
 
@@ -96,7 +100,7 @@ Peer-dependency check performed against npm registry metadata; one conflict foun
 └── src/
     ├── app/
     │   ├── (marketing)/             public pages: /, /discover, /chefs, /food, /catering, …   [P1–P2]
-    │   ├── (auth)/                  /login /register /forgot-password /onboarding              [P1]
+    │   ├── (auth)/                  /login /register /forgot-password /reset-password /onboarding [built P1]
     │   ├── app/                     /app/* role-aware workspace (public entry point)          [P3]
     │   ├── admin/                   /admin/* (sanitised demo view; mutations protected)        [P5]
     │   ├── (governance)/            /prompt /docs /presentation /pitchdeck /architecture /data /security /audit [P6]
@@ -105,11 +109,11 @@ Peer-dependency check performed against npm registry metadata; one conflict foun
     │   └── design-system/           token reference page                                       [built]
     ├── components/
     │   ├── ui/                      shadcn primitives                                          [built]
-    │   ├── brand/                   Wordmark, Logo, AppIcon                                    [P1]
-    │   ├── layout/                  SiteHeader, SiteFooter, AppShell, LocaleSwitcher           [P1]
-    │   ├── motion/                  MotionProvider, Reveal, SmoothScroll (Lenis+ScrollTrigger)  [P1]
-    │   ├── three/                   HeroScene (lazy, client-only)                              [P1]
-    │   └── marketing/               homepage sections                                          [P1]
+    │   ├── brand/                   LogoMark, Wordmark                                         [built P1]
+    │   ├── layout/                  SiteHeader, SiteFooter, LocaleSwitcher, RoutePlaceholder   [built P1]
+    │   ├── motion/                  MotionProvider, Reveal, SplitHeadline, SmoothScroll, Lottie [built P1]
+    │   ├── three/                   HeroScene + HeroVisual + HeroPoster                       [built P1]
+    │   └── marketing/               homepage sections                                          [built P1]
     ├── features/<domain>/           domain UI + server actions (marketplace, cart, orders, menu, catering,
     │                                pricing, compliance, marketing, analytics, admin, demo)
     ├── server/<domain>/             server-only services: business rules, transactions, adapters
@@ -141,8 +145,8 @@ Peer-dependency check performed against npm registry metadata; one conflict foun
 
 | Domain | Tables |
 |---|---|
-| Identity & roles | `profiles`, `user_roles`, ＋`role_permissions` (super-admin editable matrix) |
-| Businesses | `chef_businesses`, `caterer_businesses`, ＋`business_members` (owner/staff, tenant membership) |
+| Identity & roles **[built P1]** | `profiles`, `user_roles`, ＋`role_permissions` (super-admin editable matrix) |
+| Businesses **[built P1]** | ＋`businesses` (tenant root, ADR-009), `chef_businesses`, `caterer_businesses`, ＋`business_members` |
 | Compliance | `verification_documents`, `compliance_requirements` (jurisdiction, source, source_date), `compliance_records`, ＋`compliance_status_history` |
 | Menu | `menu_categories`, `menu_items`, `menu_variants`, `ingredients`, `allergens`, ＋`menu_item_ingredients`, ＋`menu_item_allergens`, ＋`cuisines` (configurable categories) |
 | Availability | `chef_availability`, `preorder_rules`, `inventory_records`, ＋`daily_capacity` |
@@ -153,7 +157,7 @@ Peer-dependency check performed against npm registry metadata; one conflict foun
 | Engagement | `conversations`, `messages`, `notifications`, ＋`notification_preferences` |
 | AI | `ai_conversations`, ＋`ai_messages`, `ai_agent_runs`, `business_knowledge`, ＋`ai_memory_items`, ＋`ai_consents`, ＋`ai_usage_counters`, ＋`ai_approval_requests`, `marketing_content`, `pricing_calculations` |
 | Automation | `automation_jobs`, `automation_executions` (unique (job_id, scheduled_for) → no duplicates) |
-| Governance | `audit_logs` (append-only), `platform_settings` (fees, commission, regions, feature flags) |
+| Governance **[built P1]** | `audit_logs` (append-only, hash chain), `platform_settings` (fees, commission, regions, feature flags) |
 
 ### 5.3 Critical-path integrity
 - **Place order** = one SQL function (`place_order(cart_id, idempotency_key, …)`) in a transaction:

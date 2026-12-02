@@ -1,17 +1,24 @@
 # Known Limitations
 
 Honest list of what is missing, simulated, or constrained. Updated at every phase end.
-Last updated: 2026-12-02 (Phase 0 — foundation).
+Last updated: 2026-12-02 (Phase 1 — foundation & visual identity).
 
 ## Product scope (current state)
-- Only the foundation exists. **No marketplace, ordering, catering, dashboards, AI, admin, demo or
-  documentation routes are implemented yet.** `/` is a temporary foundation page.
-- No brand logo/icon assets yet (favicon is the Next.js default) — Phase 1.
+- Built: brand, cinematic homepage, auth (register/login/reset/onboarding), roles & tenancy schema, audit log.
+- **Not built yet:** marketplace (discover, storefronts, cart, orders), dashboards, catering, pricing, compliance,
+  AI, admin, demos, competition docs routes. Their nav targets show an honest "being built" placeholder.
+- Homepage chef cards are **labelled sample profiles**; the reviews area is an empty state (no fake testimonials).
+- **No food photography yet**: needs licensed images (official Unsplash API key or owner-supplied). Original
+  illustration + 3D are used meanwhile.
 
 ## Infrastructure blockers
-- **No Supabase project connected.** Docker is not installed on the dev machine, so the local
-  Supabase stack (`supabase start`) cannot run. Database work in Phase 1 needs a free hosted Supabase
-  project (URL + publishable key + secret key) supplied by the project owner.
+- **Hosted Supabase connected, migrations NOT yet applied.** API keys cannot run DDL; the owner will paste
+  `supabase/combined/apply.sql` in the SQL Editor. Until then onboarding/roles fail on the live project.
+- Supabase Auth **redirect URLs** must include `http://localhost:3000/auth/callback` (and the production URL later)
+  or email confirmation/reset links will be rejected.
+- Supabase's built-in email sender is heavily rate-limited on the free tier; real sign-up volume needs custom SMTP.
+- **The Supabase secret key was shared in chat** — rotate it after Phase 1 (Settings → API Keys).
+- Docker absent → no local Supabase; SQL/RLS verified on PGlite (ADR-011), which shims Supabase roles/auth only.
 - **No Gemini API key.** All AI features will be built with deterministic fallbacks; Gemini paths
   can only be verified once a key is provided.
 - **Cloudflare deployment not attempted.** No Cloudflare account/credentials configured. OpenNext
@@ -29,8 +36,17 @@ Last updated: 2026-12-02 (Phase 0 — foundation).
 - Payments (bKash / Nagad / generic provider are adapter interfaces only), payouts, courier
   tracking, external social publishing, outbound email/SMS — until real credentials and tests exist.
 
+## Known issues
+- Desktop: after web fonts load, SplitText re-split + ScrollTrigger refresh shift content below the pinned story
+  (off-screen). Harmless for users; may affect CLS measurements — measure in Phase 7.
+- Headless/CPU-only environments render the 3D hero in software WebGL (slow first frame; the poster covers it).
+- `npm audit`: 7 advisories in `ws` via wrangler/miniflare (dev-only tooling). The suggested fix downgrades
+  wrangler to v3 (breaks OpenNext); tracking upstream.
+- `THREE.Clock` deprecation warning originates inside @react-three/fiber (upstream).
+- Auth session refresh happens only in Server Actions / Route Handlers (no proxy.ts, ADR-002).
+
 ## Verification gaps
-- No automated accessibility scan yet (axe planned in Phase 1).
+- axe covers 7 key pages; manual screen-reader (NVDA/VoiceOver) review not yet done.
 - No Lighthouse / Core Web Vitals measurements yet.
 - Free-tier limits (Supabase, Gemini, Cloudflare Workers) have not been re-verified; must be checked
   against provider docs immediately before deployment.

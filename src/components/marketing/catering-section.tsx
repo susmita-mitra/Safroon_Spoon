@@ -1,0 +1,57 @@
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Container, Eyebrow } from "@/components/layout/container";
+import { Reveal } from "@/components/motion/reveal";
+import { SplitHeadline } from "@/components/motion/split-headline";
+import { PlateArt } from "./plate-art";
+
+/** §3.3 item 10 — catering promotion. */
+export async function CateringSection() {
+  const t = await getTranslations("home.catering");
+  const events = t.raw("events") as string[];
+  return (
+    <section aria-labelledby="catering-title" className="relative overflow-hidden bg-surface-inverse py-24 text-surface-inverse-foreground lg:py-32">
+      <div aria-hidden className="absolute -right-24 -bottom-24 size-[28rem] opacity-90 lg:-right-10 lg:size-[36rem]">
+        <PlateArt seed="catering-feast" palette={["#c45e39", "#ebb353", "#799673"]} className="size-full" />
+      </div>
+      <Container className="relative">
+        <div className="max-w-2xl">
+          <Eyebrow className="text-highlight">{t("eyebrow")}</Eyebrow>
+          <SplitHeadline id="catering-title" className="mt-4 font-display text-display-xl">
+            {t("title")}
+          </SplitHeadline>
+          <Reveal className="mt-6 space-y-8">
+            <p data-reveal className="text-lg text-surface-inverse-foreground/80">
+              {t("body")}
+            </p>
+            <ul data-reveal className="flex flex-wrap gap-2" aria-label={t("eyebrow")}>
+              {events.map((e) => (
+                <li key={e} className="rounded-full border border-white/20 px-4 py-2 text-sm">
+                  {e}
+                </li>
+              ))}
+            </ul>
+            <div data-reveal className="flex flex-wrap gap-3">
+              <Button asChild size="lg" className="h-12 rounded-full bg-highlight px-6 text-base text-highlight-foreground hover:bg-highlight/90">
+                <Link href="/catering/request">
+                  {t("cta")}
+                  <ArrowRight data-icon="inline-end" />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="ghost"
+                className="h-12 rounded-full px-6 text-base text-surface-inverse-foreground hover:bg-white/10 hover:text-surface-inverse-foreground"
+              >
+                <Link href="/catering">{t("secondary")}</Link>
+              </Button>
+            </div>
+          </Reveal>
+        </div>
+      </Container>
+    </section>
+  );
+}

@@ -4,6 +4,36 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Phase 1 — Foundation & visual identity (2026-12-02)
+
+#### Added
+- Brand: `LogoMark` (steaming handi, pure SVG), `Wordmark`, favicon / `apple-icon` / manifest / OG image, logo & social SVGs in `public/brand/`.
+- Layout: `SiteHeader` (active nav pill, scroll surface, Radix mobile drawer), `SiteFooter`, skip link, `(marketing)` / `(auth)` route groups, branded 404 & error boundary, honest `RoutePlaceholder` pages for Phase 2–3 routes.
+- Motion: GSAP registration module, `Reveal`, `SplitHeadline` (word-split, autoSplit), Lenis `SmoothScroll` on the GSAP ticker, `MotionProvider`, Lottie wrapper + success animation, capability → quality tiers.
+- 3D: procedural floating-ingredients R3F scene (lazy chunk, poster-first, pauses off-screen) + illustrated static twin.
+- Homepage: all 15 §3.3 elements incl. pinned scroll story, cultural collections, labelled sample chefs, craving discovery, catering, how-it-works tabs, trust + honest reviews empty state, chef invite, final CTA.
+- Database: 4 migrations (identity, roles, permissions mirror, businesses tenant root, membership, onboarding, role admin, append-only hash-chained audit log, platform settings). PGlite harness + 23 RLS/security tests.
+- Auth: login, register, forgot/reset password, onboarding, email callback (PKCE + token_hash), session helpers (`getClaims`), sign-out, auditing, open-redirect guard, no account enumeration.
+- `/app` public entry showing real roles & businesses.
+- Tooling: `db:combine` (transactional SQL for the SQL Editor), `db:verify-live`, axe-core a11y suite, i18n parity test, cn-merge test.
+- Docs: `docs/DATABASE.md`; ADR-009…012.
+
+#### Fixed (found during verification)
+- **Audit denials were silently lost**: raising after writing an audit row rolled the row back. Denials now return `{ok:false}` (ADR-010).
+- **`cn()` dropped custom font sizes** (`text-display-*` treated as a colour and merged away) → configured `createCn`; all components import `@/lib/utils`.
+- Tailwind v4 generated nothing for `duration-fast/base/slow/cinematic` → registered via `@utility`.
+- Hydration mismatches: header entrance (server/client reduced-motion branch) and float drift in `PlateArt`.
+- SplitText line masks clipped descenders; negative tracking collapsed word gaps.
+- WCAG: story chapter dimming (opacity → AA colour), avatar initials contrast, logo link label-in-name, inactive tab contrast.
+- Locale switch lost when clicked before hydration → progressive-enhancement form.
+- Settings-key constraint rejected digits (`i18n.locales`).
+
+#### Verification (actually executed, 2026-12-02)
+- typecheck ✔ · lint ✔ (0 problems) · unit+DB 66/66 ✔ · contrast 40/40 ✔ · production build ✔ (24 routes)
+- Playwright 110 passed / 7 skipped-by-design (desktop, mobile, reduced-motion), incl. axe WCAG 2.2 AA: 0 serious/critical
+- Combined migration SQL applies cleanly in one transaction (PGlite)
+- **Not yet executed:** migrations on the hosted project, live RLS checks, live sign-up/confirm/onboarding, Lighthouse.
+
 ### Phase 0 — Repository foundation (2026-12-02)
 
 #### Added

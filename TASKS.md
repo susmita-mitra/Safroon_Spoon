@@ -2,11 +2,11 @@
 
 Status: `[x]` done & verified · `[~]` in progress / partial · `[ ]` not started · `[!]` blocked (reason given)
 Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
-**Current gate:** Phase 0 complete. **Phase 1 awaiting go-ahead. Phase 2 must not start until the user explicitly instructs.**
+**Current gate:** Phase 1 code complete and verified locally; **hosted DB apply + live verification pending (owner action)**. **Phase 2 must not start until the user explicitly instructs.**
 
 ---
 
-## Phase 0 — Repository foundation  ✅
+## Phase 0 — Repository foundation  ✅ (commit af4e3fa)
 
 - [x] Inspect empty repository & toolchain (Node 22.17, npm 10.9, git 2.50; no Docker)
 - [x] Scaffold Next.js 16.4.6 + React 19.3 + TypeScript strict + Tailwind v4 + ESLint (App Router, `src/`)
@@ -36,77 +36,80 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 
 ---
 
-## Phase 1 — Foundation & visual identity (§2, §3, §4, §16–19, §26)  — detailed checklist
+## Phase 1 — Foundation & visual identity (§2, §3, §4, §16–19, §26)  — 🟡 code complete; live DB verification pending
 
 ### P1-BRAND Brand assets (§2)
-- [ ] SVG wordmark — English "KhaiKhai AI" + Bengali "খাইখাই AI" lockups
-- [ ] Monogram / app icon (maskable, 512/192/180) + favicon.ico/svg
-- [ ] Logo variants: full colour, mono ivory (on forest), mono forest (on ivory)
-- [ ] `manifest.webmanifest`, theme colours, `apple-icon`
-- [ ] OG / social image template (`opengraph-image.tsx`) + social avatar/banner SVGs
-- [ ] Iconography rules (lucide, 1.5px stroke, sizes) documented on /design-system
-- [ ] Image direction: curated, diverse, properly licensed food photography list (Unsplash licence) with alt text; no stereotypical imagery
+- [x] Monogram (steaming handi) as pure SVG paths — `LogoMark` (colour / mono-ivory / mono-forest)
+- [x] Wordmark lockup (Fraunces + saffron "AI" chip, optional Bengali line) — `Wordmark`
+- [x] Favicon `app/icon.svg`, `apple-icon` (180px PNG via ImageResponse), `manifest.webmanifest`
+- [x] Logo files: `public/brand/logo-full.svg`, `logo-full-on-forest.svg`, `logo-mark*.svg`
+- [x] Social: `opengraph-image` (1200×630), `social-avatar.svg`, `social-banner.svg`
+- [x] Original illustration system: generative `PlateArt`, illustrated `HeroPoster`
+- [~] Iconography: lucide used consistently; rules not yet written up on /design-system
+- [!] Food photography — **blocked**: needs licensed images (official Unsplash API key or owner-supplied photos). Unofficial scraping was refused. Layouts use original illustration + 3D meanwhile.
 
 ### P1-LAYOUT Responsive layout & navigation (§21)
-- [ ] `SiteHeader`: logo, public nav (Home, Discover, Chefs, Catering, How It Works, Become a Chef, About, Sign In)
-- [ ] Accessible mobile drawer (focus trap, Esc, aria-expanded, scroll lock)
-- [ ] `LocaleSwitcher` (Server Action → cookie; en/বাংলা) 
-- [ ] `SiteFooter` (rich but restrained; links only to routes that exist or are clearly "coming soon"-free)
-- [ ] Skip-to-content link, landmark structure, visible focus
-- [ ] `(marketing)` route group layout; container/section primitives
-- [ ] Global `loading.tsx`, `error.tsx`, `not-found.tsx` (branded, localised)
+- [x] `SiteHeader` with public nav, active-state pill (Motion), scroll-aware surface
+- [x] Accessible mobile drawer (Radix Dialog: focus trap, Esc, aria) — e2e verified
+- [x] `LocaleSwitcher` — progressive-enhancement `<form>` + Server Action (works pre-hydration / no-JS)
+- [x] `SiteFooter`; skip link; landmarks; visible focus
+- [x] Route groups `(marketing)` and `(auth)`; `Container` / `Eyebrow` primitives
+- [x] Branded `not-found` and `error` boundaries (localised)
+- [x] Honest placeholders for Phase 2–3 routes so no nav link 404s (`RoutePlaceholder`)
 
 ### P1-MOTION Animation foundation (§3.1–3.2, §3.5)
-- [ ] Install verify: GSAP ScrollTrigger registration module (`useGSAP`, scoped contexts, cleanup)
-- [ ] `MotionProvider` (`MotionConfig reducedMotion="user"`) + shared presets
-- [ ] `SmoothScroll` — Lenis on marketing routes only, driven by `gsap.ticker`, `ScrollTrigger.update` sync; off for reduced motion & touch-first where appropriate
-- [ ] `Reveal`/`StaggerText` primitives (GSAP-owned) and `InteractiveCard` (Motion-owned)
-- [ ] Lottie player wrapper (lazy) + 1 brand loading/success animation (self-authored JSON)
-- [ ] Device capability detection (WebGL, `hardwareConcurrency`, `saveData`, reduced motion) → quality tier
+- [x] Single GSAP registration module (ScrollTrigger, SplitText, useGSAP) + shared matchMedia conditions
+- [x] `MotionProvider` (`reducedMotion="user"`)
+- [x] `SmoothScroll` — Lenis on GSAP ticker, synced ScrollTrigger; off for reduced motion & coarse pointers
+- [x] `Reveal` (GSAP), `SplitHeadline` (GSAP SplitText, word-split to protect Bengali conjuncts, autoSplit on font load), `InteractiveCard` (Motion)
+- [x] Lottie wrapper (lazy light build) + self-authored success-check animation (used in onboarding)
+- [x] Capability detection → quality tier (`high` / `low` / `static`), unit-tested
+- [x] Named duration utilities registered (`@utility duration-*`) — Tailwind v4 silently ignored them before
 
 ### P1-3D Three.js hero (§3.1, §3.5)
-- [ ] `HeroScene` with R3F + drei: stylised floating ingredients (procedural/low-poly, instanced), warm lighting
-- [ ] Lazy `next/dynamic({ ssr:false })`, Suspense poster fallback, DPR clamp, pause when off-screen/tab hidden
-- [ ] Pointer parallax (Motion-free; inside canvas only), reduced-motion → static frame
-- [ ] Single WebGL context; dispose on unmount; verify no context leak on navigation
+- [x] Procedural ingredients (chilli, tomato, star anise, cinnamon, curry leaves, cardamom, instanced lentils); no textures/network assets
+- [x] Lazy chunk (`next/dynamic`, ssr:false); poster-first crossfade on first frame; DPR clamp; pauses off-screen & in hidden tabs
+- [x] Pointer parallax inside canvas (high tier); reduced motion / no WebGL / Save-Data → static poster, zero canvases (e2e verified)
+- [x] Desktop edge fade (mask) so objects dissolve instead of being clipped
 
-### P1-HOME Cinematic homepage (§3.3) — 15 sections
-- [ ] 1 Full-screen hero  · 2 Brand presentation · 3 Food photography + 3D scene · 4 Animated headline/subtext
-- [ ] 5 CTAs: Discover food / Become a chef (both route to real pages)
-- [ ] 6 Floating ingredients · 7 Scroll-triggered storytelling (pinned, GSAP)
-- [ ] 8 Featured chefs & cultural collections (sample content labelled until P2 data)
-- [ ] 9 Interactive food discovery (cuisine chips → /discover?cuisine=…)
-- [ ] 10 Catering promotion · 11 How-it-works storytelling
-- [ ] 12 Trust & reviews — **no fabricated reviews**; shows trust principles until verified reviews exist
-- [ ] 13 Chef onboarding invitation · 14 Final conversion section · 15 Footer
-- [ ] Mobile variants (no pinning on small screens), reduced-motion static variants
-- [ ] Visual verification: screenshots 360/768/1440 + reduced motion; no horizontal overflow; LCP image priority
+### P1-HOME Cinematic homepage (§3.3)
+- [x] 1–6 Hero: full-screen, brand, 3D + illustration, SplitText headline, Bengali tagline, CTAs, floating ingredients, scroll parallax
+- [x] 7 Pinned scroll story (desktop), stacked list elsewhere; AA-compliant colour dimming
+- [x] 8 Cultural collections (scroll-snap) + 4 **labelled sample** chef profiles
+- [x] 9 Interactive craving discovery (radiogroup → deep link to /discover)
+- [x] 10 Catering promotion · 11 How-it-works tabs · 12 Trust pillars + honest verified-reviews empty state
+- [x] 13 Chef invitation · 14 Final conversion · 15 Footer
+- [x] Visual verification at 1440×900, 390×844 and reduced motion (screenshots reviewed); no overflow; no console/hydration errors
 
-### P1-DB Supabase integration & initial migrations (§18, §19)
-- [!] Hosted Supabase project — **needs user**: free project URL + publishable key + secret key (no Docker locally)
-- [ ] `0001_extensions_helpers.sql`: pgcrypto, pg_trgm, citext, `set_updated_at()` trigger, enums
-- [ ] `0002_identity.sql`: `profiles`, `user_roles`, `role_permissions`; `auth_has_role()`, `auth_has_permission()`; signup trigger creates profile + customer role
-- [ ] `0003_businesses.sql`: `chef_businesses`, `caterer_businesses`, `business_members`; `auth_is_business_member()`
-- [ ] `0004_governance.sql`: `audit_logs` (append-only, hash chain, insert via SECURITY DEFINER), `platform_settings`
-- [ ] RLS enabled + policies on all above; role assignment only via super-admin function
-- [ ] Generated types → `src/lib/supabase/database.types.ts`
-- [ ] RLS test suite (anon / customer / chef A / chef B / admin) runnable against any Supabase instance
+### P1-DB Supabase integration & migrations (§18, §19)
+- [x] Hosted project connected (`.env.local`, gitignored); Auth reachable
+- [x] `0001_foundation`: `private` schema, `app_role` enum, `set_updated_at`, `slugify`
+- [x] `0002_identity`: `profiles`, `user_roles`, `role_permissions`; `has_role/has_permission/is_admin`; signup trigger; RLS + column grants
+- [x] `0003_governance`: append-only hash-chained `audit_logs`, `log_auth_event` (allowlist), `log_system_event` (service only), `verify_audit_chain`, `platform_settings` (+ audited updates, region catalog)
+- [x] `0004_businesses`: `businesses` tenant root (ADR-009), chef/caterer details, `business_members`, `complete_onboarding`, `assign_role`/`revoke_role`
+- [x] 23 RLS/security tests on PGlite (escalation, tenant isolation, column guards, audit append-only + tamper detection, settings visibility)
+- [x] `role_permissions` ↔ `roles.ts` drift test
+- [x] Combined transactional SQL for the SQL Editor (`npm run db:combine`) — verified to apply cleanly
+- [!] **Apply to hosted project — waiting on owner** (chose to paste SQL in the SQL Editor)
+- [ ] Live verification `npm run db:verify-live` (script ready; runs after apply)
+- [ ] Generated TS types (`db:types` needs CLI access; will hand-maintain or generate once linked)
 
-### P1-AUTH Authentication foundation & role architecture (§4)
-- [ ] `/login`, `/register`, `/forgot-password` (+ reset callback route), `/onboarding`
-- [ ] RHF + Zod forms, localised validation, loading/error/success states
-- [ ] Onboarding: choose Customer / Home Chef / Caterer → profile, role, business shell
-- [ ] `getSession()`, `requireUser()`, `requirePermission()` server helpers; sign-out action
-- [ ] Session refresh strategy without proxy (ADR-002) verified
-- [ ] Audit events: sign-up, sign-in, sign-out, role assignment, onboarding completion
-- [ ] Graceful "Supabase not configured" state (no fake success)
+### P1-AUTH Authentication & roles (§4)
+- [x] /login, /register, /forgot-password, /reset-password, /onboarding (+ /auth/callback: PKCE code & token_hash)
+- [x] RHF + Zod (shared schemas, i18n message keys), server re-validation, accessible fields & alerts
+- [x] No account enumeration (sign-up/reset return the same response); open-redirect guard on `next`
+- [x] `getSession` (JWT verified via `getClaims`), `requireUser`, `requirePermission`; sign-out action
+- [x] Onboarding: customer / home chef / caterer → profile, role, business shell; admin roles impossible
+- [x] Audit: sign-in (success; failures with pseudonymous email fingerprint), sign-up, reset, sign-out, onboarding, business creation, role changes
+- [x] Honest "not configured" state; `/app` public entry showing real roles & businesses
+- [ ] End-to-end sign-up → confirm → onboarding against the live project (after DB apply + redirect URL config)
 
 ### P1-QA Verification
-- [ ] Unit: auth helpers, permission guards, locale action, capability detection
-- [ ] E2E: nav (desktop + mobile drawer), locale switch, homepage CTAs, reduced-motion, auth forms
-- [ ] Accessibility: `@axe-core/playwright` on /, /login, /register — zero serious/critical issues
-- [ ] Performance sanity: JS on `/` excluding lazy 3D chunk; 3D chunk lazy; Lighthouse run recorded
-- [ ] Update TASKS / CHANGELOG / KNOWN_LIMITATIONS; git checkpoint
+- [x] Unit + DB: 66 tests (money, roles, env, schemas, redirect guard, capability, color contrast, cn merge, i18n parity, SQL drift, RLS)
+- [x] E2E: 110 passed / 7 intentionally skipped (desktop, mobile, reduced-motion)
+- [x] axe-core WCAG 2.2 AA: 0 serious/critical on /, /login, /register, /forgot-password, /app, /discover, /design-system (3 projects)
+- [x] Contrast tokens 40/40; production build ✔
+- [~] Performance: 3D isolated in a lazy chunk and verified; Lighthouse/CWV measurement deferred to Phase 7
 
 ---
 

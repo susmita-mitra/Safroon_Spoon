@@ -13,7 +13,8 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["src/**/*.test.{ts,tsx}", "tests/unit/**/*.test.{ts,tsx}"],
+    include: ["src/**/*.test.{ts,tsx}", "tests/unit/**/*.test.{ts,tsx}", "tests/db/**/*.test.ts"],
+    testTimeout: 30_000,
     setupFiles: ["./tests/setup.ts"],
     coverage: { provider: "v8", include: ["src/lib/**", "src/server/**", "src/ai/**"] },
   },

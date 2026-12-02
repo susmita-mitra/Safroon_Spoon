@@ -1,0 +1,43 @@
+# Database guide
+
+## Layout
+- `supabase/migrations/<timestamp>_<name>.sql` — ordered, forward-only migrations (source of truth).
+- `tests/db/` — PGlite (Postgres-in-WASM) harness + RLS/security tests. Runs in `npm test`, no Docker.
+- `scripts/build-combined-migration.mjs` → `supabase/combined/apply.sql` (gitignored) for the SQL Editor.
+- `scripts/verify-live-db.mjs` — end-to-end checks against the hosted project.
+
+## Applying migrations to the hosted project
+
+**Option A — SQL Editor (no CLI credentials needed)**
+1. `npm run db:combine` (optionally `-- --from 20261202000005` to include only newer migrations)
+2. Supabase Dashboard → SQL Editor → paste `supabase/combined/apply.sql` → Run.
+   It runs in one transaction and records versions in `supabase_migrations.schema_migrations`,
+   so the Supabase CLI later treats them as applied.
+3. `npm run db:verify-live` — creates two throwaway confirmed users, verifies RLS, onboarding,
+   tenant isolation and the audit chain through the real API, then deletes them.
+
+**Option B — CLI**: `npx supabase db push --db-url "<connection string>"`.
+
+## Security model in SQL (summary)
+- RLS is enabled on every table; API roles get **no** direct INSERT/DELETE on identity, roles,
+  businesses or audit tables. Writes go through `SECURITY DEFINER` functions that validate the
+  caller (`auth.uid()`), pin `search_path = ''`, and write audit entries.
+- Column-level `GRANT UPDATE (...)` limits what owners may edit (e.g. not `status`, `is_demo`).
+- Authorization **denials** inside functions are audited and returned as `{ok:false}` rather than
+  raised: raising would roll back the transaction and discard the denial's audit row (ADR-010).
+- `audit_logs` is append-only (trigger blocks UPDATE/DELETE/TRUNCATE for every role) and
+  hash-chained; `verify_audit_chain()` returns the first tampered row id or `null`.
+- Bootstrapping the first `super_admin` is deliberately impossible from the app. Do it once in the
+  SQL Editor: `insert into public.user_roles (user_id, role) values ('<uuid>', 'super_admin');`
+
+## Tables (Phase 1)
+| Table | Purpose |
+|---|---|
+| `profiles` | Private per-user profile (1:1 `auth.users`) |
+| `user_roles` | Role assignments (customer baseline on signup) |
+| `role_permissions` | DB mirror of `src/lib/auth/roles.ts` (drift test) |
+| `businesses` | Tenant root for chefs & caterers (ADR-009) |
+| `chef_businesses` / `caterer_businesses` | 1:1 kind-specific details |
+| `business_members` | Owner/staff membership → tenant isolation |
+| `audit_logs` | Append-only, hash-chained audit trail |
+| `platform_settings` | Configurable regions, fees, flags (public/private) |

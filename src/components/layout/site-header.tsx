@@ -1,0 +1,176 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
+import { Menu, LayoutDashboard, LogOut } from "lucide-react";
+import { Wordmark } from "@/components/brand/wordmark";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { PUBLIC_NAV } from "@/config/site";
+import { signOutAction } from "@/features/auth/actions";
+import { cn } from "@/lib/utils";
+import { LocaleSwitcher } from "./locale-switcher";
+
+export interface HeaderUser {
+  displayName: string;
+}
+
+function isActive(pathname: string, href: string) {
+  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+}
+
+export function SiteHeader({ user }: { user: HeaderUser | null }) {
+  const t = useTranslations();
+  const pathname = usePathname();
+  const { scrollY } = useScroll();
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
+
+  return (
+    <header
+      // CSS entrance (not Motion): server markup is always visible, so there is no
+      // hydration mismatch and no invisible header without JS / with reduced motion.
+      className={cn(
+        "fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,backdrop-filter] duration-300 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-4 motion-safe:duration-500",
+        scrolled
+          ? "bg-background/85 shadow-soft backdrop-blur-md supports-[backdrop-filter]:bg-background/70"
+          : "bg-transparent",
+      )}
+    >
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
+        <Link href="/" className="rounded-lg">
+          <Wordmark size="sm" />
+          <span className="sr-only"> — {t("nav.home")}</span>
+        </Link>
+
+        <nav aria-label={t("nav.primary")} className="hidden lg:block">
+          <ul className="flex items-center gap-1">
+            {PUBLIC_NAV.filter((i) => i.key !== "home").map((item) => {
+              const active = isActive(pathname, item.href);
+              return (
+                <li key={item.key}>
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "relative rounded-full px-3 py-2 text-sm font-medium transition-colors duration-fast",
+                      active ? "text-primary" : "text-foreground/75 hover:text-foreground",
+                    )}
+                  >
+                    {active ? (
+                      <motion.span
+                        layoutId="nav-active"
+                        className="absolute inset-0 -z-10 rounded-full bg-secondary"
+                        transition={{ type: "spring", stiffness: 400, damping: 34 }}
+                      />
+                    ) : null}
+                    {t(`nav.${item.key}`)}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div className="hidden items-center gap-3 lg:flex">
+          <LocaleSwitcher />
+          {user ? (
+            <>
+              <Button asChild variant="secondary" size="lg" className="rounded-full px-4">
+                <Link href="/app">
+                  <LayoutDashboard data-icon="inline-start" />
+                  {t("nav.dashboard")}
+                </Link>
+              </Button>
+              <form action={signOutAction}>
+                <Button type="submit" variant="ghost" size="lg" className="rounded-full">
+                  <LogOut data-icon="inline-start" />
+                  {t("nav.signOut")}
+                </Button>
+              </form>
+            </>
+          ) : (
+            <Button asChild size="lg" className="rounded-full px-5">
+              <Link href="/login">{t("nav.signIn")}</Link>
+            </Button>
+          )}
+        </div>
+
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon-lg" className="lg:hidden" aria-label={t("nav.openMenu")}>
+              <Menu className="size-5" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="right" className="w-[min(88vw,22rem)] bg-background">
+            <SheetHeader>
+              <SheetTitle>
+                <Wordmark size="sm" showBengali />
+              </SheetTitle>
+              <SheetDescription className="sr-only">{t("nav.primary")}</SheetDescription>
+            </SheetHeader>
+            <nav aria-label={t("nav.primary")} className="px-4">
+              <ul className="space-y-1">
+                {PUBLIC_NAV.map((item) => {
+                  const active = isActive(pathname, item.href);
+                  return (
+                    <li key={item.key}>
+                      <SheetClose asChild>
+                        <Link
+                          href={item.href}
+                          aria-current={active ? "page" : undefined}
+                          className={cn(
+                            "block rounded-xl px-3 py-3 font-display text-xl",
+                            active ? "bg-secondary text-primary" : "text-foreground hover:bg-muted",
+                          )}
+                        >
+                          {t(`nav.${item.key}`)}
+                        </Link>
+                      </SheetClose>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+            <div className="mt-auto space-y-4 p-4">
+              <LocaleSwitcher />
+              {user ? (
+                <div className="flex flex-col gap-2">
+                  <Button asChild size="lg" className="rounded-full">
+                    <Link href="/app" onClick={() => setOpen(false)}>
+                      {t("nav.dashboard")}
+                    </Link>
+                  </Button>
+                  <form action={signOutAction}>
+                    <Button type="submit" variant="outline" size="lg" className="w-full rounded-full">
+                      {t("nav.signOut")}
+                    </Button>
+                  </form>
+                </div>
+              ) : (
+                <Button asChild size="lg" className="w-full rounded-full">
+                  <Link href="/login" onClick={() => setOpen(false)}>
+                    {t("nav.signIn")}
+                  </Link>
+                </Button>
+              )}
+            </div>
+          </SheetContent>
+        </Sheet>
+      </div>
+    </header>
+  );
+}

@@ -1,0 +1,47 @@
+import { getTranslations } from "next-intl/server";
+import { HeroSection } from "@/components/marketing/hero-section";
+import { StorySection } from "@/components/marketing/story-section";
+import { CollectionsSection } from "@/components/marketing/collections-section";
+import { DiscoverySection, type Craving } from "@/components/marketing/discovery-section";
+import { CateringSection } from "@/components/marketing/catering-section";
+import { HowItWorksSection } from "@/components/marketing/how-it-works-section";
+import { TrustSection } from "@/components/marketing/trust-section";
+import { ChefInviteSection } from "@/components/marketing/chef-invite-section";
+import { FinalCtaSection } from "@/components/marketing/final-cta-section";
+import { CRAVINGS, STORY_CHAPTERS } from "@/content/home";
+
+/** Cinematic homepage — the 15 elements of spec §3.3 (footer comes from the layout). */
+export default async function HomePage() {
+  const t = await getTranslations("home");
+  const chapters = STORY_CHAPTERS.map((k) => ({
+    key: k,
+    title: t(`story.chapters.${k}.title`),
+    body: t(`story.chapters.${k}.body`),
+  }));
+  const cravings: Craving[] = CRAVINGS.map((k) => ({
+    key: k,
+    label: t(`discovery.cravings.${k}.label`),
+    body: t(`discovery.cravings.${k}.body`),
+    query: t(`discovery.cravings.${k}.query`),
+  }));
+
+  return (
+    <>
+      <HeroSection />
+      <StorySection eyebrow={t("story.eyebrow")} title={t("story.title")} chapters={chapters} />
+      <CollectionsSection />
+      <DiscoverySection
+        eyebrow={t("discovery.eyebrow")}
+        title={t("discovery.title")}
+        prompt={t("discovery.prompt")}
+        cta={t("discovery.cta")}
+        cravings={cravings}
+      />
+      <CateringSection />
+      <HowItWorksSection />
+      <TrustSection />
+      <ChefInviteSection />
+      <FinalCtaSection />
+    </>
+  );
+}

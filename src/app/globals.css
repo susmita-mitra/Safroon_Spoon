@@ -320,3 +320,59 @@ html.lenis body {
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * SplitText wraps each word in an inline-block. Negative display tracking then
+ * applies inside every word box AND to the space, visibly collapsing word gaps
+ * ("Hungryyet?"). Compensate only on split output (the generated wrapper divs).
+ */
+[data-gsap="split-headline"] > div {
+  word-spacing: 0.08em;
+  /* Line masks clip (overflow: clip). Extend the box so descenders (y, g, p) survive
+     at tight display line-heights, then cancel the extra space for layout. */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+/* Soft-fade the 3D canvas edge on desktop so objects dissolve instead of being sliced. */
+@media (min-width: 1024px) {
+  [data-parallax="visual"] {
+    mask-image: linear-gradient(to right, transparent 0%, black 14%);
+  }
+}
+
+/* Story chapters while pinned: inactive = muted colour (still AA), active = full. */
+[data-pinned] [data-chapter] :is(h3, p) {
+  transition: color 0.4s var(--ease-brand-out);
+}
+[data-pinned] [data-chapter]:not([data-active]) :is(h3, p) {
+  color: var(--muted-foreground);
+}
+[data-pinned] [data-chapter]:not([data-active]) svg {
+  opacity: 0.55;
+}
+
+/*
+ * Tailwind v4 has no theme namespace for named durations, so `duration-fast`
+ * etc. would silently generate nothing. Register them from the motion tokens.
+ */
+@utility duration-instant {
+  transition-duration: var(--duration-instant);
+  animation-duration: var(--duration-instant);
+}
+@utility duration-fast {
+  transition-duration: var(--duration-fast);
+  animation-duration: var(--duration-fast);
+}
+@utility duration-base {
+  transition-duration: var(--duration-base);
+  animation-duration: var(--duration-base);
+}
+@utility duration-slow {
+  transition-duration: var(--duration-slow);
+  animation-duration: var(--duration-slow);
+}
+@utility duration-cinematic {
+  transition-duration: var(--duration-cinematic);
+  animation-duration: var(--duration-cinematic);
+}

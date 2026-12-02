@@ -14,8 +14,12 @@
     "becomeAChef": "Become a Chef",
     "about": "About",
     "signIn": "Sign In",
+    "signOut": "Sign out",
+    "dashboard": "Dashboard",
     "skipToContent": "Skip to main content",
-    "language": "Language"
+    "language": "Language",
+    "primary": "Main navigation",
+    "openMenu": "Open menu"
   },
   "appNav": {
     "overview": "Overview",
@@ -42,11 +46,343 @@
     "cancel": "Cancel",
     "simulated": "Simulated",
     "synthetic": "Synthetic demo data",
-    "estimate": "Estimate"
+    "sample": "Sample profile",
+    "estimate": "Estimate",
+    "backHome": "Back to home"
+  },
+  "footer": {
+    "label": "Footer",
+    "blurb": "Authentic home cooking and small-batch catering from independent cooks — in Bangladesh and around the world.",
+    "groups": {
+      "explore": "Explore",
+      "business": "For cooks",
+      "company": "Company"
+    },
+    "cateringRequest": "Request catering",
+    "pricing": "Pricing",
+    "contact": "Contact",
+    "designSystem": "Design system",
+    "honesty": "Payments and delivery tracking are simulated until real providers are connected."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Home cooks · Caterers · Neighbours",
+      "title": "A taste of home, everywhere.",
+      "subtitle": "Discover authentic meals cooked in real home kitchens — Bengali bhuna to Levantine mezze — ordered ahead, picked up warm, or catered for the people you love.",
+      "ctaDiscover": "Discover food",
+      "ctaChef": "Become a chef",
+      "scrollHint": "Scroll to explore"
+    },
+    "story": {
+      "eyebrow": "How a meal finds you",
+      "title": "From a home kitchen to your table",
+      "chapters": {
+        "cook": {
+          "title": "A cook opens their kitchen",
+          "body": "Home chefs publish the dishes they're proudest of — with ingredients, allergens and how much they can cook each day."
+        },
+        "plan": {
+          "title": "You plan ahead",
+          "body": "Preorder for tomorrow's lunch or next week's dawat. Cut-off times and daily capacity are checked before you pay."
+        },
+        "share": {
+          "title": "Food arrives the way it should",
+          "body": "Pick it up warm or have it delivered. Every step — accepted, cooking, ready — is tracked so nobody is left guessing."
+        }
+      }
+    },
+    "collections": {
+      "eyebrow": "Cultural collections",
+      "title": "Cook-to-cook, cuisine by cuisine",
+      "body": "Categories are curated, configurable and written by people who grew up eating the food.",
+      "items": {
+        "bengali": {
+          "name": "Bengali",
+          "note": "Bhuna, bhorta, shorshe ilish"
+        },
+        "southAsian": {
+          "name": "South Asian",
+          "note": "Biryani, dal, tandoor breads"
+        },
+        "middleEastern": {
+          "name": "Middle Eastern",
+          "note": "Mezze, mandi, slow-cooked lamb"
+        },
+        "mediterranean": {
+          "name": "Mediterranean",
+          "note": "Olive oil, herbs, grilled vegetables"
+        },
+        "eastAsian": {
+          "name": "East Asian",
+          "note": "Dumplings, noodles, home-style rice bowls"
+        },
+        "african": {
+          "name": "African",
+          "note": "Jollof, injera, stews and grills"
+        },
+        "latinAmerican": {
+          "name": "Latin American",
+          "note": "Arepas, tamales, sofrito"
+        },
+        "fusion": {
+          "name": "Fusion",
+          "note": "Third-culture kitchens, new classics"
+        }
+      },
+      "chefsTitle": "The kinds of cooks you'll meet",
+      "chefsNote": "Illustrative sample profiles. Real chef storefronts open with the marketplace."
+    },
+    "discovery": {
+      "eyebrow": "What are you craving?",
+      "title": "Find food the way you actually think about it",
+      "prompt": "Pick a craving",
+      "cravings": {
+        "comfort": {
+          "label": "Comfort food",
+          "body": "Slow-cooked curries, khichuri on a rainy day, the dishes that taste like someone cares.",
+          "query": "comfort"
+        },
+        "vegetarian": {
+          "label": "Vegetarian",
+          "body": "Dal, bhaji, mezze and seasonal vegetables — filter by dietary tags and declared allergens.",
+          "query": "vegetarian"
+        },
+        "festive": {
+          "label": "Festive",
+          "body": "Biryani for Eid, pitha for winter, sweets for every celebration — preorder ahead of the rush.",
+          "query": "festive"
+        },
+        "quick": {
+          "label": "Lunch today",
+          "body": "Dishes with short preparation times from cooks who still have capacity today.",
+          "query": "today"
+        }
+      },
+      "cta": "Browse matching dishes"
+    },
+    "catering": {
+      "eyebrow": "Event catering",
+      "title": "Weddings, birthdays, iftar for fifty",
+      "body": "Tell caterers about your event once. They reply with itemised, per-guest quotes you can compare, negotiate and accept — nothing is booked until you say yes.",
+      "events": [
+        "Weddings",
+        "Birthdays",
+        "Corporate",
+        "Cultural celebrations",
+        "Family gatherings",
+        "Private parties"
+      ],
+      "cta": "Request a catering quote",
+      "secondary": "Explore catering"
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Built for everyone at the table",
+      "tabs": {
+        "customers": {
+          "label": "For customers",
+          "steps": [
+            "Browse dishes by cuisine, diet and allergens",
+            "Order now or schedule a preorder",
+            "Track every step and review what you ate"
+          ]
+        },
+        "chefs": {
+          "label": "For home chefs",
+          "steps": [
+            "Open a storefront and publish your menu",
+            "Set daily capacity, cut-offs and pickup or delivery",
+            "Price with confidence using cost calculations"
+          ]
+        },
+        "caterers": {
+          "label": "For caterers",
+          "steps": [
+            "Publish packages for events of any size",
+            "Send itemised, per-guest quotations",
+            "Confirm bookings and track deposits"
+          ]
+        }
+      }
+    },
+    "trust": {
+      "eyebrow": "Trust, by design",
+      "title": "Honest food deserves an honest platform",
+      "pillars": {
+        "reviews": {
+          "title": "Verified reviews only",
+          "body": "Only customers who completed an order can review it."
+        },
+        "allergens": {
+          "title": "Declared allergens",
+          "body": "Every dish lists ingredients and allergens before you order."
+        },
+        "compliance": {
+          "title": "Human-reviewed compliance",
+          "body": "Permits and certificates are checked by authorised people, never by AI."
+        },
+        "labels": {
+          "title": "Clearly labelled",
+          "body": "Simulated payments, sample data and estimates are always marked."
+        }
+      },
+      "reviewsTitle": "What customers say",
+      "reviewsEmpty": "Verified reviews will appear here once customers complete real orders. We don't publish testimonials we can't verify."
+    },
+    "chefInvite": {
+      "eyebrow": "For home chefs",
+      "title": "Your kitchen, your recipes, your business",
+      "body": "KhaiKhai gives independent cooks a storefront, order management, cost-based pricing and bilingual marketing help — with AI that drafts and suggests, while you stay in charge.",
+      "points": [
+        "Storefront in Bengali and English",
+        "Daily capacity and preorder cut-offs",
+        "Ingredient-based cost and margin calculations",
+        "Food-safety checklists and document tracking"
+      ],
+      "cta": "Start your kitchen"
+    },
+    "final": {
+      "title": "Hungry yet?",
+      "bnLine": "খেতে ভালোবাসি!",
+      "body": "Find a cook near you, or become the cook your neighbourhood talks about.",
+      "ctaDiscover": "Discover food",
+      "ctaChef": "Become a chef"
+    }
+  },
+  "placeholder": {
+    "eyebrow": "Being built",
+    "title": "{page} is on its way",
+    "body": "This page is part of the next build phase. We'd rather show you an honest placeholder than a fake page.",
+    "phase": "Planned for Phase {phase}"
+  },
+  "pages": {
+    "discover": "Discover",
+    "chefs": "Chefs",
+    "catering": "Catering",
+    "cateringRequest": "Catering requests",
+    "howItWorks": "How it works",
+    "becomeAChef": "Become a chef",
+    "about": "About KhaiKhai",
+    "contact": "Contact",
+    "pricing": "Pricing",
+    "app": "Your dashboard"
+  },
+  "errors": {
+    "notFoundTitle": "This plate is empty",
+    "notFoundBody": "We couldn't find the page you were looking for.",
+    "errorTitle": "Something boiled over",
+    "errorBody": "An unexpected error occurred. You can try again — if it keeps happening, please contact us."
+  },
+  "auth": {
+    "notConfigured": "Sign-in is not available: the database is not configured for this deployment.",
+    "email": "Email",
+    "password": "Password",
+    "fullName": "Full name",
+    "newPassword": "New password",
+    "passwordHint": "At least 8 characters, with a letter and a number.",
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to order, manage your kitchen or follow your catering.",
+      "submit": "Sign in",
+      "forgot": "Forgot password?",
+      "noAccount": "New to KhaiKhai?",
+      "register": "Create an account"
+    },
+    "register": {
+      "title": "Create your account",
+      "subtitle": "One account for ordering food and, if you like, running your own kitchen.",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "checkEmailTitle": "Check your inbox",
+      "checkEmailBody": "We sent a confirmation link to {email}. Open it to finish creating your account."
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "subtitle": "Enter your email and we'll send you a reset link.",
+      "submit": "Send reset link",
+      "sentTitle": "Check your inbox",
+      "sentBody": "If an account exists for {email}, a reset link is on its way.",
+      "back": "Back to sign in"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "submit": "Update password",
+      "done": "Password updated. You're signed in."
+    },
+    "onboarding": {
+      "title": "Tell us how you'll use KhaiKhai",
+      "subtitle": "You can order food with any account. Cooks also get a business workspace.",
+      "role": "I want to…",
+      "roles": {
+        "customer": {
+          "label": "Order food",
+          "body": "Discover home cooking and request catering."
+        },
+        "home_chef": {
+          "label": "Cook and sell meals",
+          "body": "Run a home kitchen storefront."
+        },
+        "caterer": {
+          "label": "Cater events",
+          "body": "Publish packages and send quotes."
+        }
+      },
+      "displayName": "Display name",
+      "businessName": "Business name",
+      "city": "City",
+      "country": "Country",
+      "submit": "Continue",
+      "done": "You're all set.",
+      "goToDashboard": "Go to your dashboard"
+    },
+    "errors": {
+      "invalidCredentials": "That email and password don't match an account.",
+      "emailNotConfirmed": "Please confirm your email first — check your inbox for the link.",
+      "userExists": "An account with this email already exists. Try signing in.",
+      "weakPassword": "Choose a stronger password.",
+      "rateLimited": "Too many attempts. Please wait a moment and try again.",
+      "linkInvalid": "This link is invalid or has expired. Please request a new one.",
+      "generic": "We couldn't complete that request. Please try again.",
+      "required": "This field is required.",
+      "invalidEmail": "Enter a valid email address.",
+      "passwordShort": "Use at least 8 characters.",
+      "passwordWeak": "Include at least one letter and one number.",
+      "nameShort": "Enter at least 2 characters.",
+      "businessRequired": "Business name is required for cooks and caterers."
+    }
   },
   "foundation": {
     "status": "Foundation in progress",
     "body": "The KhaiKhai AI foundation is set up. The cinematic homepage arrives in Phase 1.",
     "viewDesignSystem": "View the design system"
+  },
+  "appEntry": {
+    "title": "Your KhaiKhai workspace",
+    "signedOutBody": "Sign in to see your orders, kitchen or catering business. Browsing food never requires an account.",
+    "signIn": "Sign in",
+    "register": "Create an account",
+    "needsOnboarding": "Finish setting up your account to continue.",
+    "continueOnboarding": "Continue setup",
+    "welcome": "Welcome, {name}",
+    "rolesLabel": "Your roles",
+    "businessesLabel": "Your businesses",
+    "noBusinesses": "No business workspace yet. Choose “Cook and sell meals” or “Cater events” during setup to open one.",
+    "status": "Status: {status}",
+    "phaseNote": "Order management, menus, catering and analytics dashboards are built in Phase 3. This page shows your real account data.",
+    "roles": {
+      "customer": "Customer",
+      "home_chef": "Home chef",
+      "caterer": "Caterer",
+      "platform_admin": "Platform admin",
+      "super_admin": "Super admin"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "pending_review": "Pending review",
+      "active": "Active",
+      "suspended": "Suspended",
+      "closed": "Closed"
+    }
   }
 }

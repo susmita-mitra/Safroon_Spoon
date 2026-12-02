@@ -1,0 +1,129 @@
+#!/usr/bin/env node
+/**
+ * LIVE verification against the hosted Supabase project (reads .env.local).
+ * Exercises the real stack end to end: Auth → JWT → PostgREST → RLS → SQL functions.
+ *
+ *   node --env-file=.env.local scripts/verify-live-db.mjs
+ *
+ * Creates two throwaway, pre-confirmed users (admin API; no emails sent), runs
+ * the checks as those users with the PUBLISHABLE key (RLS applies), then removes
+ * their businesses and accounts. Audit rows they generated are intentionally kept
+ * (the audit log is append-only by design) and are tagged by actor id.
+ */
+import { createClient } from "@supabase/supabase-js";
+import { randomBytes } from "node:crypto";
+
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const pub = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+const secret = process.env.SUPABASE_SECRET_KEY;
+if (!url || !pub || !secret) {
+  console.error("Missing NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY / SUPABASE_SECRET_KEY");
+  process.exit(2);
+}
+
+const admin = createClient(url, secret, { auth: { persistSession: false, autoRefreshToken: false } });
+const anon = createClient(url, pub, { auth: { persistSession: false } });
+const results = [];
+const check = (name, ok, detail = "") => {
+  results.push({ name, ok });
+  console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? `  — ${detail}` : ""}`);
+};
+
+const tag = randomBytes(4).toString("hex");
+const password = `Qa-${randomBytes(9).toString("base64url")}1`;
+const created = [];
+
+async function makeUser(label) {
+  const email = `qa-${label}-${tag}@khaikhai.test`;
+  const { data, error } = await admin.auth.admin.createUser({
+    email,
+    password,
+    email_confirm: true,
+    user_metadata: { full_name: `QA ${label}` },
+  });
+  if (error) throw new Error(`createUser ${label}: ${error.message}`);
+  created.push(data.user.id);
+  const client = createClient(url, pub, { auth: { persistSession: false } });
+  const { error: signErr } = await client.auth.signInWithPassword({ email, password });
+  if (signErr) throw new Error(`signIn ${label}: ${signErr.message}`);
+  return { id: data.user.id, client };
+}
+
+try {
+  // Schema present?
+  const { error: schemaErr } = await anon.from("platform_settings").select("key").limit(1);
+  check("schema applied (platform_settings reachable)", !schemaErr, schemaErr?.message);
+  if (schemaErr) throw new Error("Schema not applied — run supabase/combined/apply.sql first.");
+
+  const a = await makeUser("chef");
+  const b = await makeUser("other");
+
+  const { data: prof } = await a.client.from("profiles").select("id, display_name").single();
+  check("signup trigger created profile", prof?.id === a.id && prof?.display_name === "QA chef");
+
+  const { data: roles } = await a.client.rpc("current_user_roles");
+  check("baseline role is customer", JSON.stringify(roles) === JSON.stringify(["customer"]), JSON.stringify(roles));
+
+  const { data: allProfiles } = await a.client.from("profiles").select("id");
+  check("RLS: user sees only own profile", allProfiles?.length === 1 && allProfiles[0].id === a.id, `saw ${allProfiles?.length}`);
+
+  const { error: escErr } = await a.client.from("user_roles").insert({ user_id: a.id, role: "super_admin" });
+  check("RLS: cannot self-insert super_admin role", Boolean(escErr), escErr?.code);
+
+  const { data: adminTry } = await a.client.rpc("complete_onboarding", {
+    p_role: "platform_admin", p_display_name: "QA", p_business_name: null, p_city: null, p_country_code: "BD",
+  });
+  check("onboarding refuses admin role", adminTry?.ok === false && adminTry?.error === "role_not_allowed", JSON.stringify(adminTry));
+
+  const { data: onb, error: onbErr } = await a.client.rpc("complete_onboarding", {
+    p_role: "home_chef", p_display_name: "QA Chef", p_business_name: "QA Test Kitchen", p_city: "Dhaka", p_country_code: "BD",
+  });
+  check("onboarding creates home_chef business", onb?.ok === true && Boolean(onb?.business_id), onbErr?.message ?? JSON.stringify(onb));
+  const bizId = onb?.business_id;
+
+  const { data: own } = await a.client.from("businesses").select("id, status, currency").eq("id", bizId).maybeSingle();
+  check("owner sees draft business (BDT default)", own?.status === "draft" && own?.currency === "BDT");
+
+  const { data: otherView } = await b.client.from("businesses").select("id").eq("id", bizId);
+  check("tenant isolation: other user cannot see draft business", otherView?.length === 0);
+
+  const { data: anonView } = await anon.from("businesses").select("id").eq("id", bizId);
+  check("public cannot see draft business", anonView?.length === 0);
+
+  const { data: hijack } = await b.client.from("businesses").update({ name: "pwned" }).eq("id", bizId).select("id");
+  check("tenant isolation: other user cannot update business", (hijack ?? []).length === 0);
+
+  const { error: statusErr } = await a.client.from("businesses").update({ status: "active" }).eq("id", bizId);
+  check("owner cannot self-approve status", Boolean(statusErr), statusErr?.code);
+
+  const { data: auditSelf } = await a.client.from("audit_logs").select("id");
+  check("audit log hidden from non-admins", (auditSelf ?? []).length === 0);
+
+  const { error: logOk } = await a.client.rpc("log_auth_event", { p_action: "auth.sign_in" });
+  const { error: logBad } = await a.client.rpc("log_auth_event", { p_action: "role.assign" });
+  check("log_auth_event allowlist enforced", !logOk && Boolean(logBad), `${logOk?.message ?? "ok"} / ${logBad?.code}`);
+
+  const { data: chain, error: chainErr } = await admin.rpc("verify_audit_chain");
+  check("audit hash chain verifies (service role)", !chainErr && chain === null, chainErr?.message ?? `first bad id: ${chain}`);
+
+  const { count } = await admin.from("audit_logs").select("id", { count: "exact", head: true }).eq("actor_id", a.id);
+  check("audit rows recorded for onboarding & sign-in", (count ?? 0) >= 3, `count=${count}`);
+
+  const { error: tamperErr } = await admin.from("audit_logs").delete().eq("actor_id", a.id);
+  check("audit log is append-only even for service role", Boolean(tamperErr), tamperErr?.message);
+
+  const { data: pubSettings } = await anon.from("platform_settings").select("key");
+  const keys = (pubSettings ?? []).map((r) => r.key);
+  check("public settings visible, private hidden", keys.includes("regions.catalog") && !keys.includes("commerce.commission_bps"));
+} catch (e) {
+  check("run completed", false, e.message);
+} finally {
+  // Cleanup: businesses (owner FK is RESTRICT) then auth users (cascades profiles/roles).
+  for (const id of created) {
+    await admin.from("businesses").delete().eq("owner_id", id);
+    await admin.auth.admin.deleteUser(id);
+  }
+  const failed = results.filter((r) => !r.ok).length;
+  console.log(`\n${results.length - failed}/${results.length} live checks passed`);
+  process.exit(failed ? 1 : 0);
+}

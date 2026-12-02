@@ -42,7 +42,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export default function DesignSystemPage() {
   return (
-    <main className="mx-auto w-full max-w-6xl space-y-14 px-6 py-16">
+    <main className="mx-auto w-full max-w-6xl space-y-14 px-6 pt-28 pb-16 lg:pt-36">
       <header className="space-y-2">
         <p className="text-sm font-semibold tracking-[0.2em] text-brand uppercase">Foundation</p>
         <h1 className="font-display text-display-lg">KhaiKhai design system</h1>
