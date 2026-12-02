@@ -165,3 +165,6 @@ export const KITCHENS = [
     ],
   },
 ];
+
+/** Editorial featured row on /discover (written to platform_settings by the seed). */
+export const FEATURED_DISHES = ["mutton-kacchi-biryani", "shorshe-ilish-ruma", "mezze-sharing-box", "party-jollof"];

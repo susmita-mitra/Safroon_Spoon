@@ -132,6 +132,24 @@ try {
   } else {
     console.log("SKIP  public availability (no published items yet — run npm run db:seed)");
   }
+
+  // ---- Phase 2 · M2 discover (migration 0009): column privacy + public search
+  for (const [table, col] of [["businesses", "owner_id"], ["chef_businesses", "daily_order_limit"], ["preorder_rules", "max_per_day"]]) {
+    const { error: colErr } = await anon.from(table).select(col).limit(1);
+    check(`private column hidden from anon: ${table}.${col}`, Boolean(colErr), colErr?.code);
+  }
+  const { error: capErr } = await b.client.from("chef_businesses").select("daily_order_limit").limit(1);
+  check("capacity hidden from signed-in non-members", Boolean(capErr), capErr?.code);
+  const { data: pubCols, error: pubErr } = await anon.from("businesses").select("slug, name, city, time_zone, is_demo").limit(1);
+  check("public business columns still readable", !pubErr && Array.isArray(pubCols), pubErr?.message);
+  const { data: hits, error: searchErr } = await anon.rpc("search_dishes", { p_query: "biryani" });
+  check("search_dishes works for anon (RLS-scoped)", !searchErr && Array.isArray(hits), searchErr?.message);
+  const { data: draftHits } = await anon.rpc("search_dishes", { p_kitchen: (await a.client.from("businesses").select("slug").eq("id", bizId).single()).data?.slug });
+  check("search never returns draft kitchens", (draftHits ?? []).length === 0);
+  const { data: facets, error: facetErr } = await anon.rpc("discover_facets");
+  check("discover_facets works for anon", !facetErr && typeof facets?.dish_count === "number", facetErr?.message);
+  const { data: kitchens, error: kErr } = await anon.rpc("list_kitchens", {});
+  check("list_kitchens exposes no private fields", !kErr && (kitchens ?? []).every((k) => !("owner_id" in k) && !("daily_order_limit" in k)), kErr?.message);
 } catch (e) {
   check("run completed", false, e.message);
 } finally {

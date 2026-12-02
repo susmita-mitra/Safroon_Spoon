@@ -5,7 +5,11 @@ import { expect, test } from "@playwright/test";
  * Automated WCAG 2.2 A/AA scan (axe-core). Automated tools catch roughly a third
  * of issues; manual keyboard/screen-reader review is still required.
  */
-const PAGES = ["/", "/login", "/register", "/forgot-password", "/app", "/discover", "/design-system"];
+const PAGES = [
+  "/", "/login", "/register", "/forgot-password", "/app", "/discover", "/design-system",
+  // Milestone 2 (live catalogue required)
+  "/discover?q=biryani&cuisine=south-asian&diet=halal", "/chefs", "/chefs/ruma-kitchen", "/food/mutton-kacchi-biryani",
+];
 
 for (const path of PAGES) {
   test(`axe: ${path} has no serious or critical violations`, async ({ page }) => {

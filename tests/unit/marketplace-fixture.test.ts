@@ -69,3 +69,11 @@ describe("synthetic marketplace fixture", () => {
     }
   });
 });
+
+describe("featured dishes", () => {
+  it("reference existing fixture dishes", async () => {
+    const { FEATURED_DISHES, KITCHENS: K } = await import("../../supabase/seed/marketplace.fixture.mjs");
+    const all = new Set(K.flatMap((k) => k.items.map((i) => i.slug)));
+    for (const s of FEATURED_DISHES) expect(all, s).toContain(s);
+  });
+});

@@ -12,7 +12,7 @@
  */
 import { createClient } from "@supabase/supabase-js";
 import { randomBytes } from "node:crypto";
-import { KITCHENS, SEED_TAG } from "../supabase/seed/marketplace.fixture.mjs";
+import { FEATURED_DISHES, KITCHENS, SEED_TAG } from "../supabase/seed/marketplace.fixture.mjs";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const secret = process.env.SUPABASE_SECRET_KEY;
@@ -147,11 +147,20 @@ async function removeAll() {
 try {
   if (remove) {
     await removeAll();
+    await db.from("platform_settings").update({ value: [] }).eq("key", "discover.featured_dishes");
   } else {
     for (const k of KITCHENS) {
       process.stdout.write(`seeding ${k.slug} (${k.currency}, ${k.timeZone}) …`);
       await seedKitchen(k);
     }
+    // Featured row (setting created by migration 0009; audited by its trigger).
+    const feat = await db.from("platform_settings").update({ value: FEATURED_DISHES }).eq("key", "discover.featured_dishes").select("key");
+    if (feat.error) throw new Error(`featured: ${feat.error.message}`);
+    console.log(
+      feat.data.length
+        ? `featured dishes set: ${FEATURED_DISHES.join(", ")}`
+        : "featured setting not found (apply migration 0009 first) — skipped",
+    );
   }
   await db.rpc("log_system_event", {
     p_action: remove ? "seed.marketplace_removed" : "seed.marketplace_applied",

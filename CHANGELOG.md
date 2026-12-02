@@ -4,6 +4,21 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Phase 2 · Milestone 2 — discover, search, filters, kitchen & dish pages (2026-12-04)
+
+#### Security
+- **Column privacy (0009):** signed-out visitors could read kitchen owner ids and capacity limits (`owner_id`, `daily_order_limit`, `max_per_day`) because grants were table-wide; RLS filters rows, not columns. Public access is now column-scoped; capacity is hidden from all API roles except service.
+
+#### Added
+- `search_dishes`, `discover_facets`, `list_kitchens` (SECURITY INVOKER — RLS still applies) and the `discover.featured_dishes` setting.
+- Pages: /discover (search, combinable filters, chips, sort, pagination, empty state, landing rows), /chefs, /chefs/[slug], /food/[slug]; loading skeletons.
+- `src/features/marketplace/*` (URL-state parsing with Zod, formatting in the kitchen's time zone, components) and `src/server/catalog/queries.ts` (explicit public column lists).
+- Seed sets the featured row (`FEATURED_DISHES`).
+- Tests: DB fixture loader (real seed data in PGlite), 22 discover DB tests, 23 unit tests, marketplace Playwright spec, 4 new axe pages.
+
+#### Fixed
+- Content-policy guard false positive: Bengali patterns now use Bengali-letter boundaries ("নলা" matched inside "অনলাইন"; "বিফ" would have matched "বিফল"). Still flags all original beef lines.
+
 ### Phase 1 — live verification (2026-12-02)
 
 #### Added

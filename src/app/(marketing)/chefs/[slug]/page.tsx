@@ -1,0 +1,160 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getLocale, getTranslations } from "next-intl/server";
+import { Bike, Info, MapPin, ShoppingBag } from "lucide-react";
+import { Container, Eyebrow } from "@/components/layout/container";
+import { PlateArt } from "@/components/marketing/plate-art";
+import { INTL_LOCALE, isLocale } from "@/i18n/config";
+import { DishCard } from "@/features/marketplace/components/dish-card";
+import { formatClock, formatDuration, isoWeekdayIn, localized, weekdayName, weeklySchedule } from "@/features/marketplace/format";
+import { emptyFilters } from "@/features/marketplace/search-params";
+import { getFacets, getKitchen, searchDishes, type DishSummary } from "@/server/catalog/queries";
+
+const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+export async function generateMetadata({ params }: PageProps<"/chefs/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const k = SLUG.test(slug) ? await getKitchen(slug) : null;
+  return k ? { title: k.name, description: k.tagline ?? undefined } : {};
+}
+
+/** Public kitchen page: only public columns, only active kitchens, only published dishes. */
+export default async function KitchenPage({ params }: PageProps<"/chefs/[slug]">) {
+  const { slug } = await params;
+  if (!SLUG.test(slug)) notFound();
+  const kitchen = await getKitchen(slug);
+  if (kitchen === null) notFound();
+  const [t, locale] = await Promise.all([getTranslations("market"), getLocale()]);
+  if (!kitchen) {
+    return (
+      <Container className="pt-32 pb-24 text-center">
+        <p role="status" className="text-lg text-muted-foreground">{t("unavailable")}</p>
+      </Container>
+    );
+  }
+  const intl = INTL_LOCALE[isLocale(locale) ? locale : "en"];
+  const [facets, dishes] = await Promise.all([getFacets(), searchDishes(emptyFilters(), { kitchen: slug, pageSize: 48 })]);
+  const name = (f: { nameEn: string; nameBn: string }) => localized(locale, f.nameEn, f.nameBn);
+  const cuisineNames = Object.fromEntries((facets?.cuisines ?? []).map((c) => [c.key, name(c)]));
+  const dietNames = Object.fromEntries((facets?.dietary ?? []).map((d) => [d.key, name(d)]));
+  const palettes = Object.fromEntries((facets?.cuisines ?? []).map((c) => [c.key, c.palette ?? []]));
+  const mainPalette = (palettes[kitchen.cuisineTags[0] ?? ""] ?? []) as string[];
+
+  // Group the menu by course, keeping DB order (search sorts by name within).
+  const groups = new Map<string, DishSummary[]>();
+  for (const d of dishes?.items ?? []) {
+    const key = d.category ?? t("kitchen.uncategorised");
+    groups.set(key, [...(groups.get(key) ?? []), d]);
+  }
+  const schedule = weeklySchedule(kitchen.hours);
+  const todayIso = isoWeekdayIn(kitchen.timeZone);
+  const date = (d: string) => new Intl.DateTimeFormat(intl, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`));
+
+  return (
+    <>
+      <section className="relative overflow-hidden bg-secondary pt-28 pb-12 lg:pt-36">
+        <div aria-hidden className="absolute -top-10 -right-24 size-80 opacity-80 lg:right-10 lg:size-96">
+          {mainPalette.length === 3 ? (
+            <PlateArt seed={kitchen.slug} palette={mainPalette as unknown as readonly [string, string, string]} className="size-full" />
+          ) : null}
+        </div>
+        <Container className="relative">
+          <Eyebrow>{t("chefs.eyebrow")}</Eyebrow>
+          <h1 className="mt-3 max-w-3xl font-display text-display-lg text-primary">{kitchen.name}</h1>
+          {kitchen.tagline ? <p className="mt-3 max-w-2xl text-lg text-foreground/80">{kitchen.tagline}</p> : null}
+          <ul className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-foreground/80">
+            <li className="inline-flex items-center gap-1.5"><MapPin aria-hidden className="size-4" />{kitchen.city ?? kitchen.countryCode}</li>
+            {kitchen.offersPickup ? <li className="inline-flex items-center gap-1.5"><ShoppingBag aria-hidden className="size-4" />{t("kitchen.pickup")}</li> : null}
+            {kitchen.offersDelivery ? <li className="inline-flex items-center gap-1.5"><Bike aria-hidden className="size-4" />{t("kitchen.delivery")}</li> : null}
+            {kitchen.defaultLeadMinutes > 0 ? <li>{t("kitchen.leadTime", { duration: formatDuration(kitchen.defaultLeadMinutes, intl) })}</li> : null}
+          </ul>
+          <ul className="mt-4 flex flex-wrap gap-2" aria-label={t("kitchen.cuisines")}>
+            {kitchen.cuisineTags.map((c) => (
+              <li key={c} className="rounded-full bg-card px-3 py-1 text-sm font-semibold ring-1 ring-border">{cuisineNames[c] ?? c}</li>
+            ))}
+          </ul>
+          {kitchen.isSample ? (
+            <p className="mt-6 inline-flex items-center gap-2 rounded-xl border border-dashed border-primary/30 bg-card/80 px-4 py-2 text-sm text-foreground/80">
+              <Info aria-hidden className="size-4 shrink-0" /> {t("kitchen.sampleNotice")}
+            </p>
+          ) : null}
+          {kitchen.temporarilyClosed ? (
+            <p role="status" className="mt-4 rounded-xl bg-warning px-4 py-3 text-sm font-semibold text-warning-foreground">
+              {t("kitchen.temporarilyClosed")}
+            </p>
+          ) : null}
+        </Container>
+      </section>
+
+      <Container className="grid gap-12 py-14 lg:grid-cols-[1fr_20rem]">
+        <section aria-labelledby="menu-h" className="min-w-0 space-y-10">
+          <h2 id="menu-h" className="font-display text-display-md text-primary">{t("kitchen.menu")}</h2>
+          {groups.size ? (
+            [...groups.entries()].map(([group, items]) => (
+              <section key={group} aria-label={group}>
+                <h3 className="mb-4 text-sm font-bold tracking-[0.18em] text-brand uppercase">{group}</h3>
+                <ul className="grid gap-5 sm:grid-cols-2">
+                  {items.map((d) => (
+                    <li key={d.slug}>
+                      <DishCard dish={d} palette={d.cuisineKey ? palettes[d.cuisineKey] : undefined} dietaryNames={dietNames} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))
+          ) : (
+            <p role="status" className="rounded-3xl border border-dashed border-border p-8 text-foreground/75">{t("kitchen.noDishes")}</p>
+          )}
+        </section>
+
+        <aside className="space-y-8">
+          {kitchen.description || kitchen.story ? (
+            <section aria-labelledby="about-h" className="rounded-3xl bg-card p-6 shadow-soft ring-1 ring-border">
+              <h2 id="about-h" className="font-display text-xl text-primary">{t("kitchen.about")}</h2>
+              {kitchen.description ? <p className="mt-3 text-sm leading-relaxed text-foreground/80">{kitchen.description}</p> : null}
+              {kitchen.story ? <p className="mt-3 text-sm leading-relaxed text-foreground/80">{kitchen.story}</p> : null}
+            </section>
+          ) : null}
+
+          <section aria-labelledby="hours-h" className="rounded-3xl bg-card p-6 shadow-soft ring-1 ring-border">
+            <h2 id="hours-h" className="font-display text-xl text-primary">{t("kitchen.hours")}</h2>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {t("kitchen.hoursNote", { city: kitchen.city ?? kitchen.countryCode, timeZone: kitchen.timeZone })}
+            </p>
+            <table className="mt-4 w-full text-sm">
+              <caption className="sr-only">{t("kitchen.hours")}</caption>
+              <tbody>
+                {schedule.map((day) => (
+                  <tr key={day.weekday} className={day.weekday === todayIso ? "font-bold text-foreground" : "text-foreground/80"}>
+                    <th scope="row" className="py-1.5 pr-3 text-left font-medium">
+                      {weekdayName(day.weekday, intl)}
+                      {day.weekday === todayIso ? <span className="ml-1 text-xs text-brand">· {t("kitchen.today")}</span> : null}
+                    </th>
+                    <td className="py-1.5 text-right tabular-nums">
+                      {day.windows.length
+                        ? day.windows.map((w) => `${formatClock(w.opens, intl)}–${formatClock(w.closes, intl)}`).join(", ")
+                        : <span className="text-muted-foreground">{t("kitchen.closed")}</span>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {kitchen.closures.length ? (
+              <div className="mt-4 border-t border-border pt-4">
+                <h3 className="text-sm font-bold">{t("kitchen.closures")}</h3>
+                <ul className="mt-2 space-y-1 text-sm text-foreground/80">
+                  {kitchen.closures.map((c) => (
+                    <li key={`${c.startsOn}-${c.endsOn}`}>
+                      {c.startsOn === c.endsOn ? date(c.startsOn) : t("kitchen.closureRange", { from: date(c.startsOn), to: date(c.endsOn) })}
+                      {c.reason ? ` — ${c.reason}` : ""}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </section>
+        </aside>
+      </Container>
+    </>
+  );
+}

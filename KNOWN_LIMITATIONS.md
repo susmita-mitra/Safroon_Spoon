@@ -43,6 +43,14 @@ Last updated: 2026-12-02 (Phase 1 — foundation & visual identity).
   tracking, external social publishing, outbound email/SMS — until real credentials and tests exist.
 
 ## Known issues
+- **Dish images are illustrations.** No image storage yet (uploads arrive with the Phase 3 menu editor); dish pages
+  say "Illustrated preview — photos coming soon".
+- **"Popular" dishes need real orders** (Milestone 4); /discover shows an honest note instead of a ranking.
+- **No rating or distance filters yet**: ratings need verified reviews (migration 0012); distance needs geocoded
+  addresses (Phase 3 maps).
+- Availability filtering computes each candidate dish's availability in SQL (`item_availability` per row). Fine for the
+  current catalogue; needs a materialised/cached approach before thousands of listings.
+- Bengali search uses the `simple` text configuration (no stemming) plus trigram similarity.
 - Desktop: after web fonts load, SplitText re-split + ScrollTrigger refresh shift content below the pinned story
   (off-screen). Harmless for users; may affect CLS measurements — measure in Phase 7.
 - Headless/CPU-only environments render the 3D hero in software WebGL (slow first frame; the poster covers it).

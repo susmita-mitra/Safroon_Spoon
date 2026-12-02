@@ -9,10 +9,17 @@ import { SAMPLE_CHEFS } from "@/content/home";
  * the project — seed data, sample content, UI copy or translations.
  * Matches English and Bengali terms. Extend BANNED when the policy grows.
  */
+// JS `\b` only understands ASCII letters, so Bengali terms use explicit
+// Bengali-letter boundaries (BN = any Bengali code point). Without them, "নলা"
+// matched inside "অনলাইন" (online) and "বিফ" inside "বিফল" (unsuccessful).
+const BN = "\\u0980-\\u09FF";
 const BANNED = [
   /\bbeef\b/i, /\bbeefs?\b/i, /\bveal\b/i, /\bbrisket\b/i, /\bsteak\b/i, /\bcow\b/i, /\bbovine\b/i,
   /\boxtail\b/i, /bone[- ]marrow/i, /\bnihari\b/i,
-  /গরু/, /গোমাংস/, /বিফ/, /নলা/,
+  new RegExp(`(?<![${BN}])গরু`), // গরু, গরুর, গরুকে …
+  new RegExp(`(?<![${BN}])গোমাংস`),
+  new RegExp(`(?<![${BN}])বিফ(?!ল)`), // বিফ, বিফের — but not বিফল
+  new RegExp(`(?<![${BN}])নলা(?:র)?(?![${BN}])`), // নলা / নলার (bone marrow) as a word
 ];
 const hits = (text: string) => BANNED.filter((re) => re.test(text)).map(String);
 
@@ -23,6 +30,17 @@ function filesUnder(dir: string, exts: string[]): string[] {
     return exts.some((e) => p.endsWith(e)) ? [p] : [];
   });
 }
+
+describe("content policy matcher", () => {
+  it.each(["Beef bhuna", "গরুর মাংস ভুনা", "বিফ সুইয়া", "বিফের কাবাব", "নলার ঝোল", "নলা আর ডাল", "veal", "bone marrow soup"])(
+    "flags %s",
+    (s) => expect(hits(s).length).toBeGreaterThan(0),
+  );
+  it.each(["অনলাইন অর্ডার", "চেষ্টা বিফল হয়েছে", "Beefeater-free text? no: 'beefy' is fine", "cowpea curry", "jalna"])(
+    "does not flag %s",
+    (s) => expect(hits(s)).toEqual([]),
+  );
+});
 
 describe("content policy: no beef items", () => {
   it("seed fixture dishes and variants contain no beef", () => {
