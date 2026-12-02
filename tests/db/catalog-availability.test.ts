@@ -217,6 +217,83 @@ describe("earliest fulfilment", () => {
   });
 });
 
+/**
+ * Regression (migration 0008): public availability must evaluate a dish at its
+ * own minimum order. Before the fix, min_quantity 2/5 dishes showed "sold_out"
+ * on the live project. Kitchen is open 24h with zero lead time, so the only
+ * thing that can make these dishes unavailable is quantity logic or real stock.
+ */
+describe("public availability respects minimum order quantity (regression 0008)", () => {
+  let k: string;
+  const open = ["available_today", "preorder"];
+
+  async function dishWithMin(slug: string, min: number) {
+    const [i] = await t.admin<{ id: string }>(
+      `insert into menu_items (business_id, slug, name, is_published, min_quantity) values ($1, $2, $2, true, $3) returning id`,
+      [k, slug, min],
+    );
+    return i.id;
+  }
+  async function availability(id: string) {
+    const [r] = await t.as<{ a: { status: string; earliest?: string; low_stock?: boolean } }>(anon, `select item_availability($1) as a`, [id]);
+    return r.a;
+  }
+
+  beforeAll(async () => {
+    const o = await t.createUser("min-qty-chef@example.test");
+    const [b] = await t.admin<{ id: string }>(
+      `insert into businesses (kind, owner_id, slug, name, status) values ('home_chef', $1, 'min-qty-kitchen', 'Min Qty Kitchen', 'active') returning id`,
+      [o],
+    );
+    k = b.id;
+    await t.admin(`insert into chef_businesses (business_id, default_lead_time_minutes) values ($1, 0)`, [k]);
+    await t.admin(
+      `insert into chef_availability (business_id, weekday, opens_at, closes_at) select $1, d, '00:00', '23:59' from generate_series(1, 7) d`,
+      [k],
+    );
+  });
+
+  it.each([2, 5])("a dish with minimum %i is orderable, not sold out", async (min) => {
+    const id = await dishWithMin(`min-${min}-dish`, min);
+    const a = await availability(id);
+    expect(open).toContain(a.status);
+    expect(a.earliest).toBeTruthy();
+    // The underlying rule is unchanged: fewer than the minimum is still rejected.
+    const [q] = await t.admin<{ p: string }>(`select private.fulfilment_problem($1, now() + interval '2 hours', $2) as p`, [id, min - 1]);
+    expect(q.p).toBe("below_min_quantity");
+    // Documents the original bug's mechanism: searching at quantity 1 finds no slot.
+    const [e] = await t.admin<{ e: string | null }>(`select private.earliest_fulfilment($1, 1) as e`, [id]);
+    expect(e.e).toBeNull();
+  });
+
+  it("is genuinely sold out when stock can't cover one minimum order", async () => {
+    const id = await dishWithMin("min-5-short-stock", 5);
+    await t.admin(`insert into inventory_records (menu_item_id, on_date, quantity) values ($1, null, 4)`, [id]);
+    expect((await availability(id)).status).toBe("sold_out");
+  });
+
+  it("flags low stock relative to the minimum order", async () => {
+    const exact = await dishWithMin("min-5-exact-stock", 5);
+    await t.admin(`insert into inventory_records (menu_item_id, on_date, quantity) values ($1, null, 5)`, [exact]);
+    const a = await availability(exact);
+    expect(open).toContain(a.status);
+    expect(a.low_stock).toBe(true);
+
+    const plenty = await dishWithMin("min-5-plenty-stock", 5);
+    await t.admin(`insert into inventory_records (menu_item_id, on_date, quantity) values ($1, null, 50)`, [plenty]);
+    expect((await availability(plenty)).low_stock).toBe(false);
+  });
+
+  it("dishes with minimum 1 behave exactly as before", async () => {
+    const id = await dishWithMin("min-1-dish", 1);
+    await t.admin(`insert into inventory_records (menu_item_id, on_date, quantity) values ($1, null, 3)`, [id]);
+    const a = await availability(id);
+    expect(open).toContain(a.status);
+    expect(a.low_stock).toBe(true); // ≤ 3 portions, as before
+    expect(Object.keys(a).sort()).toEqual(["earliest", "low_stock", "status"]);
+  });
+});
+
 describe("public availability", () => {
   it("is callable by anon and reveals no raw stock counts", async () => {
     await t.admin(`insert into inventory_records (menu_item_id, on_date, quantity) values ($1, null, 2)`, [item]);

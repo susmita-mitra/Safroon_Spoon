@@ -84,6 +84,18 @@ async function seedKitchen(k) {
   ).select("id, name"), "categories");
   const catId = Object.fromEntries(cats.map((c) => [c.name, c.id]));
 
+  // Prune: the fixture is the source of truth for SEEDED (is_demo) kitchens.
+  // Dishes / categories removed from the fixture are deleted here, so a re-seed
+  // converges exactly (e.g. dishes withdrawn by project policy disappear).
+  const keepSlugs = k.items.map((it) => it.slug);
+  const stale = must(await db.from("menu_items").select("id, slug").eq("business_id", businessId), "list items")
+    .filter((r) => !keepSlugs.includes(r.slug));
+  if (stale.length) {
+    must(await db.from("menu_items").delete().in("id", stale.map((r) => r.id)), "prune items");
+    process.stdout.write(` pruned ${stale.map((r) => r.slug).join(", ")} …`);
+  }
+  must(await db.from("menu_categories").delete().eq("business_id", businessId).not("name", "in", `(${k.categories.map((c) => `"${c}"`).join(",")})`), "prune categories");
+
   for (const [i, it] of k.items.entries()) {
     const item = must(await db.from("menu_items").upsert({
       business_id: businessId, category_id: catId[it.category], cuisine_key: it.cuisine, slug: it.slug,
@@ -97,6 +109,10 @@ async function seedKitchen(k) {
         is_default: Boolean(isDefault), sort_order: (vi + 1) * 10 })),
       { onConflict: "menu_item_id,name" },
     ), `variants ${it.slug}`);
+    const keepVariants = it.variants.map(([name]) => name);
+    const staleVariants = must(await db.from("menu_variants").select("id, name").eq("menu_item_id", item.id), "list variants")
+      .filter((v) => !keepVariants.includes(v.name));
+    if (staleVariants.length) must(await db.from("menu_variants").delete().in("id", staleVariants.map((v) => v.id)), "prune variants");
 
     must(await db.from("menu_item_allergens").delete().eq("menu_item_id", item.id), "clear allergens");
     if (it.allergens.length) must(await db.from("menu_item_allergens").insert(it.allergens.map((a) => ({ menu_item_id: item.id, allergen_key: a }))), "allergens");

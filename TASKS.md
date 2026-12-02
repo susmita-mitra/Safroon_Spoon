@@ -117,6 +117,16 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 ---
 
 ## Phase 2 — Marketplace (§5, §7, §9)
+
+**Approved decisions:** A sign-in required for cart · B synthetic seed on live project · C verified reviews in P2 · D homepage cuisines from DB · **no beef items anywhere** (owner policy).
+**Migration plan:** 0006 catalogue ✅ · 0007 availability ✅ · 0008 availability min-quantity fix · 0009 customers · 0010 commerce · 0011 reviews.
+
+### Milestone 1 — catalogue, availability, seed
+- [x] 0006 catalogue + 0007 availability (applied live) · 22 DB tests · fixture validation
+- [x] Synthetic seed applied live (6 kitchens, 25 dishes; idempotent) · `db:verify-live` 23/23
+- [x] Bug found live: dishes with min_quantity > 1 showed "sold out" → 0008 fix + 5 regression tests (fail without fix, pass with it)
+- [x] No-beef policy: 5 beef dishes, 1 beef variant and 2 copy lines replaced; seed now prunes withdrawn rows; guard test
+- [ ] **Owner:** apply 0008 · **then (with approval):** re-run `db:seed` to remove beef dishes from the live project · re-run `db:verify-live`
 - [ ] Migrations: cuisines/categories, menu_items, variants, ingredients, allergens (+ joins), availability, preorder_rules, inventory, daily_capacity, customer_addresses, favorites, carts, cart_items, orders, order_items, order_status_history, payment_records, delivery_zones, coupons, discounts, coupon_redemptions, idempotency_keys
 - [ ] Public pages: /discover, /chefs, /chefs/[slug], /food/[slug], /catering (public), /how-it-works, /become-a-chef, /pricing, /about, /contact
 - [ ] Search (FTS + trigram) by food, cuisine, chef, location, dietary, category
