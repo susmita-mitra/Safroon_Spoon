@@ -19,7 +19,9 @@
     "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "db:combine": "node scripts/build-combined-migration.mjs",
     "db:verify-live": "node --env-file=.env.local scripts/verify-live-db.mjs",
-    "e2e:live-auth": "node --env-file=.env.local scripts/e2e-live-auth.mjs"
+    "e2e:live-auth": "node --env-file=.env.local scripts/e2e-live-auth.mjs",
+    "db:seed": "node --env-file=.env.local scripts/seed-marketplace.mjs",
+    "db:seed:remove": "node --env-file=.env.local scripts/seed-marketplace.mjs --remove"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

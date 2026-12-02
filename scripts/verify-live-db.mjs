@@ -115,6 +115,23 @@ try {
   const { data: pubSettings } = await anon.from("platform_settings").select("key");
   const keys = (pubSettings ?? []).map((r) => r.key);
   check("public settings visible, private hidden", keys.includes("regions.catalog") && !keys.includes("commerce.commission_bps"));
+
+  // ---- Phase 2 · catalogue & availability (migrations 0006–0007)
+  const { data: cuisines, error: cuisineErr } = await anon.from("cuisines").select("key");
+  check("catalogue reference data is public", !cuisineErr && (cuisines ?? []).length >= 9, cuisineErr?.message);
+  const { error: stockErr } = await anon.from("inventory_records").select("id").limit(1);
+  check("stock levels are private (anon denied)", Boolean(stockErr), stockErr?.code);
+  const { error: writeErr } = await a.client.from("menu_items").insert({ business_id: bizId, slug: "qa-x", name: "QA dish" });
+  check("menus are read-only via the API in Phase 2", Boolean(writeErr), writeErr?.code);
+  const { data: draftItems } = await anon.from("menu_items").select("id").eq("business_id", bizId);
+  check("draft business has no public menu", (draftItems ?? []).length === 0);
+  const { data: published } = await anon.from("menu_items").select("id, slug").limit(50);
+  if ((published ?? []).length) {
+    const { data: avail, error: availErr } = await anon.rpc("item_availability", { p_item_id: published[0].id });
+    check("public availability works and hides stock counts", !availErr && avail && !("quantity" in avail), availErr?.message ?? JSON.stringify(avail));
+  } else {
+    console.log("SKIP  public availability (no published items yet — run npm run db:seed)");
+  }
 } catch (e) {
   check("run completed", false, e.message);
 } finally {
