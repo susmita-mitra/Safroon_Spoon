@@ -1,0 +1,52 @@
+{
+  "brand": {
+    "name": "KhaiKhai AI",
+    "nameBn": "খাইখাই AI",
+    "tagline": "খেতে ভালোবাসি!",
+    "promise": "A Taste of Home, Everywhere."
+  },
+  "nav": {
+    "home": "Home",
+    "discover": "Discover",
+    "chefs": "Chefs",
+    "catering": "Catering",
+    "howItWorks": "How It Works",
+    "becomeAChef": "Become a Chef",
+    "about": "About",
+    "signIn": "Sign In",
+    "skipToContent": "Skip to main content",
+    "language": "Language"
+  },
+  "appNav": {
+    "overview": "Overview",
+    "orders": "Orders",
+    "menu": "Menu",
+    "availability": "Availability",
+    "catering": "Catering",
+    "customers": "Customers",
+    "pricing": "Pricing",
+    "compliance": "Compliance",
+    "marketing": "Marketing Studio",
+    "analytics": "Analytics",
+    "aiAssistant": "AI Assistant",
+    "settings": "Settings"
+  },
+  "common": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "empty": "Nothing here yet",
+    "error": "Something went wrong",
+    "permissionDenied": "You don't have permission to view this",
+    "offline": "This service is currently unavailable",
+    "save": "Save",
+    "cancel": "Cancel",
+    "simulated": "Simulated",
+    "synthetic": "Synthetic demo data",
+    "estimate": "Estimate"
+  },
+  "foundation": {
+    "status": "Foundation in progress",
+    "body": "The KhaiKhai AI foundation is set up. The cinematic homepage arrives in Phase 1.",
+    "viewDesignSystem": "View the design system"
+  }
+}

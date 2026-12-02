@@ -1,0 +1,52 @@
+{
+  "brand": {
+    "name": "KhaiKhai AI",
+    "nameBn": "খাইখাই AI",
+    "tagline": "খেতে ভালোবাসি!",
+    "promise": "ঘরের স্বাদ, সবখানে।"
+  },
+  "nav": {
+    "home": "হোম",
+    "discover": "খুঁজুন",
+    "chefs": "শেফ",
+    "catering": "ক্যাটারিং",
+    "howItWorks": "যেভাবে কাজ করে",
+    "becomeAChef": "শেফ হোন",
+    "about": "আমাদের কথা",
+    "signIn": "সাইন ইন",
+    "skipToContent": "মূল কন্টেন্টে যান",
+    "language": "ভাষা"
+  },
+  "appNav": {
+    "overview": "সারসংক্ষেপ",
+    "orders": "অর্ডার",
+    "menu": "মেনু",
+    "availability": "প্রাপ্যতা",
+    "catering": "ক্যাটারিং",
+    "customers": "গ্রাহক",
+    "pricing": "মূল্য নির্ধারণ",
+    "compliance": "কমপ্লায়েন্স",
+    "marketing": "মার্কেটিং স্টুডিও",
+    "analytics": "অ্যানালিটিক্স",
+    "aiAssistant": "AI সহকারী",
+    "settings": "সেটিংস"
+  },
+  "common": {
+    "loading": "লোড হচ্ছে…",
+    "retry": "আবার চেষ্টা করুন",
+    "empty": "এখনো কিছু নেই",
+    "error": "কিছু একটা সমস্যা হয়েছে",
+    "permissionDenied": "এটি দেখার অনুমতি আপনার নেই",
+    "offline": "এই সেবাটি এখন পাওয়া যাচ্ছে না",
+    "save": "সংরক্ষণ করুন",
+    "cancel": "বাতিল",
+    "simulated": "সিমুলেটেড",
+    "synthetic": "কৃত্রিম ডেমো ডেটা",
+    "estimate": "আনুমানিক"
+  },
+  "foundation": {
+    "status": "ভিত্তি তৈরির কাজ চলছে",
+    "body": "খাইখাই AI-এর ভিত্তি প্রস্তুত। সিনেমাটিক হোমপেজ আসছে প্রথম ধাপে।",
+    "viewDesignSystem": "ডিজাইন সিস্টেম দেখুন"
+  }
+}
