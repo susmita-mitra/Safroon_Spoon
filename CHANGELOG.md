@@ -4,6 +4,19 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Phase 1 — live verification (2026-12-02)
+
+#### Added
+- Migration `0005_api_grants`: explicit least-privilege table grants per role (ADR-013).
+- `npm run e2e:live-auth`: real-browser auth journey against the hosted project (no emails sent; uses admin-generated one-time tokens through our own callback).
+
+#### Fixed
+- **All Data API calls returned 42501**: the hosted project has no default grants on `public`; migrations relied on them. The PGlite shim had mirrored the old permissive default, hiding it — shim is now strict (no default grants, no implicit EXECUTE).
+- **Onboarding role selection never updated the UI** (Business name field never appeared): RHF `form.watch()` returns stale values under the React Compiler → `useWatch`.
+
+#### Verification (actually executed against the live project)
+- `db:verify-live` 18/18 · `e2e:live-auth` 22/22 · unit+DB 66/66 · lint/typecheck ✔ · test data cleaned up (0 leftover users/businesses).
+
 ### Phase 1 — Foundation & visual identity (2026-12-02)
 
 #### Added

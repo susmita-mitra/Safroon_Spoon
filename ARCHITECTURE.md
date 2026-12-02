@@ -54,6 +54,7 @@ notifications, AI · honest labelling of simulated/synthetic/estimated data.
 | ADR-010 | Authorization denials inside SQL functions are audited and **returned** (`{ok:false}`), not raised | A raised exception rolls back the transaction, silently discarding the denial's audit row (found by the RLS test suite). Validation errors still raise. | — |
 | ADR-011 | DB tests run on PGlite (Postgres WASM) with a minimal Supabase shim | No Docker on the dev machine; tests our SQL/RLS in `npm test`. Live checks (`db:verify-live`) cover the real Supabase stack. | Docker available → add `supabase start` CI job |
 | ADR-012 | Locale switcher is a `<form>` posting to a Server Action | Works before hydration and without JS (progressive enhancement); hydration-time clicks were being lost on heavy pages. | — |
+| ADR-013 | Explicit, least-privilege GRANTs per table and role in every migration; test shim mirrors the strict hosted project (no default grants, no implicit EXECUTE) | The hosted project returned 42501 for all tables: newer Supabase projects do not auto-grant on `public`. The old permissive shim had hidden this. | — |
 
 ## 3. Technology stack (verified versions, 2026-12-02)
 

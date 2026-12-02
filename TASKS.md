@@ -2,7 +2,7 @@
 
 Status: `[x]` done & verified · `[~]` in progress / partial · `[ ]` not started · `[!]` blocked (reason given)
 Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
-**Current gate:** Phase 1 code complete and verified locally; **hosted DB apply + live verification pending (owner action)**. **Phase 2 must not start until the user explicitly instructs.**
+**Current gate:** Phase 1 complete — verified locally and against the live Supabase project (18/18 live DB checks, 22/22 live auth journey). **Phase 2 must not start until the user explicitly instructs.**
 
 ---
 
@@ -36,7 +36,7 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 
 ---
 
-## Phase 1 — Foundation & visual identity (§2, §3, §4, §16–19, §26)  — 🟡 code complete; live DB verification pending
+## Phase 1 — Foundation & visual identity (§2, §3, §4, §16–19, §26)  — ✅ complete
 
 ### P1-BRAND Brand assets (§2)
 - [x] Monogram (steaming handi) as pure SVG paths — `LogoMark` (colour / mono-ivory / mono-forest)
@@ -90,8 +90,9 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 - [x] 23 RLS/security tests on PGlite (escalation, tenant isolation, column guards, audit append-only + tamper detection, settings visibility)
 - [x] `role_permissions` ↔ `roles.ts` drift test
 - [x] Combined transactional SQL for the SQL Editor (`npm run db:combine`) — verified to apply cleanly
-- [!] **Apply to hosted project — waiting on owner** (chose to paste SQL in the SQL Editor)
-- [ ] Live verification `npm run db:verify-live` (script ready; runs after apply)
+- [x] Applied to hosted project via SQL Editor (0001–0004, then 0005)
+- [x] `0005_api_grants`: explicit least-privilege grants — hosted project has no default grants on `public` (ADR-013); test shim made equally strict
+- [x] Live verification `npm run db:verify-live`: **18/18 passed** (RLS, escalation, tenant isolation, column guards, audit append-only + hash chain, settings visibility)
 - [ ] Generated TS types (`db:types` needs CLI access; will hand-maintain or generate once linked)
 
 ### P1-AUTH Authentication & roles (§4)
@@ -102,7 +103,9 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 - [x] Onboarding: customer / home chef / caterer → profile, role, business shell; admin roles impossible
 - [x] Audit: sign-in (success; failures with pseudonymous email fingerprint), sign-up, reset, sign-out, onboarding, business creation, role changes
 - [x] Honest "not configured" state; `/app` public entry showing real roles & businesses
-- [ ] End-to-end sign-up → confirm → onboarding against the live project (after DB apply + redirect URL config)
+- [x] Live browser journey `npm run e2e:live-auth`: **22/22** — confirmation token → /auth/callback → session → onboarding (home chef) → /app real roles/business → sign-out → sign-in (wrong + right password) → recovery → reset → one-time token reuse rejected → audit trail + hash chain intact, no raw email in audit, zero console errors
+- [x] Fixed: onboarding role cards never updated (RHF `watch()` + React Compiler) → `useWatch`
+- [ ] Real inbox delivery of confirmation/reset emails (needs owner's own address or custom SMTP — not run)
 
 ### P1-QA Verification
 - [x] Unit + DB: 66 tests (money, roles, env, schemas, redirect guard, capability, color contrast, cn merge, i18n parity, SQL drift, RLS)

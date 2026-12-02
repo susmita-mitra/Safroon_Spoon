@@ -5,7 +5,7 @@
  * The shim reproduces exactly what our migrations depend on:
  *   - roles anon / authenticated / service_role (service_role BYPASSRLS)
  *   - auth.users + auth.uid() reading PostgREST-style `request.jwt.claims`
- *   - Supabase's default grants on schema public
+ *   - the hosted project's STRICT privileges (no default grants on public)
  * It is NOT a full Supabase; tests here verify our SQL, not Supabase itself.
  * The same migrations are applied to the hosted project (see docs/DATABASE.md).
  */
@@ -34,10 +34,10 @@ create function auth.uid() returns uuid language sql stable as $$
 $$;
 grant execute on function auth.uid() to anon, authenticated, service_role;
 
-grant usage on schema public to anon, authenticated, service_role;
-alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
-alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
-alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
+-- Mirrors the hosted project (verified 2026-12-02): NO default table grants to the
+-- API roles, and no implicit EXECUTE for PUBLIC on new functions. Every grant
+-- must be explicit in our migrations, exactly as in production.
+alter default privileges revoke execute on functions from public;
 `;
 
 export type Actor = { kind: "anon" } | { kind: "service" } | { kind: "user"; id: string };

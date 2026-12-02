@@ -12,10 +12,16 @@ Last updated: 2026-12-02 (Phase 1 — foundation & visual identity).
   illustration + 3D are used meanwhile.
 
 ## Infrastructure blockers
-- **Hosted Supabase connected, migrations NOT yet applied.** API keys cannot run DDL; the owner will paste
-  `supabase/combined/apply.sql` in the SQL Editor. Until then onboarding/roles fail on the live project.
-- Supabase Auth **redirect URLs** must include `http://localhost:3000/auth/callback` (and the production URL later)
-  or email confirmation/reset links will be rejected.
+- Migrations 0001–0005 applied to the hosted project via the SQL Editor (no CLI link); future migrations
+  are applied the same way (`npm run db:combine -- --from <version>`). Live checks pass.
+- **Real email delivery is unverified.** Automated tests use admin-generated one-time tokens (no email sent).
+  Supabase's default SMTP only delivers to project team members and is heavily rate-limited; real users need
+  custom SMTP before launch.
+- **Email templates use Supabase defaults (PKCE link).** PKCE confirmation only works in the same browser that
+  signed up; opening the email on another device fails. Recommended: set the Confirm-signup and Reset-password
+  templates to our token_hash link (`{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=…&next=…`),
+  which the callback already supports and the live journey verified.
+- Production redirect URL must be added to Supabase Auth when deployed (localhost is configured).
 - Supabase's built-in email sender is heavily rate-limited on the free tier; real sign-up volume needs custom SMTP.
 - **The Supabase secret key was shared in chat** — rotate it after Phase 1 (Settings → API Keys).
 - Docker absent → no local Supabase; SQL/RLS verified on PGlite (ADR-011), which shims Supabase roles/auth only.

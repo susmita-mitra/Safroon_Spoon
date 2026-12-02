@@ -34,9 +34,10 @@ describe("signup trigger", () => {
 });
 
 describe("profiles RLS", () => {
-  it("users see only their own profile; anon sees none", async () => {
+  it("users see only their own profile; anon has no access at all", async () => {
     expect(await t.as(U(alice), `select id from profiles`)).toEqual([{ id: alice }]);
-    expect(await t.as(anon, `select id from profiles`)).toEqual([]);
+    // Stronger than RLS filtering: anon holds no SELECT grant on profiles.
+    await expectDenied(t.as(anon, `select id from profiles`));
   });
 
   it("admins with admin.users.manage can read all profiles", async () => {

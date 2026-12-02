@@ -18,7 +18,8 @@
     "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "db:combine": "node scripts/build-combined-migration.mjs",
-    "db:verify-live": "node --env-file=.env.local scripts/verify-live-db.mjs"
+    "db:verify-live": "node --env-file=.env.local scripts/verify-live-db.mjs",
+    "e2e:live-auth": "node --env-file=.env.local scripts/e2e-live-auth.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useWatch } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "motion/react";
@@ -38,7 +39,9 @@ export function OnboardingForm({
       router.refresh();
     },
   );
-  const role = form.watch("role");
+  // useWatch (not form.watch): the React Compiler memoizes renders that read the
+  // stable `form` object, so watch() would return a stale role and never re-render.
+  const role = useWatch({ control: form.control, name: "role" });
   const errs = form.formState.errors;
 
   if (done) {
