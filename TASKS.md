@@ -2,7 +2,7 @@
 
 Status: `[x]` done & verified · `[~]` in progress / partial · `[ ]` not started · `[!]` blocked (reason given)
 Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
-**Current gate:** Phase 1 complete — verified locally and against the live Supabase project (18/18 live DB checks, 22/22 live auth journey). **Phase 2 must not start until the user explicitly instructs.**
+**Current gate:** Phase 2 · Milestone 2 — code complete and verified locally (E2E 167 passed / 10 skipped by design / 0 failed, 2026-12-08). Remaining, each needing separate owner approval: confirm the live `0009` version record · `db:seed` (featured dishes) · `db:verify-live` · git checkpoint (work is uncommitted). **Milestone 3 must not start until the user explicitly instructs.**
 
 ---
 
@@ -129,26 +129,33 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 - [x] 0008 applied · seed re-run (6 beef dishes + 1 variant removed live) · `db:verify-live` 23/23 · protected data unchanged (snapshot diff)
 ### Milestone 2 — discover, search, filters, kitchen & dish pages
 - [x] **Privacy fix:** anon could read `businesses.owner_id`, `chef_businesses.daily_order_limit`, `preorder_rules.max_per_day` (verified live) → column-scoped grants (0009)
-- [x] `search_dishes` (SECURITY INVOKER, RLS applies): FTS (simple) + trigram typo tolerance over dish names (en/bn), kitchen names, cuisine names; filters combine (cuisine ANY · category ANY · dietary ALL · allergens NONE · currency-scoped price · availability · fulfilment · prep time · kitchen · editorial slugs); sorts; pagination with stable total; limits clamped
+- [x] `search_dishes` (SECURITY INVOKER, RLS applies): full-text (`simple` config) over dish names en/bn (weight A) **and dish descriptions en/bn (weight C)**; substring + trigram typo tolerance on dish names en/bn; kitchen names (substring + trigram); cuisine names en/bn (substring). Not text-searched: kitchen city (the /chefs directory searches it), dietary tags and categories (those are filters); filters combine (cuisine ANY · category ANY · dietary ALL · allergens NONE · currency-scoped price · availability · fulfilment · prep time · kitchen · editorial slugs); sorts; pagination with stable total; limits clamped
 - [x] `discover_facets` (counts over the public catalogue) · `list_kitchens` (public directory) · `discover.featured_dishes` setting
 - [x] /discover: search, filter sidebar + mobile drawer (auto-submit, works without JS), removable chips, clear filters, sort, pagination, empty state, landing rows (cuisines, featured, available today, kitchens)
-- [x] /chefs directory (name/city search, cuisine filter) · /chefs/[slug] (public details, Mon–Sun hours in kitchen time zone, closures, menu by course) · /food/[slug] (variants, portion, min order, prep, fulfilment, ingredients, allergens + warning, declared dietary, cutoff/lead/weekday rules, earliest slot in kitchen time zone)
-- [x] Loading skeletons; 404 for unknown slugs; Sample labelling; bilingual UI
-- [x] Tests: 22 DB (privacy, search, filters, facets, kitchens, slugs) · 23 unit (params, formatting) · Playwright spec (17 tests) + 4 axe pages — **e2e pending migration 0009 on live**
+- [x] /chefs directory (name/tagline/city search, cuisine filter) · /chefs/[slug] (public details, Mon–Sun hours in kitchen time zone, closures, menu by course) · /food/[slug] (variants, portion, min order, prep, fulfilment, ingredients, allergens + warning, declared dietary, cutoff/lead/weekday rules, earliest slot in kitchen time zone)
+- [x] Loading skeletons (/discover, /chefs directory; detail pages stream their secondary sections via in-page `<Suspense>`), all announced to screen readers (`role="status"`, verified 2026-12-08); 404 for unknown slugs; Sample labelling; bilingual UI
+- [x] Tests: 22 DB (privacy, search, filters, facets, kitchens, slugs) · 23 unit (params, formatting) · Playwright spec (17 tests) + 4 axe pages — E2E run against the live catalogue 2026-12-08: all pass
 - [x] Security review of 0009 (2026-12-04): A owner_id now hidden from authenticated too · C closure reasons private (public shows dates + reopening) · B capacity hidden from members = accepted, documented · 16 regression tests (6 fail on the pre-review 0009)
-- [ ] **Owner:** apply 0009 · **then (with approval):** `db:seed` (sets featured dishes) · run e2e + axe + visual check
+- [x] Homepage cuisines from DB (Decision D): `listCuisines()` in `src/server/catalog/queries.ts` + `CollectionsSection` with static fallback (`SAMPLE_CHEFS` preserved)
+- [~] **Live `0009`:** read-only check with the publishable key (2026-12-08): `business_closures.reason`, `businesses.owner_id`, `preorder_rules.max_per_day` all return `42501` → the security-reviewed `0009` appears to be live (the 2026-12-06 check had found `reason` exposed). **Owner:** confirm the version row in `supabase_migrations.schema_migrations` · **then (with approval):** `db:seed` (sets `discover.featured_dishes`, still `[]` live) · `db:verify-live`
+- [x] Fixed 3 E2E failures in `tests/e2e/marketplace.spec.ts` (9 across 3 projects) — verified 2026-12-08: verify ✔ (174 tests) · build ✔ (24 routes) · E2E 167 passed / 10 skipped by design / 0 failed
+  - `dal` search: the test expectation was outdated, not the search — dish descriptions are in the search vector by design and Bhuna Khichuri's mentions "moong dal". Expectation updated; search unchanged.
+  - Unknown `/food/[slug]` → 200: `food/[slug]/loading.tsx` started streaming (status 200) before `notFound()`. Removed it; the "more from this kitchen" row streams in its own `<Suspense>` after the dish lookup.
+  - Unknown `/chefs/[slug]` → 200: same, plus the **parent** `chefs/loading.tsx` also wrapped `[slug]`. Removed `[slug]/loading.tsx` (menu streams in an in-page `<Suspense>`) and moved the directory's `page.tsx` + `loading.tsx` into the route group `chefs/(directory)/` (Next.js documented pattern) so the skeleton applies to `/chefs` only. URLs unchanged.
 - [ ] **Phase 3 prerequisite:** membership-checked SECURITY DEFINER read for owners' capacity + closure reasons (do NOT re-grant columns)
 - [ ] **Phase 5 prerequisite:** permission-checked admin function for owner information
 - [~] "Popular" dishes: needs real order data (Milestone 4); page shows an honest note instead
 - [ ] Rating filter (reviews, 0012) · distance filter (maps, Phase 3) · dish photos (Storage uploads, Phase 3)
 
-### Remaining Phase 2 scope (Milestones 3–5)
-- [ ] Migrations: cuisines/categories, menu_items, variants, ingredients, allergens (+ joins), availability, preorder_rules, inventory, daily_capacity, customer_addresses, favorites, carts, cart_items, orders, order_items, order_status_history, payment_records, delivery_zones, coupons, discounts, coupon_redemptions, idempotency_keys
-- [ ] Public pages: /discover, /chefs, /chefs/[slug], /food/[slug], /catering (public), /how-it-works, /become-a-chef, /pricing, /about, /contact
-- [ ] Search (FTS + trigram) by food, cuisine, chef, location, dietary, category
-- [ ] Filters: price, availability, cuisine, dietary, allergens, prep time, fulfilment, rating, distance (when reliable)
-- [ ] Configurable cultural categories & seasonal collections
-- [ ] Food listing fields per §5 (allergens, dietary tags, cutoff, min qty, fulfilment, chef info)
+### Phase 2 scope overview (Milestones 1–5)
+- [x] Migrations (M1–M2): cuisines/categories, menu_items, variants, ingredients, allergens (+ joins), availability, preorder_rules, inventory, daily_capacity (`0006`–`0009`)
+- [ ] Migrations (M3–M5): customer_addresses, favorites, carts, cart_items, orders, order_items, order_status_history, payment_records, delivery_zones, coupons, discounts, coupon_redemptions, idempotency_keys, reviews
+- [x] Public pages (M2): /discover, /chefs, /chefs/[slug], /food/[slug]
+- [ ] Public pages: /catering (public), /how-it-works, /become-a-chef, /pricing, /about, /contact (currently honest placeholders)
+- [~] Search (FTS + trigram): food ✔ (names + descriptions), cuisine ✔, chef ✔, location (kitchen city in the /chefs directory only), dietary & category as filters ✔
+- [~] Filters: price, availability, cuisine, dietary, allergens, prep time, fulfilment ✔ · rating (needs reviews, 0012) · distance (needs geocoding, Phase 3)
+- [~] Configurable cultural categories (`cuisines` table, homepage + /discover) ✔ · seasonal collections not built
+- [x] Food listing fields per §5 shown on /food/[slug] (allergens, dietary tags, cutoff, min qty, fulfilment, chef info); editing is Phase 3
 - [ ] Favourites (foods) + saved chefs + wishlist
 - [ ] Cart (variants, customisation, instructions, one vendor per checkout), totals, delivery charge by zone, coupons
 - [ ] Checkout: auth, address, pickup/delivery, scheduled preorder & fulfilment window, **simulated payment** label

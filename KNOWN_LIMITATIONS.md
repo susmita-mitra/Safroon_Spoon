@@ -1,19 +1,33 @@
 # Known Limitations
 
 Honest list of what is missing, simulated, or constrained. Updated at every phase end.
-Last updated: 2026-12-02 (Phase 1 — foundation & visual identity).
+Last updated: 2026-12-08 (Phase 2 · Milestone 2 — E2E 404 fixes verified; read-only project audit).
 
 ## Product scope (current state)
-- Built: brand, cinematic homepage, auth (register/login/reset/onboarding), roles & tenancy schema, audit log.
-- **Not built yet:** marketplace (discover, storefronts, cart, orders), dashboards, catering, pricing, compliance,
-  AI, admin, demos, competition docs routes. Their nav targets show an honest "being built" placeholder.
+- Built: brand, cinematic homepage (with DB-driven cuisines and labelled sample chefs), auth (register/login/reset/onboarding), roles & tenancy schema, audit log, catalogue/availability schema (`0006`–`0009`), `/discover`, `/chefs`, `/chefs/[slug]`, `/food/[slug]`.
+- **Not built yet:** cart, checkout, orders, preorders, reviews, dashboards (`/app/*`), catering, pricing, compliance,
+  AI, admin (`/admin/*`), demos, competition docs routes.
+  - Public nav/footer targets that are not built (`/catering`, `/catering/request`, `/how-it-works`,
+    `/become-a-chef`, `/pricing`, `/about`, `/contact`) show an honest "being built" placeholder.
+  - `/app/*` sub-routes, `/admin/*`, `/demo-user`, `/demo-admin` and the governance routes (`/prompt`, `/docs`,
+    `/presentation`, `/pitchdeck`, `/architecture`, `/data`, `/security`, `/audit`) do not exist yet and return 404.
+    Nothing links to them (`APP_NAV` in `src/config/site.ts` is defined but not rendered). CLAUDE.md's note that the
+    spec is "served at `/prompt`" describes the plan, not the current build.
+  - `/app` is an entry page only (real roles and businesses for signed-in users), not a workspace.
 - Homepage chef cards are **labelled sample profiles**; the reviews area is an empty state (no fake testimonials).
 - **No food photography yet**: needs licensed images (official Unsplash API key or owner-supplied). Original
   illustration + 3D are used meanwhile.
 
 ## Infrastructure blockers
-- Migrations 0001–0005 applied to the hosted project via the SQL Editor (no CLI link); future migrations
-  are applied the same way (`npm run db:combine -- --from <version>`). Live checks pass.
+- Migrations are applied to the hosted project via the SQL Editor (no CLI link), using
+  `npm run db:combine -- --from <version>`. `0001`–`0008` are recorded as applied and live-verified
+  (`db:verify-live` 23/23, 2026-12-02, after `0008`).
+- **`0009` live status is inferred, not confirmed.** A read-only check on 2026-12-08 (publishable key) found
+  `businesses.owner_id`, `preorder_rules.max_per_day` and `business_closures.reason` all blocked (`42501`),
+  consistent with the security-reviewed `0009` (the 2026-12-06 check had found `reason` still exposed). Its row in
+  `supabase_migrations.schema_migrations` has **not** been checked. `db:verify-live` has not been re-run since `0009`.
+- **Featured dishes row is empty live**: `discover.featured_dishes` is `[]` until `db:seed` is re-run (owner approval
+  pending). /discover simply omits the row.
 - **Real email delivery is unverified.** Automated tests use admin-generated one-time tokens (no email sent).
   Supabase's default SMTP only delivers to project team members and is heavily rate-limited; real users need
   custom SMTP before launch.
@@ -23,13 +37,16 @@ Last updated: 2026-12-02 (Phase 1 — foundation & visual identity).
   which the callback already supports and the live journey verified.
 - Production redirect URL must be added to Supabase Auth when deployed (localhost is configured).
 - Supabase's built-in email sender is heavily rate-limited on the free tier; real sign-up volume needs custom SMTP.
-- **The Supabase secret key was shared in chat** — rotate it after Phase 1 (Settings → API Keys).
+- **The Supabase secret key was shared in chat** — rotate it after Phase 1 (Settings → API Keys). **Still not
+  rotated** as of 2026-12-08 (rotation needs separate owner approval).
 - Docker absent → no local Supabase; SQL/RLS verified on PGlite (ADR-011), which shims Supabase roles/auth only.
 - **No Gemini API key.** All AI features will be built with deterministic fallbacks; Gemini paths
   can only be verified once a key is provided.
 - **Cloudflare deployment not attempted.** No Cloudflare account/credentials configured. OpenNext
   officially targets Linux/macOS; on Windows the `cf:*` scripts may need WSL or CI.
-- **No git remote / GitHub repository** yet.
+- **No git remote / GitHub repository** yet; no CI workflow; no `wrangler` / OpenNext config file in the repo.
+- **Work since commit `1bdbf33` is uncommitted** (homepage DB cuisines, E2E 404 fixes, doc updates of
+  2026-12-06 and 2026-12-08). Git checkpoint awaits owner approval.
 
 ## Architectural trade-offs (see ARCHITECTURE.md ADRs)
 - ADR-001: Next.js Cache Components disabled → no Partial Prerendering; pages using cookies
@@ -67,10 +84,39 @@ Last updated: 2026-12-02 (Phase 1 — foundation & visual identity).
 - `npm audit`: 7 advisories in `ws` via wrangler/miniflare (dev-only tooling). The suggested fix downgrades
   wrangler to v3 (breaks OpenNext); tracking upstream.
 - `THREE.Clock` deprecation warning originates inside @react-three/fiber (upstream).
-- Auth session refresh happens only in Server Actions / Route Handlers (no proxy.ts, ADR-002).
+- Auth session refresh happens only in Server Actions / Route Handlers (no proxy.ts, ADR-002). Server-rendered
+  pages may treat a user as signed out once the access token expires, until an action/route refreshes it —
+  must be addressed before the Phase 3 dashboards.
+
+### Found in the 2026-12-08 audit (unresolved, none blocking Milestone 2)
+- Homepage collections now list every active cuisine from the DB (9), but only 4 currently have dishes; the other
+  5 cards lead to an empty /discover result (honest empty state). Owner decision pending: hide empty cuisines or keep.
+- `resetPasswordAction` accepts any signed-in session (not only a recovery session) and does not ask for the
+  current password.
+- `getKitchen` (`src/server/catalog/queries.ts`) ignores errors from its secondary queries (hours, closures,
+  chef details) and computes "upcoming closures" from the UTC date rather than the kitchen's time zone.
+- No generated Supabase TypeScript types (`db:types` needs a CLI link); query results are cast by hand.
+- Scaffolding not used yet: `APP_NAV`, `requirePermission` / `PermissionError`, `createSupabaseBrowserClient`,
+  `isAiConfigured`, `isDemoModeEnabled`, `src/lib/motion/tokens.ts`, and shadcn `alert`, `card`, `dropdown-menu`,
+  `radio-group`, `separator`, `sonner`, `textarea`. `GridSkeleton`'s `detail` variant lost its only user when
+  `food/[slug]/loading.tsx` was removed.
+- Dark-mode tokens exist (`.dark` in `globals.css`) but there is no theme provider or toggle.
+- `tsconfig.json` includes `.next/dev/types/**`: after moving or renaming a route, a stale dev validator from an
+  earlier `next dev` run breaks `npm run typecheck` until `next dev` regenerates it (or that folder is deleted).
+- **Streamed sections keep HTTP 200 on failure.** `/chefs/[slug]` (menu) and `/food/[slug]` ("more from this
+  kitchen") stream those sections in an in-page `<Suspense>` after the page shell is sent. Unknown slugs still
+  return a real 404 (`notFound()` runs before streaming), but if a streamed section's query fails, the error UI
+  renders inside an already-started 200 response (previously a page-level failure returned 500). Users see the
+  same error page; server logs and monitoring see 200 — use server-side error logging, not status codes, to alert
+  on these failures.
+- No Content-Security-Policy header yet (planned for Phase 7).
+- Docs drift: `docs/DATABASE.md` lists only the Phase 1 tables.
 
 ## Verification gaps
-- axe covers 7 key pages; manual screen-reader (NVDA/VoiceOver) review not yet done.
+- axe covers 11 URLs (7 core pages + 4 marketplace pages); manual screen-reader (NVDA/VoiceOver) review not yet done.
+- Latest local verification (2026-12-08): verify ✔ (174 tests) · build ✔ · E2E 167 passed / 10 skipped by design /
+  0 failed. Live-write checks (`db:verify-live`, `e2e:live-auth`) were last run on 2026-12-02 (23/23 after `0008`,
+  22/22) and have not been re-run since `0009`.
 - No Lighthouse / Core Web Vitals measurements yet.
 - Free-tier limits (Supabase, Gemini, Cloudflare Workers) have not been re-verified; must be checked
   against provider docs immediately before deployment.

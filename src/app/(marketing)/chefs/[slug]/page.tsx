@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Bike, Info, MapPin, ShoppingBag } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Container, Eyebrow } from "@/components/layout/container";
 import { PlateArt } from "@/components/marketing/plate-art";
 import { INTL_LOCALE, isLocale } from "@/i18n/config";
@@ -27,7 +29,7 @@ export default async function KitchenPage({ params }: PageProps<"/chefs/[slug]">
   if (!SLUG.test(slug)) notFound();
   const kitchen = await getKitchen(slug);
   if (kitchen === null) notFound();
-  const [t, locale] = await Promise.all([getTranslations("market"), getLocale()]);
+  const [t, tc, locale] = await Promise.all([getTranslations("market"), getTranslations("common"), getLocale()]);
   if (!kitchen) {
     return (
       <Container className="pt-32 pb-24 text-center">
@@ -36,19 +38,11 @@ export default async function KitchenPage({ params }: PageProps<"/chefs/[slug]">
     );
   }
   const intl = INTL_LOCALE[isLocale(locale) ? locale : "en"];
-  const [facets, dishes] = await Promise.all([getFacets(), searchDishes(emptyFilters(), { kitchen: slug, pageSize: 48 })]);
+  const facets = await getFacets();
   const name = (f: { nameEn: string; nameBn: string }) => localized(locale, f.nameEn, f.nameBn);
   const cuisineNames = Object.fromEntries((facets?.cuisines ?? []).map((c) => [c.key, name(c)]));
-  const dietNames = Object.fromEntries((facets?.dietary ?? []).map((d) => [d.key, name(d)]));
   const palettes = Object.fromEntries((facets?.cuisines ?? []).map((c) => [c.key, c.palette ?? []]));
   const mainPalette = (palettes[kitchen.cuisineTags[0] ?? ""] ?? []) as string[];
-
-  // Group the menu by course, keeping DB order (search sorts by name within).
-  const groups = new Map<string, DishSummary[]>();
-  for (const d of dishes?.items ?? []) {
-    const key = d.category ?? t("kitchen.uncategorised");
-    groups.set(key, [...(groups.get(key) ?? []), d]);
-  }
   const schedule = weeklySchedule(kitchen.hours);
   const todayIso = isoWeekdayIn(kitchen.timeZone);
   const date = (d: string) => new Intl.DateTimeFormat(intl, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`));
@@ -92,22 +86,9 @@ export default async function KitchenPage({ params }: PageProps<"/chefs/[slug]">
       <Container className="grid gap-12 py-14 lg:grid-cols-[1fr_20rem]">
         <section aria-labelledby="menu-h" className="min-w-0 space-y-10">
           <h2 id="menu-h" className="font-display text-display-md text-primary">{t("kitchen.menu")}</h2>
-          {groups.size ? (
-            [...groups.entries()].map(([group, items]) => (
-              <section key={group} aria-label={group}>
-                <h3 className="mb-4 text-sm font-bold tracking-[0.18em] text-brand uppercase">{group}</h3>
-                <ul className="grid gap-5 sm:grid-cols-2">
-                  {items.map((d) => (
-                    <li key={d.slug}>
-                      <DishCard dish={d} palette={d.cuisineKey ? palettes[d.cuisineKey] : undefined} dietaryNames={dietNames} />
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))
-          ) : (
-            <p role="status" className="rounded-3xl border border-dashed border-border p-8 text-foreground/75">{t("kitchen.noDishes")}</p>
-          )}
+          <Suspense fallback={<MenuSkeleton label={tc("loading")} />}>
+            <KitchenMenu slug={slug} locale={locale} />
+          </Suspense>
         </section>
 
         <aside className="space-y-8">
@@ -159,5 +140,54 @@ export default async function KitchenPage({ params }: PageProps<"/chefs/[slug]">
         </aside>
       </Container>
     </>
+  );
+}
+
+async function KitchenMenu({ slug, locale }: { slug: string; locale: string }) {
+  const [t, facets, dishes] = await Promise.all([
+    getTranslations("market"),
+    getFacets(),
+    searchDishes(emptyFilters(), { kitchen: slug, pageSize: 48 }),
+  ]);
+  const name = (f: { nameEn: string; nameBn: string }) => localized(locale, f.nameEn, f.nameBn);
+  const dietNames = Object.fromEntries((facets?.dietary ?? []).map((d) => [d.key, name(d)]));
+  const palettes = Object.fromEntries((facets?.cuisines ?? []).map((c) => [c.key, c.palette ?? []]));
+  const groups = new Map<string, DishSummary[]>();
+  for (const d of dishes?.items ?? []) {
+    const key = d.category ?? t("kitchen.uncategorised");
+    groups.set(key, [...(groups.get(key) ?? []), d]);
+  }
+  if (!groups.size) {
+    return <p role="status" className="rounded-3xl border border-dashed border-border p-8 text-foreground/75">{t("kitchen.noDishes")}</p>;
+  }
+  return (
+    <>
+      {[...groups.entries()].map(([group, items]) => (
+        <section key={group} aria-label={group}>
+          <h3 className="mb-4 text-sm font-bold tracking-[0.18em] text-brand uppercase">{group}</h3>
+          <ul className="grid gap-5 sm:grid-cols-2">
+            {items.map((d) => (
+              <li key={d.slug}>
+                <DishCard dish={d} palette={d.cuisineKey ? palettes[d.cuisineKey] : undefined} dietaryNames={dietNames} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </>
+  );
+}
+
+/** Streaming fallback for the menu (announced to screen readers, like GridSkeleton). */
+function MenuSkeleton({ label }: { label: string }) {
+  return (
+    <div aria-busy="true">
+      <p role="status" className="sr-only">{label}</p>
+      <div className="grid gap-5 sm:grid-cols-2">
+        {Array.from({ length: 4 }, (_, i) => (
+          <Skeleton key={i} className="h-64 rounded-3xl" />
+        ))}
+      </div>
+    </div>
   );
 }

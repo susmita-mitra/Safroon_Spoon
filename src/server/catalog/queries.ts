@@ -388,3 +388,35 @@ export const getDish = cache(async (slug: string): Promise<DishDetail | null | u
     availability: toAvailability(avail.data),
   };
 });
+
+export interface CuisineSummary {
+  key: string;
+  nameEn: string;
+  nameBn: string;
+  descriptionEn: string | null;
+  descriptionBn: string | null;
+  palette: readonly [string, string, string] | null;
+}
+
+/** Active cuisines for homepage cultural collections (falls back to static config when unconfigured/empty). */
+export const listCuisines = cache(async (): Promise<CuisineSummary[] | null> => {
+  const supabase = await client();
+  if (!supabase) return null;
+  const { data, error } = await supabase
+    .from("cuisines")
+    .select("key, name_en, name_bn, description_en, description_bn, palette")
+    .eq("is_active", true)
+    .order("sort_order", { ascending: true });
+  if (error || !data?.length) return null;
+  return data.map((c) => {
+    const pal = Array.isArray(c.palette) && c.palette.length === 3 ? (c.palette as [string, string, string]) : null;
+    return {
+      key: String(c.key),
+      nameEn: String(c.name_en),
+      nameBn: String(c.name_bn),
+      descriptionEn: c.description_en ?? null,
+      descriptionBn: c.description_bn ?? null,
+      palette: pal,
+    };
+  });
+});

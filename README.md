@@ -5,7 +5,7 @@
 An AI-native marketplace and business operating system for home chefs, small caterers and the
 customers who love their food — built for Bangladesh and international markets.
 
-> **Status:** Phase 0 (foundation) complete. See [TASKS.md](TASKS.md) for progress and
+> **Status:** Phase 1 complete; Phase 2 (Milestones 1–2) in progress. See [TASKS.md](TASKS.md) for progress and
 > [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) for what is not built yet.
 
 ## Quick start

@@ -5,16 +5,36 @@ import { Badge } from "@/components/ui/badge";
 import { Container, Eyebrow } from "@/components/layout/container";
 import { Reveal } from "@/components/motion/reveal";
 import { COLLECTIONS, SAMPLE_CHEFS } from "@/content/home";
+import { localized } from "@/features/marketplace/format";
 import { readableTextOn } from "@/lib/color";
+import { listCuisines } from "@/server/catalog/queries";
 import { InteractiveCard } from "./interactive-card";
 import { PlateArt } from "./plate-art";
 
-/** §3.3 item 8 — cultural collections + (clearly labelled) sample chef profiles. */
+/** §3.3 item 8 — cultural collections (DB-driven with static fallback) + labelled sample chef profiles. */
 export async function CollectionsSection() {
-  const t = await getTranslations("home.collections");
-  const tc = await getTranslations("common");
-  const locale = await getLocale();
+  const [t, tc, locale, dbCuisines] = await Promise.all([
+    getTranslations("home.collections"),
+    getTranslations("common"),
+    getLocale(),
+    listCuisines(),
+  ]);
   const bn = locale === "bn";
+  const collections = dbCuisines?.length
+    ? dbCuisines.map((c) => ({
+        key: c.key,
+        query: c.key,
+        palette: c.palette ?? COLLECTIONS[0].palette,
+        name: localized(locale, c.nameEn, c.nameBn),
+        note: localized(locale, c.descriptionEn ?? "", c.descriptionBn),
+      }))
+    : COLLECTIONS.map((c) => ({
+        key: c.key,
+        query: c.query,
+        palette: c.palette,
+        name: t(`items.${c.key}.name`),
+        note: t(`items.${c.key}.note`),
+      }));
 
   return (
     <section aria-labelledby="collections-title" className="bg-background py-24 lg:py-32">
@@ -37,7 +57,7 @@ export async function CollectionsSection() {
         <ul
           className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-4 pb-6 sm:px-6 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]"
         >
-          {COLLECTIONS.map((c) => (
+          {collections.map((c) => (
             <li key={c.key} className="w-60 shrink-0 snap-start sm:w-64">
               <InteractiveCard>
                 <Link
@@ -49,8 +69,8 @@ export async function CollectionsSection() {
                     palette={c.palette}
                     className="mx-auto aspect-square w-full transition-transform duration-slow ease-brand-out group-hover:rotate-12"
                   />
-                  <h3 className="mt-4 font-display text-2xl text-primary">{t(`items.${c.key}.name`)}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{t(`items.${c.key}.note`)}</p>
+                  <h3 className="mt-4 font-display text-2xl text-primary">{c.name}</h3>
+                  {c.note ? <p className="mt-1 text-sm text-muted-foreground">{c.note}</p> : null}
                 </Link>
               </InteractiveCard>
             </li>

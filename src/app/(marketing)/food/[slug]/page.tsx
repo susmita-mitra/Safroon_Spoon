@@ -1,8 +1,10 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AlertTriangle, CalendarClock, ChevronRight, Info } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/layout/container";
 import { INTL_LOCALE, isLocale } from "@/i18n/config";
@@ -26,7 +28,7 @@ export default async function DishPage({ params }: PageProps<"/food/[slug]">) {
   if (!SLUG.test(slug)) notFound();
   const dish = await getDish(slug);
   if (dish === null) notFound();
-  const [t, locale] = await Promise.all([getTranslations("market"), getLocale()]);
+  const [t, tc, locale] = await Promise.all([getTranslations("market"), getTranslations("common"), getLocale()]);
   if (!dish) {
     return (
       <Container className="pt-32 pb-24 text-center">
@@ -35,19 +37,13 @@ export default async function DishPage({ params }: PageProps<"/food/[slug]">) {
     );
   }
   const intl = INTL_LOCALE[isLocale(locale) ? locale : "en"];
-  const [facets, more] = await Promise.all([
-    getFacets(),
-    searchDishes(emptyFilters(), { kitchen: dish.kitchen.slug, pageSize: 5 }),
-  ]);
+  const facets = await getFacets();
   const name = localized(locale, dish.name, dish.nameBn);
   const description = localized(locale, dish.description ?? "", dish.descriptionBn);
   const palette = facets?.cuisines.find((c) => c.key === dish.cuisine?.key)?.palette;
-  const palettes = Object.fromEntries((facets?.cuisines ?? []).map((c) => [c.key, c.palette ?? []]));
-  const dietNames = Object.fromEntries((facets?.dietary ?? []).map((d) => [d.key, localized(locale, d.nameEn, d.nameBn)]));
   const tag = (f: { nameEn: string; nameBn: string }) => localized(locale, f.nameEn, f.nameBn);
   const leadMinutes = dish.preorder ? dish.preorder.leadMinutes : dish.kitchen.defaultLeadMinutes;
   const list = new Intl.ListFormat(intl, { style: "long", type: "conjunction" });
-  const others = (more?.items ?? []).filter((d) => d.slug !== dish.slug).slice(0, 4);
   const city = dish.kitchen.city ?? dish.kitchen.timeZone;
 
   return (
@@ -190,21 +186,68 @@ export default async function DishPage({ params }: PageProps<"/food/[slug]">) {
         </div>
       </Container>
 
-      {others.length ? (
-        <section aria-labelledby="more-h" className="border-t border-border bg-background py-14">
-          <Container>
-            <h2 id="more-h" className="font-display text-display-sm text-primary">{t("dish.moreFromKitchen", { kitchen: dish.kitchen.name })}</h2>
-            <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {others.map((d) => (
-                <li key={d.slug}>
-                  <DishCard dish={d} palette={d.cuisineKey ? palettes[d.cuisineKey] : undefined} dietaryNames={dietNames} />
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </section>
-      ) : null}
+      <Suspense fallback={<MoreSkeleton label={tc("loading")} />}>
+        <MoreFromKitchen
+          kitchenSlug={dish.kitchen.slug}
+          kitchenName={dish.kitchen.name}
+          currentSlug={dish.slug}
+          locale={locale}
+        />
+      </Suspense>
     </>
+  );
+}
+
+async function MoreFromKitchen({
+  kitchenSlug,
+  kitchenName,
+  currentSlug,
+  locale,
+}: {
+  kitchenSlug: string;
+  kitchenName: string;
+  currentSlug: string;
+  locale: string;
+}) {
+  const [t, facets, more] = await Promise.all([
+    getTranslations("market"),
+    getFacets(),
+    searchDishes(emptyFilters(), { kitchen: kitchenSlug, pageSize: 5 }),
+  ]);
+  const others = (more?.items ?? []).filter((d) => d.slug !== currentSlug).slice(0, 4);
+  if (!others.length) return null;
+  const palettes = Object.fromEntries((facets?.cuisines ?? []).map((c) => [c.key, c.palette ?? []]));
+  const dietNames = Object.fromEntries((facets?.dietary ?? []).map((d) => [d.key, localized(locale, d.nameEn, d.nameBn)]));
+  return (
+    <section aria-labelledby="more-h" className="border-t border-border bg-background py-14">
+      <Container>
+        <h2 id="more-h" className="font-display text-display-sm text-primary">{t("dish.moreFromKitchen", { kitchen: kitchenName })}</h2>
+        <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {others.map((d) => (
+            <li key={d.slug}>
+              <DishCard dish={d} palette={d.cuisineKey ? palettes[d.cuisineKey] : undefined} dietaryNames={dietNames} />
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+  );
+}
+
+/** Streaming fallback for "more from this kitchen" (announced to screen readers, like GridSkeleton). */
+function MoreSkeleton({ label }: { label: string }) {
+  return (
+    <section className="border-t border-border bg-background py-14" aria-busy="true">
+      <p role="status" className="sr-only">{label}</p>
+      <Container>
+        <Skeleton className="h-8 w-64" />
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {Array.from({ length: 4 }, (_, i) => (
+            <Skeleton key={i} className="h-64 rounded-3xl" />
+          ))}
+        </div>
+      </Container>
+    </section>
   );
 }
 

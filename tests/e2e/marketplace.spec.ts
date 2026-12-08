@@ -43,7 +43,7 @@ test.describe("discover", () => {
     await page.getByRole("button", { name: "Search" }).click();
     await expect(page).toHaveURL(/q=dal/);
     await expect(page).toHaveURL(/cuisine=bengali/);
-    await expect(resultTitles(page)).toHaveText(["Mezbani Chana Dal", "Shatkora Masoor Dal"]);
+    await expect(resultTitles(page)).toHaveText(["Mezbani Chana Dal", "Shatkora Masoor Dal", "Bhuna Khichuri"]);
   });
 
   test("empty results explain and offer a way out", async ({ page }) => {
