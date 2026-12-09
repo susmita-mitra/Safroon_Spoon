@@ -17,6 +17,7 @@ export async function CateringSection() {
       {/* Event photo with a dark scrim so the light text keeps AA contrast. */}
       <PhotoBanner src={SITE_PHOTOS.catering.src} priority={false} />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-surface-inverse from-35% via-surface-inverse/90 to-surface-inverse/45" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-24 size-[36rem] rounded-full bg-[radial-gradient(closest-side,rgb(245_178_61/0.22),transparent)]" />
       <Container className="relative">
         <div className="max-w-2xl">
           <Eyebrow className="text-highlight">{t("eyebrow")}</Eyebrow>

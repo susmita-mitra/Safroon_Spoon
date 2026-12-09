@@ -40,6 +40,8 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
   const [open, setOpen] = useState(false);
 
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
+  // On the homepage the hero is dark (night emerald): before scrolling, the header uses light text.
+  const inverse = pathname === "/" && !scrolled;
 
   return (
     <header
@@ -54,7 +56,7 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
         <Link href="/" className="rounded-lg">
-          <Wordmark size="sm" />
+          <Wordmark size="sm" tone={inverse ? "inverse" : "default"} />
           <span className="sr-only"> — {t("nav.home")}</span>
         </Link>
 
@@ -69,13 +71,19 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "relative rounded-full px-3 py-2 text-sm font-medium transition-colors duration-fast",
-                      active ? "text-primary" : "text-foreground/75 hover:text-foreground",
+                      inverse
+                        ? active
+                          ? "text-night"
+                          : "text-cream-muted hover:text-cream"
+                        : active
+                          ? "text-primary"
+                          : "text-foreground/75 hover:text-foreground",
                     )}
                   >
                     {active ? (
                       <motion.span
                         layoutId="nav-active"
-                        className="absolute inset-0 -z-10 rounded-full bg-secondary"
+                        className={cn("absolute inset-0 -z-10 rounded-full", inverse ? "bg-cream" : "bg-secondary")}
                         transition={{ type: "spring", stiffness: 400, damping: 34 }}
                       />
                     ) : null}
@@ -92,7 +100,10 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
           <Link
             href="/cart"
             aria-current={pathname === "/cart" ? "page" : undefined}
-            className="relative inline-flex size-11 items-center justify-center rounded-full text-primary transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className={cn(
+              "relative inline-flex size-11 items-center justify-center rounded-full transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+              inverse ? "text-cream hover:bg-white/10" : "text-primary hover:bg-muted",
+            )}
           >
             <ShoppingBag aria-hidden className="size-5" />
             <span className="sr-only">{t("nav.cart", { count: user.cartCount })}</span>
@@ -104,7 +115,7 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
           </Link>
         ) : null}
         <div className="hidden items-center gap-3 lg:flex">
-          <LocaleSwitcher />
+          <LocaleSwitcher tone={inverse ? "inverse" : "default"} />
           {user ? (
             <>
               <Button asChild variant="secondary" size="lg" className="rounded-full px-4">
@@ -114,14 +125,14 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
                 </Link>
               </Button>
               <form action={signOutAction}>
-                <Button type="submit" variant="ghost" size="lg" className="rounded-full">
+                <Button type="submit" variant="ghost" size="lg" className={cn("rounded-full", inverse && "text-cream hover:bg-white/10 hover:text-cream")}>
                   <LogOut data-icon="inline-start" />
                   {t("nav.signOut")}
                 </Button>
               </form>
             </>
           ) : (
-            <Button asChild size="lg" className="rounded-full px-5">
+            <Button asChild size="lg" className={cn("rounded-full px-5", inverse && "bg-saffron text-night hover:bg-saffron/90")}>
               <Link href="/login">{t("nav.signIn")}</Link>
             </Button>
           )}
@@ -129,7 +140,7 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
 
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon-lg" className="lg:hidden" aria-label={t("nav.openMenu")}>
+            <Button variant="ghost" size="icon-lg" className={cn("lg:hidden", inverse && "text-cream hover:bg-white/10 hover:text-cream")} aria-label={t("nav.openMenu")}>
               <Menu className="size-5" />
             </Button>
           </SheetTrigger>

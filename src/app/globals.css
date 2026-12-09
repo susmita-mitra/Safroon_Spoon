@@ -15,6 +15,16 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
+  /* ---------- "Rich & warm" landing palette (owner choice 2026-12-09) ----------
+     Contrast of every text pair is asserted in tests/unit/warm-palette-contrast.test.ts. */
+  --color-night: #0d2419;        /* deep emerald, dark sections */
+  --color-night-2: #143826;      /* lighter emerald for gradients */
+  --color-cream: #fdf6e8;        /* text on night */
+  --color-cream-muted: #e6d9bf;  /* secondary text on night (AA ≥ 4.5) */
+  --color-saffron: #f5b23d;
+  --color-turmeric: #f9e2ad;     /* warm light section background */
+  --color-chilli: #e0532a;
+
   /* ---------- Raw brand scales ---------- */
   --color-forest-50: oklch(0.96 0.02 160);
   --color-forest-100: oklch(0.92 0.035 160);
@@ -375,4 +385,12 @@ html.lenis body {
 @utility duration-cinematic {
   transition-duration: var(--duration-cinematic);
   animation-duration: var(--duration-cinematic);
+}
+
+/* Saffron → chilli gradient text for one highlighted word on dark backgrounds (large display text only). */
+@utility text-gradient-warm {
+  background-image: linear-gradient(100deg, #f7c548 0%, #f39a2d 45%, #e4572e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

@@ -45,12 +45,14 @@ export function DiscoverySection({
   return (
     <section aria-labelledby="discovery-title" className="bg-background pb-24 lg:pb-32">
       <Container>
-        <div className="overflow-hidden rounded-[2rem] bg-accent/60 p-6 ring-1 ring-border sm:p-10 lg:p-14">
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <h2 id="discovery-title" className="mt-4 max-w-2xl font-display text-display-lg text-primary">
+        <div className="relative overflow-hidden rounded-[2rem] bg-turmeric p-6 ring-1 ring-saffron/40 sm:p-10 lg:p-14">
+          <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full bg-[radial-gradient(closest-side,rgb(245_178_61/0.55),transparent)]" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-32 -left-20 size-80 rounded-full bg-[radial-gradient(closest-side,rgb(224_83_42/0.18),transparent)]" />
+          <Eyebrow className="relative text-primary">{eyebrow}</Eyebrow>
+          <h2 id="discovery-title" className="relative mt-4 max-w-2xl font-display text-display-lg text-primary">
             {title}
           </h2>
-          <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+          <div className="relative mt-10 grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">
             <div role="radiogroup" aria-label={prompt} className="flex flex-wrap gap-3">
               {cravings.map((c) => {
                 const selected = c.key === active;

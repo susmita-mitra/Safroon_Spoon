@@ -4,6 +4,28 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Landing — "Rich & warm" colours + reveal accessibility fix (2026-12-09, local)
+Owner choice (2026-12-09): "Rich & warm" palette.
+- New tokens `night`, `night-2`, `cream`, `cream-muted`, `saffron`, `turmeric`, `chilli` and a `text-gradient-warm`
+  utility (`globals.css`). Every text pair is asserted in `tests/unit/warm-palette-contrast.test.ts` (incl. the real
+  `primary` / `foreground` / `muted-foreground` tokens on turmeric).
+- Hero on deep emerald with saffron + chilli glows, cream headline with the last word in saffron, Bengali tagline
+  in the warm gradient, saffron primary button; the site header switches to light text over the homepage hero
+  until you scroll. Turmeric marquee band, warm story gradient, turmeric craving panel, dark-emerald trust section,
+  saffron glow on catering.
+- **Fixed (a11y):** `Reveal` and `RevealGrid` hid not-yet-revealed content with `visibility: hidden`, removing it
+  from the accessibility tree until the user scrolled (found by E2E when the kitchen banner pushed the menu below
+  the fold). They now animate opacity only and reveal immediately on keyboard focus.
+- **Fixed:** after a language switch the word-split headlines could keep old words (SplitText rewrites the DOM).
+  `SplitHeadline` now remounts and re-splits when its text changes.
+- Verified: verify ✔ · build ✔ · E2E 203 passed / 10 skipped / 0 failed (after the fixes; the first run found the
+  three issues above plus one contrast failure on the turmeric panel, fixed).
+
+### Phase 3 · Milestone 1 — started (2026-12-09)
+- Migration `20261209000014_kitchen_settings.sql` (not applied live): `kitchen_settings` (membership-checked read of
+  private settings — the 0009 Phase 3 prerequisite), `update_kitchen_profile` (owner), `set_weekly_hours`,
+  `add_closure` / `remove_closure`, `submit_kitchen_for_review`; validated and audited. 6 DB tests.
+
 ### Landing page — more motion (2026-12-09, local)
 - **Dish marquee** under the hero: two rows of real listed dishes (photo + localised name, linking to the dish page)
   drifting in opposite directions; speed follows scroll velocity; hover/focus pauses a row; the loop copy is hidden

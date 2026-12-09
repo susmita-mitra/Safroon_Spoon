@@ -84,9 +84,9 @@ export function DishMarquee({ rows, label }: { rows: [MarqueeDish[], MarqueeDish
   );
 
   return (
-    <section ref={ref} aria-label={label} className="relative overflow-hidden bg-background py-10 lg:py-14">
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-background to-transparent lg:w-40" />
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-background to-transparent lg:w-40" />
+    <section ref={ref} aria-label={label} className="relative overflow-hidden bg-turmeric bg-[linear-gradient(180deg,var(--color-turmeric)_0%,#fbecc9_100%)] py-10 lg:py-14">
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-turmeric to-transparent lg:w-40" />
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-turmeric to-transparent lg:w-40" />
       <div className="space-y-4">
         {rows.map((row, i) => (
           <div key={i} className="overflow-x-auto motion-safe:overflow-visible [scrollbar-width:none]">

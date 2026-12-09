@@ -58,11 +58,13 @@ export function SplitHeadline({
       });
       return () => mm.revert();
     },
-    { scope: ref },
+    { scope: ref, dependencies: [typeof children === "string" ? children : null], revertOnUpdate: true },
   );
 
   return (
-    <Tag ref={ref} id={id} lang={lang} data-gsap="split-headline" className={cn(className)}>
+    // key = the text: SplitText rewrites the DOM, so when the text changes (e.g. language
+    // switch) React must mount a fresh element instead of patching detached split nodes.
+    <Tag key={typeof children === "string" ? children : undefined} ref={ref} id={id} lang={lang} data-gsap="split-headline" className={cn(className)}>
       {children}
     </Tag>
   );
