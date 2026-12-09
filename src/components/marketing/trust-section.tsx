@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { BadgeCheck, ClipboardCheck, MessageSquareQuote, Tags, Wheat } from "lucide-react";
 import { Container, Eyebrow } from "@/components/layout/container";
 import { Reveal } from "@/components/motion/reveal";
+import { SplitHeadline } from "@/components/motion/split-headline";
 import { TRUST_PILLARS } from "@/content/home";
 
 const ICONS = { reviews: BadgeCheck, allergens: Wheat, compliance: ClipboardCheck, labels: Tags } as const;
@@ -19,9 +20,9 @@ export async function TrustSection() {
           <div data-reveal>
             <Eyebrow>{t("eyebrow")}</Eyebrow>
           </div>
-          <h2 data-reveal id="trust-title" className="mt-4 font-display text-display-lg text-primary">
+          <SplitHeadline id="trust-title" className="mt-4 font-display text-display-lg text-primary">
             {t("title")}
-          </h2>
+          </SplitHeadline>
         </Reveal>
         <Reveal as="ul" className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {TRUST_PILLARS.map((k) => {

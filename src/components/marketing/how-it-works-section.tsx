@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Container, Eyebrow } from "@/components/layout/container";
 import { Reveal } from "@/components/motion/reveal";
+import { SplitHeadline } from "@/components/motion/split-headline";
 import { HOW_TABS } from "@/content/home";
 
 /** §3.3 item 11 — how-it-works storytelling, one tab per audience. */
@@ -14,9 +15,9 @@ export async function HowItWorksSection() {
           <div data-reveal>
             <Eyebrow>{t("eyebrow")}</Eyebrow>
           </div>
-          <h2 data-reveal id="how-title" className="mt-4 font-display text-display-lg text-primary">
+          <SplitHeadline id="how-title" className="mt-4 font-display text-display-lg text-primary">
             {t("title")}
-          </h2>
+          </SplitHeadline>
         </Reveal>
         <Tabs defaultValue="customers" className="mt-12 items-center">
           <TabsList className="h-auto flex-wrap justify-center rounded-full p-1">

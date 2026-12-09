@@ -4,6 +4,9 @@ import { MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Container, Eyebrow } from "@/components/layout/container";
 import { Reveal } from "@/components/motion/reveal";
+import { RevealGrid } from "@/components/motion/reveal-grid";
+import { ParallaxImage } from "@/components/motion/parallax-image";
+import { SplitHeadline } from "@/components/motion/split-headline";
 import { COLLECTIONS, SAMPLE_CHEFS } from "@/content/home";
 import { localized } from "@/features/marketplace/format";
 import { listCuisines } from "@/server/catalog/queries";
@@ -43,9 +46,9 @@ export async function CollectionsSection() {
           <div data-reveal>
             <Eyebrow>{t("eyebrow")}</Eyebrow>
           </div>
-          <h2 data-reveal id="collections-title" className="mt-4 font-display text-display-lg text-primary">
+          <SplitHeadline id="collections-title" className="mt-4 font-display text-display-lg text-primary">
             {t("title")}
-          </h2>
+          </SplitHeadline>
           <p data-reveal className="mt-4 text-lg text-foreground/75">
             {t("body")}
           </p>
@@ -54,9 +57,7 @@ export async function CollectionsSection() {
 
       {/* Native horizontal scroll with snap: keyboard, touch and trackpad friendly. */}
       <div className="mt-12">
-        <ul
-          className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-4 pb-6 sm:px-6 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]"
-        >
+        <RevealGrid className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-4 pb-6 sm:px-6 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]">
           {collections.map((c) => (
             <li key={c.key} className="w-60 shrink-0 snap-start sm:w-64">
               <InteractiveCard>
@@ -66,13 +67,9 @@ export async function CollectionsSection() {
                 >
                   <div aria-hidden className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-secondary">
                     {CUISINE_PHOTOS[c.key] ? (
-                      <Image
-                        src={CUISINE_PHOTOS[c.key].src}
-                        alt=""
-                        fill
-                        sizes="16rem"
-                        className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-110"
-                      />
+                      <div className="absolute inset-0 transition-transform duration-700 ease-out motion-safe:group-hover:scale-110">
+                        <ParallaxImage src={CUISINE_PHOTOS[c.key].src} sizes="16rem" className="size-full" amount={8} />
+                      </div>
                     ) : null}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                   </div>
@@ -82,7 +79,7 @@ export async function CollectionsSection() {
               </InteractiveCard>
             </li>
           ))}
-        </ul>
+        </RevealGrid>
       </div>
 
       <Container className="mt-20">

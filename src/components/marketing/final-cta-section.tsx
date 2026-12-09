@@ -4,12 +4,17 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
 import { SplitHeadline } from "@/components/motion/split-headline";
 import { Reveal } from "@/components/motion/reveal";
+import { DISH_PHOTOS } from "@/content/dish-photos";
+import { ParallaxGallery } from "./parallax-gallery";
 
 /** §3.3 item 14 — final conversion. */
 export async function FinalCtaSection() {
   const t = await getTranslations("home.final");
   return (
     <section aria-labelledby="final-title" className="relative overflow-hidden bg-highlight py-24 text-highlight-foreground lg:py-36">
+      <ParallaxGallery photos={Object.values(DISH_PHOTOS).map((p) => p.src).slice(0, 16)} />
+      {/* Near-opaque scrim: the photos read as texture, the text keeps AA contrast. */}
+      <div aria-hidden className="absolute inset-0 bg-highlight/90" />
       <p
         aria-hidden
         lang="bn"

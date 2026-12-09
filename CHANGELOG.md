@@ -4,6 +4,15 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Landing page — more motion (2026-12-09, local)
+- **Dish marquee** under the hero: two rows of real listed dishes (photo + localised name, linking to the dish page)
+  drifting in opposite directions; speed follows scroll velocity; hover/focus pauses a row; the loop copy is hidden
+  from assistive tech and the tab order; plain scrollable row under reduced motion.
+- **Final CTA**: scroll-driven photo gallery (columns move in opposite directions) under a 90% scrim (AA text).
+- **Cuisine cards**: staggered entrance (`RevealGrid`) and in-frame photo parallax (`ParallaxImage`).
+- Word-by-word headline reveal on the collections, how-it-works and trust headings.
+- Verified: verify ✔ (266) · build ✔ · E2E 203 passed / 10 skipped / 0 failed · screenshots reviewed.
+
 ### Phase 2 · Milestone 5 + landing redesign + address map + payment marks (2026-12-09, local)
 
 Owner requests (2026-12-09): real payment icons · map option when adding an address · continue with the next

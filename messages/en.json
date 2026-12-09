@@ -252,6 +252,9 @@
     "credits": {
       "title": "Photo credits ({count})",
       "note": "Food photos are free-licence stock photography from Unsplash and Pexels, used to illustrate cuisines and the sample kitchens. They are not photos of dishes from kitchens on KhaiKhai."
+    },
+    "marquee": {
+      "label": "Dishes cooking in our kitchens"
     }
   },
   "placeholder": {
