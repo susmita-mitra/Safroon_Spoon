@@ -21,7 +21,18 @@ Owner choice (2026-12-09): "Rich & warm" palette.
 - Verified: verify ✔ · build ✔ · E2E 203 passed / 10 skipped / 0 failed (after the fixes; the first run found the
   three issues above plus one contrast failure on the turmeric panel, fixed).
 
-### Phase 3 · Milestone 1 — started (2026-12-09)
+### Phase 3 · Milestone 1 — kitchen dashboard (2026-12-09, local)
+- **Dashboard layout** for /app (route group `(app)`, URLs unchanged): sticky top bar, role-aware sidebar listing only
+  built modules the user may use (`src/config/dashboard-nav.ts`), horizontal nav on mobile; no smooth scroll, GSAP or
+  3D (rule 7). Existing /app pages moved unchanged into the group.
+- **Overview** (/app): per-kitchen cards with real counts (open orders, due today in the kitchen's time zone, refund
+  requests, rating) and quick links.
+- **Kitchen settings** (/app/kitchen): profile, cuisines (≤ 5), pickup/delivery, delivery fee (entered in major units,
+  converted with `fromMajor` to integer minor units), notice period, daily order limit, accepting-orders and
+  temporary-closure switches; owner edits, staff read-only; status banner with "Submit for review" for drafts.
+- **Hours & closures** (/app/availability): weekly editor (≤ 3 windows a day, copy to all days, overlap/order checks
+  mirrored from SQL), closures with private reasons.
+- Kitchen picker when a user belongs to several kitchens (`?b=`).
 - Migration `20261209000014_kitchen_settings.sql` (not applied live): `kitchen_settings` (membership-checked read of
   private settings — the 0009 Phase 3 prerequisite), `update_kitchen_profile` (owner), `set_weekly_hours`,
   `add_closure` / `remove_closure`, `submit_kitchen_for_review`; validated and audited. 6 DB tests.

@@ -1,0 +1,33 @@
+import type { Permission } from "@/lib/auth/roles";
+
+/**
+ * Dashboard sidebar. Only BUILT pages are listed (no dead links); each entry shows
+ * only to users holding its permission (UI convenience — every page and action
+ * re-checks on the server). Spec §21 modules arrive here as they are built.
+ */
+export interface DashboardNavItem {
+  key: string;
+  href: string;
+  requires: Permission | null;
+  icon: "overview" | "orders" | "saved" | "addresses" | "kitchenOrders" | "kitchen" | "availability";
+}
+
+export const DASHBOARD_NAV: readonly { group: "account" | "kitchen"; items: readonly DashboardNavItem[] }[] = [
+  {
+    group: "account",
+    items: [
+      { key: "overview", href: "/app", requires: null, icon: "overview" },
+      { key: "orders", href: "/app/orders", requires: "orders.view_own", icon: "orders" },
+      { key: "saved", href: "/app/saved", requires: "favorites.manage", icon: "saved" },
+      { key: "addresses", href: "/app/addresses", requires: "addresses.manage", icon: "addresses" },
+    ],
+  },
+  {
+    group: "kitchen",
+    items: [
+      { key: "kitchenOrders", href: "/app/kitchen/orders", requires: "orders.fulfil_own", icon: "kitchenOrders" },
+      { key: "kitchen", href: "/app/kitchen", requires: "business.manage_own", icon: "kitchen" },
+      { key: "availability", href: "/app/availability", requires: "availability.manage_own", icon: "availability" },
+    ],
+  },
+];

@@ -2,7 +2,7 @@
 
 Status: `[x]` done & verified · `[~]` in progress / partial · `[ ]` not started · `[!]` blocked (reason given)
 Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
-**Current gate:** Phase 2 · Milestone 5 (reviews, refund requests, reorder) + landing redesign + address map — code complete and verified **locally** (2026-12-09). Migrations `0012` and `0013` are **not applied live** yet. Local commits: `cc6539f` (M2), `a3d1cd6` (M3 + photos), `106abde` (M4). Awaiting owner: apply `0012`+`0013` · `db:seed` · `db:verify-live` · confirm live `0009` record. **Phase 3 must not start until the user explicitly instructs.**
+**Current gate:** Phase 3 · Milestone 1 (kitchen dashboard) — built and verified **locally** (2026-12-09). Migrations `0012`, `0013`, `0014` are **not applied live** yet. Next: Phase 3 · Milestone 2 (menu editor) when the owner says so.
 
 ---
 
@@ -173,7 +173,7 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 - [x] `0010` applied live by the owner (SQL Editor), 2026-12-09. Read-only check (publishable key): `bd_districts` = 64 rows; `set_favorite` / `my_favorites` / `my_saved_kitchens` exist and refuse anon (`42501`). Owner tested saving a dish while signed in: works (a first attempt showed the generic error; cause not captured — DB error logging was added to the customer actions afterwards).
 - [ ] Signed-in E2E for saving and addresses (needs live test users + `0010` live → approval)
 
-- [ ] **Phase 3 prerequisite:** membership-checked SECURITY DEFINER read for owners' capacity + closure reasons (do NOT re-grant columns)
+- [x] **Phase 3 prerequisite:** membership-checked SECURITY DEFINER read for owners' capacity + closure reasons — `kitchen_settings()` (0014)
 - [ ] **Phase 5 prerequisite:** permission-checked admin function for owner information
 - [~] "Popular" dishes: needs real order data (Milestone 4); page shows an honest note instead
 - [~] Verified reviews ✔ (0013) · rating filter on /discover — not built · distance filter (maps, Phase 3) · dish photo uploads (Phase 3)
@@ -197,10 +197,13 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 - [ ] Tests: search/filter, cart, checkout, duplicate-submit, validations, RLS on orders
 
 ## Phase 3 — Business operations (§6, §8, §10, §11, §12)
-- [ ] /app shell with role-aware nav (§21) + permission-denied states
-- [ ] Chef dashboard: overview, orders (accept/reject/progress), business profile & storefront editor
+Milestones (planned 2026-12-09): **M1** dashboard shell + kitchen profile/operations + hours/closures ✔ (local) ·
+**M2** menu editor + photo uploads · **M3** catering · **M4** pricing calculator + compliance · **M5** delivery
+simulation, CRM/messages, ledger & simulated payouts.
+- [x] /app shell with role-aware nav (§21) + permission-denied states (M1; only built modules listed)
+- [~] Chef dashboard: overview ✔, orders (accept/reject/progress) ✔, business profile ✔ · profile/cover images (M2 uploads)
 - [ ] Menu CRUD: categories, items, variants, ingredients, allergens, dietary tags, portions, costs, scheduled publication, seasonal menus
-- [ ] Availability, temporary closure, daily order limits, prep capacity, stock, out-of-stock, ingredient inventory, low-stock alerts
+- [~] Availability (hours ✔, closures ✔), temporary closure ✔, daily order limits ✔ (M1) · prep capacity per day, stock, low-stock alerts (M2)
 - [ ] Caterer dashboard: packages, inquiries, itemised quotes (per-person, extras), revisions, negotiation thread, accept/reject, bookings, deposits/balances (simulated), schedules, fulfilment
 - [ ] Catering lifecycle Inquiry→Review→Quote Sent→Negotiation→Accepted→Confirmed→In Preparation→Completed (quote ≠ booking until customer accepts)
 - [ ] Customer catering request flow (/catering/request) + quote acceptance

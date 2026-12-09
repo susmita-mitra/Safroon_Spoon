@@ -8,6 +8,8 @@ import { AccountShell } from "@/components/layout/account-shell";
 import { getSession } from "@/lib/auth/session";
 import { can } from "@/lib/auth/roles";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { listMyKitchens } from "@/server/kitchens/queries";
+import { KitchenOverview } from "@/features/kitchen/components/kitchen-overview";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("pages");
@@ -57,9 +59,12 @@ export default async function AppEntryPage() {
       .eq("user_id", session.userId)) ?? {};
 
   type Biz = { id: string; name: string; kind: string; status: string; slug: string };
-  const businesses: Biz[] = (memberships ?? [])
+  const allBusinesses: Biz[] = (memberships ?? [])
     .map((m) => (Array.isArray(m.businesses) ? m.businesses[0] : m.businesses) as Biz | null)
     .filter((b): b is Biz => Boolean(b));
+  // Home-chef kitchens get the richer overview cards; other businesses (caterers) stay in the simple list.
+  const kitchens = (await listMyKitchens(session.userId)) ?? [];
+  const businesses = allBusinesses.filter((b) => b.kind !== "home_chef" || !kitchens.some((k) => k.id === b.id));
 
   return (
     <AccountShell title={t("welcome", { name: session.profile.displayName })}>
@@ -78,6 +83,9 @@ export default async function AppEntryPage() {
         </ul>
       </section>
 
+      {kitchens.length && can(session.roles, "orders.fulfil_own") ? <KitchenOverview kitchens={kitchens} userId={session.userId} /> : null}
+
+      {businesses.length || !kitchens.length ? (
       <section aria-labelledby="biz-h" className="mt-10">
         <h2 id="biz-h" className="text-sm font-bold tracking-widest text-muted-foreground uppercase">
           {t("businessesLabel")}
@@ -96,10 +104,11 @@ export default async function AppEntryPage() {
               </li>
             ))}
           </ul>
-        ) : (
+        ) : kitchens.length ? null : (
           <p className="mt-3 text-foreground/75">{t("noBusinesses")}</p>
         )}
       </section>
+      ) : null}
 
       {can(session.roles, "favorites.manage") || can(session.roles, "addresses.manage") || can(session.roles, "orders.view_own") ? (
         <section aria-labelledby="account-h" className="mt-10">

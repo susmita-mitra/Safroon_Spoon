@@ -32,8 +32,8 @@ Last updated: 2026-12-09 (Phase 2 · Milestone 5 + landing redesign, local only)
   not been run (needs live test users). One early save attempt failed with the generic error and its cause was not
   captured; customer actions now log database errors server-side (`[customers] …`).
 - **`0011` (orders) is live** (applied by the owner 2026-12-09; add to cart verified by the owner).
-- **Migrations `0012` (address map pin) and `0013` (reviews, refunds, reorder) are not applied live.** Until they are,
-  saving an address with a pin fails, and review / refund / reorder actions return an error.
+- **Migrations `0012` (address map pin), `0013` (reviews, refunds, reorder) and `0014` (kitchen dashboard) are not
+  applied live.** Until they are, those actions return an error and /app/kitchen and /app/availability show "unavailable".
 - **Featured dishes row is empty live**: `discover.featured_dishes` is `[]` until `db:seed` is re-run (owner approval
   pending). /discover simply omits the row.
 - **Real email delivery is unverified.** Automated tests use admin-generated one-time tokens (no email sent).
@@ -145,6 +145,11 @@ Last updated: 2026-12-09 (Phase 2 · Milestone 5 + landing redesign, local only)
   dispute escalation until Phase 5.
 - Landing/kitchen photos are stock (credited) and sample-only; several show a similar dish or setting, not the
   exact one. The 3D hero scene (`HeroVisual`) is no longer used on the homepage; its poster remains on auth pages.
+- Kitchen dashboard (Phase 3 M1): new kitchens can be submitted for review, but approval needs the Phase 5 admin
+  tools — until then a new kitchen stays "pending review" unless approved in the database. No profile/cover image
+  uploads yet (M2). The dashboard has not been tested in a signed-in browser (needs `0014` live and a kitchen
+  account); it is covered by DB tests, type checks and signed-out E2E.
+- E2E: the homepage hero test has a 60 s budget (loads the photo-heavy homepage twice).
 - No Content-Security-Policy header yet (planned for Phase 7).
 - Docs drift: `docs/DATABASE.md` documents Phase 1 tables and `0010`–`0013`, but not the catalogue migrations `0006`–`0009`.
 

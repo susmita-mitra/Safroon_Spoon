@@ -4,7 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { Container, Eyebrow } from "@/components/layout/container";
 import { cn } from "@/lib/utils";
 
-/** Page frame for the signed-in account pages under /app (not a dashboard: no 3D, no scroll effects). */
+/** Page frame for account and dashboard pages (no 3D, no scroll effects). Top spacing adapts to the layout (CSS var). */
 export function AccountShell({
   title,
   eyebrow = "KhaiKhai AI",
@@ -19,7 +19,7 @@ export function AccountShell({
   children: ReactNode;
 }) {
   return (
-    <section className="min-h-[80svh] bg-background pt-28 pb-20 lg:pt-36">
+    <section className="min-h-[80svh] pt-[var(--account-top,7rem)] pb-20 lg:pt-[var(--account-top-lg,9rem)]">
       <Container className={cn(wide ? "max-w-6xl" : "max-w-3xl")}>
         {back ? (
           <Link

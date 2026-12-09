@@ -59,6 +59,9 @@ test.describe("public routes", () => {
 
 test.describe("homepage", () => {
   test("hero headline, Bengali tagline and both CTAs lead to real routes", async ({ page }) => {
+    // Loads the photo-heavy homepage twice and waits for network idle each time; under 4 parallel
+    // workers that can exceed the 30 s default (it passes reliably on its own).
+    test.setTimeout(60_000);
     await gotoSettled(page);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("A taste of home, everywhere.");
     await expect(page.getByText("খেতে ভালোবাসি!").first()).toBeVisible();
