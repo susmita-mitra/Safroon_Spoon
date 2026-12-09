@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { InteractiveCard } from "@/components/marketing/interactive-card";
 import { PlateArt } from "@/components/marketing/plate-art";
 import { readableTextOn } from "@/lib/color";
+import { SaveButton } from "@/features/customers/components/save-button";
 import type { KitchenSummary } from "@/server/catalog/queries";
 
 export async function KitchenCard({
@@ -33,11 +34,17 @@ export async function KitchenCard({
               {initials}
             </span>
           </div>
-          {kitchen.isSample ? (
-            <Badge variant="outline" className="border-dashed">
-              {t("card.sample")}
-            </Badge>
-          ) : null}
+          <div className="flex items-center gap-2">
+            {kitchen.isSample ? (
+              <Badge variant="outline" className="border-dashed">
+                {t("card.sample")}
+              </Badge>
+            ) : null}
+            {/* Above the stretched link's overlay, so it stays its own control. */}
+            <div className="relative z-10">
+              <SaveButton kind="kitchen" slug={kitchen.slug} name={kitchen.name} variant="icon" />
+            </div>
+          </div>
         </div>
         <h3 className="mt-4 font-display text-xl text-primary">
           <Link href={`/chefs/${kitchen.slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">

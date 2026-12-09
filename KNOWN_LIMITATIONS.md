@@ -1,7 +1,7 @@
 # Known Limitations
 
 Honest list of what is missing, simulated, or constrained. Updated at every phase end.
-Last updated: 2026-12-08 (Phase 2 · Milestone 2 — E2E 404 fixes verified; read-only project audit).
+Last updated: 2026-12-09 (Phase 2 · Milestone 3 — saved items & address book, local only).
 
 ## Product scope (current state)
 - Built: brand, cinematic homepage (with DB-driven cuisines and labelled sample chefs), auth (register/login/reset/onboarding), roles & tenancy schema, audit log, catalogue/availability schema (`0006`–`0009`), `/discover`, `/chefs`, `/chefs/[slug]`, `/food/[slug]`.
@@ -15,8 +15,10 @@ Last updated: 2026-12-08 (Phase 2 · Milestone 2 — E2E 404 fixes verified; rea
     spec is "served at `/prompt`" describes the plan, not the current build.
   - `/app` is an entry page only (real roles and businesses for signed-in users), not a workspace.
 - Homepage chef cards are **labelled sample profiles**; the reviews area is an empty state (no fake testimonials).
-- **No food photography yet**: needs licensed images (official Unsplash API key or owner-supplied). Original
-  illustration + 3D are used meanwhile.
+- **Dish photos are stock stand-ins** for the 25 sample dishes only (Unsplash / Pexels, credited). 21 of 25 show a
+  similar dish rather than the exact one (most Bangladeshi dishes have no free photo) and say so on the dish page.
+  Real kitchens show the illustration until chefs upload their own photos (Phase 3 menu editor). Licence terms
+  were read on each photo page on 2026-12-09; re-check before any commercial launch.
 
 ## Infrastructure blockers
 - Migrations are applied to the hosted project via the SQL Editor (no CLI link), using
@@ -26,6 +28,9 @@ Last updated: 2026-12-08 (Phase 2 · Milestone 2 — E2E 404 fixes verified; rea
   `businesses.owner_id`, `preorder_rules.max_per_day` and `business_closures.reason` all blocked (`42501`),
   consistent with the security-reviewed `0009` (the 2026-12-06 check had found `reason` still exposed). Its row in
   `supabase_migrations.schema_migrations` has **not** been checked. `db:verify-live` has not been re-run since `0009`.
+- **`0010` (customers) is live** (applied by the owner 2026-12-09). Automated signed-in E2E for saving / addresses has
+  not been run (needs live test users). One early save attempt failed with the generic error and its cause was not
+  captured; customer actions now log database errors server-side (`[customers] …`).
 - **Featured dishes row is empty live**: `discover.featured_dishes` is `[]` until `db:seed` is re-run (owner approval
   pending). /discover simply omits the row.
 - **Real email delivery is unverified.** Automated tests use admin-generated one-time tokens (no email sent).
@@ -45,8 +50,9 @@ Last updated: 2026-12-08 (Phase 2 · Milestone 2 — E2E 404 fixes verified; rea
 - **Cloudflare deployment not attempted.** No Cloudflare account/credentials configured. OpenNext
   officially targets Linux/macOS; on Windows the `cf:*` scripts may need WSL or CI.
 - **No git remote / GitHub repository** yet; no CI workflow; no `wrangler` / OpenNext config file in the repo.
-- **Work since commit `1bdbf33` is uncommitted** (homepage DB cuisines, E2E 404 fixes, doc updates of
-  2026-12-06 and 2026-12-08). Git checkpoint awaits owner approval.
+- **Local commits only.** Milestone 2 work (homepage DB cuisines, E2E 404 fixes, a11y loading announcements,
+  doc updates of 2026-12-06 and 2026-12-08) is committed locally as `cc6539f` (2026-12-09). Nothing is pushed or
+  backed up off this machine until a remote is approved and configured.
 
 ## Architectural trade-offs (see ARCHITECTURE.md ADRs)
 - ADR-001: Next.js Cache Components disabled → no Partial Prerendering; pages using cookies
@@ -70,8 +76,7 @@ Last updated: 2026-12-08 (Phase 2 · Milestone 2 — E2E 404 fixes verified; rea
     checks `private.is_business_member` — never by re-granting the columns.
   - **Phase 5 requirement:** admin access to owner information must go through a permission-checked function
     (`admin.users.manage`), likewise.
-- **Dish images are illustrations.** No image storage yet (uploads arrive with the Phase 3 menu editor); dish pages
-  say "Illustrated preview — photos coming soon".
+- Non-sample dishes still use the illustration ("Illustrated preview — photos coming soon") until Phase 3 uploads.
 - **"Popular" dishes need real orders** (Milestone 4); /discover shows an honest note instead of a ranking.
 - **No rating or distance filters yet**: ratings need verified reviews (migration 0012); distance needs geocoded
   addresses (Phase 3 maps).
@@ -109,8 +114,17 @@ Last updated: 2026-12-08 (Phase 2 · Milestone 2 — E2E 404 fixes verified; rea
   renders inside an already-started 200 response (previously a page-level failure returned 500). Users see the
   same error page; server logs and monitoring see 200 — use server-side error logging, not status codes, to alert
   on these failures.
+- Milestone 3: `/app/saved` shows the newest 48 saved dishes (older ones stay saved; a note gives the count). Save
+  toggles appear on cards only for signed-in customers (signed-out visitors get a "Sign in to save" link on dish
+  and kitchen pages only). Addresses are not geocoded (no distance/zones yet). The axe suite reaches the new
+  `/app/*` pages only as the login redirect; a signed-in axe scan needs live test users.
+- E2E: when another server already listens on port 3000, Playwright reuses it (`reuseExistingServer`). Run with
+  `PORT=3100` after a fresh build.
+- `next/image` optimisation of the self-hosted dish photos works with `next start`; on Cloudflare (OpenNext) it needs
+  an image-optimisation setup — check in Phase 7. The photos add 3.5 MB to the repository.
+- The three.js spice layer and GSAP reveals have not been measured for Core Web Vitals yet (Phase 7).
 - No Content-Security-Policy header yet (planned for Phase 7).
-- Docs drift: `docs/DATABASE.md` lists only the Phase 1 tables.
+- Docs drift: `docs/DATABASE.md` documents Phase 1 tables and `0010`, but not the catalogue migrations `0006`–`0009`.
 
 ## Verification gaps
 - axe covers 11 URLs (7 core pages + 4 marketplace pages); manual screen-reader (NVDA/VoiceOver) review not yet done.

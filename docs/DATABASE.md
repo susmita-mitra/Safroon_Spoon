@@ -41,3 +41,16 @@
 | `business_members` | Owner/staff membership → tenant isolation |
 | `audit_logs` | Append-only, hash-chained audit trail |
 | `platform_settings` | Configurable regions, fees, flags (public/private) |
+
+## Customers (0010 · Phase 2 Milestone 3)
+| Object | Purpose / rules |
+|---|---|
+| `bd_divisions` / `bd_districts` | Reference data: the 8 divisions and 64 districts of Bangladesh (en + bn). Public read; writable by `service_role` only. |
+| `favorites` | A customer's saved dishes **and** kitchens (exactly one target per row). Owner-only RLS for select/delete; insert needs `favorites.manage` and a **public** target; no UPDATE. Max 500 per user (trigger). Kitchens cannot see who saved them. |
+| `customer_addresses` | Owner-only address book (optional E.164 `phone`, visible only to the owner). BD addresses require a district (composite FK to `bd_districts`); others require a city. Max 10; exactly one default (first address becomes default, a new default replaces the old, deleting the default promotes the newest). Column grants exclude `id`, `user_id`, timestamps. |
+| `set_favorite(kind, slug, saved)` | SECURITY INVOKER save/unsave by public slug; returns `saved` / `removed` / `not_found` / `limit` / `forbidden`. |
+| `my_favorites()` / `my_saved_kitchens()` | SECURITY INVOKER reads of the caller's own saved, still-public items. |
+| `private.is_business_public(uuid)` | SECURITY DEFINER helper (active, not deleted). |
+
+No audit rows are written for these: they are a customer's own low-risk preferences, not consequential actions.
+Orders (Milestone 4) must **snapshot** the chosen address onto the order rather than give kitchens access to this table.

@@ -383,7 +383,12 @@
       "active": "Active",
       "suspended": "Suspended",
       "closed": "Closed"
-    }
+    },
+    "accountLabel": "Your account",
+    "savedLink": "Saved",
+    "savedLinkBody": "Dishes and kitchens you've saved.",
+    "addressesLink": "Addresses",
+    "addressesLinkBody": "Delivery addresses for future orders."
   },
   "market": {
     "unavailable": "The marketplace is temporarily unavailable. Please try again later.",
@@ -522,7 +527,9 @@
       "fromKitchen": "From <link>{kitchen}</link>",
       "visitKitchen": "Visit kitchen",
       "moreFromKitchen": "More from {kitchen}",
-      "breadcrumb": "Breadcrumb"
+      "breadcrumb": "Breadcrumb",
+      "photoCredit": "Sample photo, not from this kitchen · <author>{name}</author> on <site>{source}</site>",
+      "photoCreditRepresentative": "Representative photo of a similar dish, not from this kitchen · <author>{name}</author> on <site>{source}</site>"
     },
     "chefs": {
       "eyebrow": "Kitchens",
@@ -534,6 +541,95 @@
       "none": "No kitchens match your search.",
       "allCuisines": "All cuisines",
       "dishCount": "{count, plural, one {# dish} other {# dishes}}"
+    }
+  },
+  "customers": {
+    "backToAccount": "Back to your account",
+    "noPermission": "Your account can't use this yet. Saving dishes and addresses is part of the customer account.",
+    "unavailable": "This is temporarily unavailable. Please try again later.",
+    "save": {
+      "save": "Save",
+      "saveDish": "Save {name}",
+      "saveKitchen": "Save {name}",
+      "signInToSave": "Sign in to save"
+    },
+    "saved": {
+      "title": "Saved",
+      "intro": "Dishes and kitchens you've saved. Only you can see this list — kitchens never see who saved them.",
+      "dishes": "Dishes ({count})",
+      "kitchens": "Kitchens ({count})",
+      "noDishes": "No saved dishes yet.",
+      "noKitchens": "No saved kitchens yet.",
+      "moreDishes": "{count, plural, one {# older saved dish is} other {# older saved dishes are}} not shown. Remove some to see them here.",
+      "emptyTitle": "Nothing saved yet",
+      "emptyBody": "Tap the heart on a dish or a kitchen to keep it here for later.",
+      "browse": "Browse dishes"
+    },
+    "addresses": {
+      "title": "Your addresses",
+      "newTitle": "Add an address",
+      "editTitle": "Edit address",
+      "back": "Back to your addresses",
+      "intro": "Save the places you order food to. Your default address will be suggested first when ordering arrives.",
+      "add": "Add an address",
+      "default": "Default",
+      "edit": "Edit",
+      "makeDefault": "Make default",
+      "delete": "Delete",
+      "confirmDelete": "Yes, delete",
+      "keep": "Keep it",
+      "confirmPrompt": "Delete “{label}”? Press “Yes, delete” to confirm.",
+      "landmark": "Near {landmark}",
+      "notes": "Notes: {notes}",
+      "limitReached": "You have saved the maximum of {limit} addresses. Delete one to add another.",
+      "emptyTitle": "No addresses yet",
+      "emptyBody": "Add the address you'd like food delivered to.",
+      "privacy": "Only you can see your saved addresses and phone numbers. When ordering is available, a kitchen will see only the address you choose for that order.",
+      "form": {
+        "label": "Label",
+        "labelHint": "For example Home, Office or Parents' home.",
+        "defaultLabel": "Home",
+        "recipientName": "Recipient name",
+        "country": "Country",
+        "phone": "Phone number",
+        "phoneHintBd": "Bangladesh mobile, e.g. 01712-345678. Only you can see it.",
+        "phoneHint": "With country code, e.g. +44 7700 900123. Only you can see it.",
+        "optional": "optional",
+        "district": "District",
+        "districtHint": "Grouped by division.",
+        "chooseDistrict": "Choose a district",
+        "divisionGroup": "{division} division",
+        "area": "Area / thana",
+        "areaHint": "For example Dhanmondi or Agrabad.",
+        "city": "Town or city",
+        "postalCode": "Postcode",
+        "addressLine": "Address",
+        "addressLineHintBd": "House, road, block or section.",
+        "addressLineHint": "Street address, flat or building.",
+        "landmark": "Landmark",
+        "landmarkHint": "Something easy to find nearby.",
+        "deliveryNotes": "Delivery notes",
+        "deliveryNotesHint": "Gate code, floor, best time to call…",
+        "makeDefault": "Make this my default address",
+        "isDefaultNote": "This is your default address.",
+        "privacy": "Only you can see this address and phone number.",
+        "add": "Save address",
+        "saveChanges": "Save changes",
+        "cancel": "Cancel"
+      }
+    },
+    "errors": {
+      "required": "This field is required.",
+      "tooLong": "This is too long.",
+      "districtRequired": "Choose a district.",
+      "phoneInvalid": "Enter a valid phone number.",
+      "generic": "Something went wrong. Please try again.",
+      "notConfigured": "This service isn't configured yet.",
+      "signInRequired": "Please sign in again to continue.",
+      "forbidden": "Your account can't do this.",
+      "notFound": "We couldn't find that. It may have been removed.",
+      "addressLimit": "You can save up to 10 addresses. Delete one to add another.",
+      "favoritesLimit": "You've saved the maximum of 500 items. Remove some to save more."
     }
   }
 }

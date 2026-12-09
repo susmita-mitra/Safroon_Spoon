@@ -5,8 +5,12 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Bike, Info, MapPin, ShoppingBag } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Container, Eyebrow } from "@/components/layout/container";
+import { RevealGrid } from "@/components/motion/reveal-grid";
+import { SplitHeadline } from "@/components/motion/split-headline";
+import { SpiceField } from "@/components/three/spice-field";
 import { PlateArt } from "@/components/marketing/plate-art";
 import { INTL_LOCALE, isLocale } from "@/i18n/config";
+import { SaveButton } from "@/features/customers/components/save-button";
 import { DishCard } from "@/features/marketplace/components/dish-card";
 import { formatClock, formatDuration, isoWeekdayIn, localized, weekdayName, weeklySchedule } from "@/features/marketplace/format";
 import { emptyFilters } from "@/features/marketplace/search-params";
@@ -55,9 +59,10 @@ export default async function KitchenPage({ params }: PageProps<"/chefs/[slug]">
             <PlateArt seed={kitchen.slug} palette={mainPalette as unknown as readonly [string, string, string]} className="size-full" />
           ) : null}
         </div>
+        <SpiceField className="opacity-50" />
         <Container className="relative">
           <Eyebrow>{t("chefs.eyebrow")}</Eyebrow>
-          <h1 className="mt-3 max-w-3xl font-display text-display-lg text-primary">{kitchen.name}</h1>
+          <SplitHeadline as="h1" onScroll={false} className="mt-3 max-w-3xl font-display text-display-lg text-primary">{kitchen.name}</SplitHeadline>
           {kitchen.tagline ? <p className="mt-3 max-w-2xl text-lg text-foreground/80">{kitchen.tagline}</p> : null}
           <ul className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-foreground/80">
             <li className="inline-flex items-center gap-1.5"><MapPin aria-hidden className="size-4" />{kitchen.city ?? kitchen.countryCode}</li>
@@ -70,6 +75,9 @@ export default async function KitchenPage({ params }: PageProps<"/chefs/[slug]">
               <li key={c} className="rounded-full bg-card px-3 py-1 text-sm font-semibold ring-1 ring-border">{cuisineNames[c] ?? c}</li>
             ))}
           </ul>
+          <div className="mt-6">
+            <SaveButton kind="kitchen" slug={kitchen.slug} name={kitchen.name} />
+          </div>
           {kitchen.isSample ? (
             <p className="mt-6 inline-flex items-center gap-2 rounded-xl border border-dashed border-primary/30 bg-card/80 px-4 py-2 text-sm text-foreground/80">
               <Info aria-hidden className="size-4 shrink-0" /> {t("kitchen.sampleNotice")}
@@ -165,13 +173,13 @@ async function KitchenMenu({ slug, locale }: { slug: string; locale: string }) {
       {[...groups.entries()].map(([group, items]) => (
         <section key={group} aria-label={group}>
           <h3 className="mb-4 text-sm font-bold tracking-[0.18em] text-brand uppercase">{group}</h3>
-          <ul className="grid gap-5 sm:grid-cols-2">
+          <RevealGrid className="grid gap-5 sm:grid-cols-2">
             {items.map((d) => (
               <li key={d.slug}>
                 <DishCard dish={d} palette={d.cuisineKey ? palettes[d.cuisineKey] : undefined} dietaryNames={dietNames} />
               </li>
             ))}
-          </ul>
+          </RevealGrid>
         </section>
       ))}
     </>

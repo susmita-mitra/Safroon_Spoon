@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { Building2, Info } from "lucide-react";
+import { Building2, Heart, Info, MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Container, Eyebrow } from "@/components/layout/container";
+import { AccountShell } from "@/components/layout/account-shell";
 import { getSession } from "@/lib/auth/session";
+import { can } from "@/lib/auth/roles";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,7 +24,7 @@ export default async function AppEntryPage() {
 
   if (!session) {
     return (
-      <Shell title={t("title")}>
+      <AccountShell title={t("title")}>
         <p className="text-lg text-foreground/75">{t("signedOutBody")}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild size="lg" className="rounded-full px-6">
@@ -33,18 +34,18 @@ export default async function AppEntryPage() {
             <Link href="/register">{t("register")}</Link>
           </Button>
         </div>
-      </Shell>
+      </AccountShell>
     );
   }
 
   if (!session.profile?.onboardingCompleted) {
     return (
-      <Shell title={t("title")}>
+      <AccountShell title={t("title")}>
         <p className="text-lg text-foreground/75">{t("needsOnboarding")}</p>
         <Button asChild size="lg" className="mt-8 rounded-full px-6">
           <Link href="/onboarding">{t("continueOnboarding")}</Link>
         </Button>
-      </Shell>
+      </AccountShell>
     );
   }
 
@@ -61,7 +62,7 @@ export default async function AppEntryPage() {
     .filter((b): b is Biz => Boolean(b));
 
   return (
-    <Shell title={t("welcome", { name: session.profile.displayName })}>
+    <AccountShell title={t("welcome", { name: session.profile.displayName })}>
       <section aria-labelledby="roles-h" className="mt-2">
         <h2 id="roles-h" className="text-sm font-bold tracking-widest text-muted-foreground uppercase">
           {t("rolesLabel")}
@@ -100,22 +101,41 @@ export default async function AppEntryPage() {
         )}
       </section>
 
+      {can(session.roles, "favorites.manage") || can(session.roles, "addresses.manage") ? (
+        <section aria-labelledby="account-h" className="mt-10">
+          <h2 id="account-h" className="text-sm font-bold tracking-widest text-muted-foreground uppercase">
+            {t("accountLabel")}
+          </h2>
+          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+            {can(session.roles, "favorites.manage") ? (
+              <AccountLink href="/app/saved" icon={<Heart aria-hidden className="size-5 text-brand" />} title={t("savedLink")} body={t("savedLinkBody")} />
+            ) : null}
+            {can(session.roles, "addresses.manage") ? (
+              <AccountLink href="/app/addresses" icon={<MapPin aria-hidden className="size-5 text-brand" />} title={t("addressesLink")} body={t("addressesLinkBody")} />
+            ) : null}
+          </ul>
+        </section>
+      ) : null}
+
       <p className="mt-12 flex items-start gap-2 rounded-2xl border border-dashed border-primary/25 p-5 text-sm text-foreground/75">
         <Info aria-hidden className="mt-0.5 size-4 shrink-0" />
         {t("phaseNote")}
       </p>
-    </Shell>
+    </AccountShell>
   );
 }
 
-function Shell({ title, children }: { title: string; children: React.ReactNode }) {
+
+function AccountLink({ href, icon, title, body }: { href: string; icon: React.ReactNode; title: string; body: string }) {
   return (
-    <section className="min-h-[80svh] bg-background pt-28 pb-20 lg:pt-36">
-      <Container className="max-w-3xl">
-        <Eyebrow>KhaiKhai AI</Eyebrow>
-        <h1 className="mt-3 mb-6 font-display text-display-lg text-primary">{title}</h1>
-        {children}
-      </Container>
-    </section>
+    <li className="relative flex items-start gap-3 rounded-2xl bg-card p-5 shadow-soft ring-1 ring-border transition-shadow hover:shadow-lift has-[a:focus-visible]:ring-3 has-[a:focus-visible]:ring-ring">
+      <span className="mt-0.5">{icon}</span>
+      <div>
+        <Link href={href} className="font-display text-xl text-primary after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
+          {title}
+        </Link>
+        <p className="text-sm text-muted-foreground">{body}</p>
+      </div>
+    </li>
   );
 }

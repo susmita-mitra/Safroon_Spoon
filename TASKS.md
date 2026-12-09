@@ -2,7 +2,7 @@
 
 Status: `[x]` done & verified · `[~]` in progress / partial · `[ ]` not started · `[!]` blocked (reason given)
 Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
-**Current gate:** Phase 2 · Milestone 2 — code complete and verified locally (E2E 167 passed / 10 skipped by design / 0 failed, 2026-12-08). Remaining, each needing separate owner approval: confirm the live `0009` version record · `db:seed` (featured dishes) · `db:verify-live` · git checkpoint (work is uncommitted). **Milestone 3 must not start until the user explicitly instructs.**
+**Current gate:** Phase 2 · Milestone 3 (saved items + address book) — code complete and verified **locally** (2026-12-09). Migration `0010` applied live by the owner (2026-12-09). Milestone 2 checkpoint: `cc6539f` (not pushed, no remote). Still awaiting separate owner approval: confirm the live `0009` version record · `db:seed` · `db:verify-live` · applying `0010`. Visual upgrade (dish photos + motion) done locally 2026-12-09. **Milestone 4 must not start until the user explicitly instructs.**
 
 ---
 
@@ -142,6 +142,22 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
   - `dal` search: the test expectation was outdated, not the search — dish descriptions are in the search vector by design and Bhuna Khichuri's mentions "moong dal". Expectation updated; search unchanged.
   - Unknown `/food/[slug]` → 200: `food/[slug]/loading.tsx` started streaming (status 200) before `notFound()`. Removed it; the "more from this kitchen" row streams in its own `<Suspense>` after the dish lookup.
   - Unknown `/chefs/[slug]` → 200: same, plus the **parent** `chefs/loading.tsx` also wrapped `[slug]`. Removed `[slug]/loading.tsx` (menu streams in an in-page `<Suspense>`) and moved the directory's `page.tsx` + `loading.tsx` into the route group `chefs/(directory)/` (Next.js documented pattern) so the skeleton applies to `/chefs` only. URLs unchanged.
+- [x] **Local git checkpoint** for Milestone 2 (owner-approved): commit `cc6539f28bb3e0ffec89a62179bd4a82b617b6c0` on `main`, 2026-12-09 — 13 files (homepage DB cuisines, 404 fixes, `chefs/(directory)/` renames, a11y loading announcements, docs). Staged diff reviewed, `git diff --cached --check` clean, no secrets; working tree clean afterwards. Not pushed (no remote configured).
+
+### Visual upgrade (owner-approved 2026-12-09, local)
+- [x] 25 credited free-stock dish photos for sample kitchens, each checked by eye (4 exact, 21 labelled representative)
+- [x] GSAP headline / grid / photo reveals on public marketplace pages; three.js spice layer in headers (capability-gated)
+- [x] Verified: verify ✔ (239 tests) · build ✔ · screenshots reviewed · E2E: full run (port 3100) 184 passed / 10 skipped by design / 1 failed — the dish page's kitchen-link click missed under 4 parallel workers (late web-font load re-wraps the word-split headline and moves the link). The test now waits for fonts + layout first (same rule as the homepage tests); rerun of `marketplace.spec.ts` + `customers.spec.ts` with **no retries**: 63/63 passed. About 11 tests in the full run passed only on retry (timing flakiness, also seen before this change).
+
+### Phase 2 · Milestone 3 — customers (2026-12-09, local only)
+- [x] Migration `20261209000010_customers.sql`: `bd_divisions` (8) / `bd_districts` (64), `favorites` (dish **or** kitchen, max 500, public targets only, owner-only RLS, no UPDATE), `customer_addresses` (owner-only, E.164 phone, BD district FK / non-BD city, max 10, default rules by trigger), `set_favorite`, `my_favorites`, `my_saved_kitchens`, `private.is_business_public`; explicit grants (ADR-013), column grants for writes
+- [x] Server actions (`src/features/customers/actions.ts`): authenticate → `can()` → Zod → RLS client; division derived server-side from the district; BD phone normalisation to E.164
+- [x] UI: heart toggle on dish & kitchen cards (signed-in only) and on dish/kitchen pages ("Sign in to save" when signed out); `/app/saved`, `/app/addresses`, `/app/addresses/new`, `/app/addresses/[id]`; links from `/app`; all forms progressive-enhancement (Server Actions); en + bn messages
+- [x] Tests: `tests/db/customers.test.ts` (20, PGlite) · `src/features/customers/schemas.test.ts` (19) · `tests/e2e/customers.spec.ts` (6 × 3 projects, signed-out flows)
+- [x] Verified 2026-12-09: verify ✔ (213 tests / 19 files, lint 0, contrast ✔) · build ✔ (27 routes) · E2E full run 184 passed / 10 skipped / 1 failed (axe `/` timed out under 4 parallel workers; homepage unchanged) → rerun of a11y + customers specs 51/51 passed
+- [x] `0010` applied live by the owner (SQL Editor), 2026-12-09. Read-only check (publishable key): `bd_districts` = 64 rows; `set_favorite` / `my_favorites` / `my_saved_kitchens` exist and refuse anon (`42501`). Owner tested saving a dish while signed in: works (a first attempt showed the generic error; cause not captured — DB error logging was added to the customer actions afterwards).
+- [ ] Signed-in E2E for saving and addresses (needs live test users + `0010` live → approval)
+
 - [ ] **Phase 3 prerequisite:** membership-checked SECURITY DEFINER read for owners' capacity + closure reasons (do NOT re-grant columns)
 - [ ] **Phase 5 prerequisite:** permission-checked admin function for owner information
 - [~] "Popular" dishes: needs real order data (Milestone 4); page shows an honest note instead
@@ -156,7 +172,8 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 - [~] Filters: price, availability, cuisine, dietary, allergens, prep time, fulfilment ✔ · rating (needs reviews, 0012) · distance (needs geocoding, Phase 3)
 - [~] Configurable cultural categories (`cuisines` table, homepage + /discover) ✔ · seasonal collections not built
 - [x] Food listing fields per §5 shown on /food/[slug] (allergens, dietary tags, cutoff, min qty, fulfilment, chef info); editing is Phase 3
-- [ ] Favourites (foods) + saved chefs + wishlist
+- [x] Favourites (dishes) + saved kitchens (M3, `0010`) — locally verified; not live until `0010` is applied
+- [x] Customer address book with 64 seeded BD districts (bn + en), optional owner-only phone, 10-address limit, one default (M3, `0010`) — locally verified
 - [ ] Cart (variants, customisation, instructions, one vendor per checkout), totals, delivery charge by zone, coupons
 - [ ] Checkout: auth, address, pickup/delivery, scheduled preorder & fulfilment window, **simulated payment** label
 - [ ] `place_order` transactional function: inventory, capacity, availability, lead time, min qty, cutoff, idempotency

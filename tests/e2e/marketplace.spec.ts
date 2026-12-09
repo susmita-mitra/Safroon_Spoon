@@ -165,6 +165,12 @@ test.describe("dish details", () => {
 
   test("kitchen link and 'more from kitchen' lead to real pages", async ({ page }) => {
     await page.goto("/food/lamb-mandi");
+    // Settle first: web fonts + the word-split headline re-wrap can move this link mid-click under load.
+    await page.waitForLoadState("networkidle");
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    });
     await page.locator("header").getByRole("link", { name: "Lina's Levant Table" }).first().click();
     await expect(page).toHaveURL(/\/chefs\/linas-levant-table$/);
   });

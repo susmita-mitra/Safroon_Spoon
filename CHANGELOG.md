@@ -4,7 +4,75 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
-All changes below since commit `1bdbf33` are **uncommitted** (git checkpoint awaiting owner approval).
+### Visual upgrade — real dish photos & marketplace motion (2026-12-09, local, uncommitted)
+
+Owner decisions (2026-12-09): credited free-stock photos; polished three.js + GSAP motion on public pages only
+(`/app` account pages stay light).
+
+#### Added
+- **25 dish photos** for the sample kitchens (`public/images/dishes/`, metadata stripped, re-encoded with sharp),
+  from Unsplash / Pexels (free licences), listed with photographer, profile and photo-page URLs in
+  `src/content/dish-photos.ts`. Each photo was opened and checked by eye: the right dish or a close stand-in,
+  content policy respected (rule 11), no logos, watermarks or faces. One photo (party jollof) was cropped to
+  remove skewers whose meat was not identified.
+  - Only 4 are labelled exact matches (lamb mandi, pistachio baklava, party jollof, fried plantain). The other 21
+    are honest stand-ins: the dish page says "Representative photo of a similar dish, not from this kitchen".
+  - Photos are shown **only for sample (`is_demo`) kitchens**; a real chef's dish never shows a stock photo.
+  - Dish pages credit the photographer and source with links; cards stay clean (both licences allow this).
+- **GSAP:** word-by-word headline reveal (`SplitHeadline`) on /discover, /chefs, kitchen and dish pages;
+  `RevealGrid` (ScrollTrigger.batch) staggers card grids in as they scroll into view; `MediaReveal` gives the dish
+  photo a clip-path entrance. All animate only under `prefers-reduced-motion: no-preference`; content is fully
+  visible without JS.
+- **three.js:** `SpiceField`, an instanced "floating spices" layer (procedural geometry, no textures) in the
+  /discover, /chefs and kitchen headers. Lazy-loaded chunk, capability-gated (none for reduced motion, no WebGL or
+  Save-Data), paused off-screen, masked away from the text side.
+- Photo hover zoom on dish cards (CSS, `motion-safe` only).
+- `tests/unit/dish-photos.test.ts`: every photo maps to a real sample dish, exists on disk and is credited to
+  Unsplash or Pexels; stock photos are never returned for non-sample kitchens.
+
+#### Verified (2026-12-09, local)
+- `npm run verify` ✔ — 239 tests / 20 files, lint 0, contrast ✔ · `npm run build` ✔.
+- Screenshots of /discover, a dish page and a kitchen page reviewed (photos, credits, 3D layer placement).
+- E2E: full run (port 3100) 184 passed / 10 skipped by design / 1 failed — the dish page's kitchen-link click missed under 4 parallel workers (late web-font load re-wraps the word-split headline and moves the link). The test now waits for fonts + layout first (same rule as the homepage tests); rerun of `marketplace.spec.ts` + `customers.spec.ts` with **no retries**: 63/63 passed. About 11 tests in the full run passed only on retry (timing flakiness, also seen before this change).
+
+### Phase 2 · Milestone 3 — saved items & address book (2026-12-09, local, uncommitted)
+
+Owner decisions (2026-12-09): save dishes **and** kitchens · build the address book now · seeded BD district
+list · optional phone per address, visible only to the customer.
+
+#### Added
+- Migration `20261209000010_customers.sql` (**not applied to the hosted project**): BD divisions/districts
+  reference data (8/64, en + bn), `favorites`, `customer_addresses`, `set_favorite`, `my_favorites`,
+  `my_saved_kitchens`, `private.is_business_public`. Owner-only RLS, explicit and column-level grants, limits
+  (500 saved items, 10 addresses) and default-address rules enforced in the database.
+- Save toggles (heart) on dish and kitchen cards for signed-in customers, and on dish/kitchen pages ("Sign in to
+  save" link for signed-out visitors). Forms post to Server Actions (work without JavaScript).
+- `/app/saved`, `/app/addresses` (+ `new`, `[id]` edit) and links from `/app`; shared `AccountShell`.
+- `customers` message namespace (en + bn); DB, unit and signed-out E2E tests; `docs/DATABASE.md` section for 0010.
+
+#### Verified (2026-12-09, local)
+- `npm run verify` ✔ — 213 tests / 19 files, lint 0 problems, contrast ✔ · `npm run build` ✔ — 27 routes.
+- E2E (port 3100, fresh build): 184 passed / 10 skipped by design / 1 failed — the axe scan of `/` timed out
+  (30 s) under 4 parallel workers; the homepage is unchanged by this milestone. Rerun of `a11y.spec.ts` +
+  `customers.spec.ts`: 51/51 passed. Several marketplace tests passed only on retry (flaky timing).
+- An earlier run that day was invalid: Playwright reused an unrelated server already listening on port 3000
+  (not started by this session, left running) that served an older build.
+- **Not verified (automated):** signed-in saving / address flows against the live project (needs test users).
+- Later the same day: the owner applied `0010` live; a read-only check found 64 districts and the three functions
+  (anon refused, `42501`); the owner's manual save test works. Added server-side DB error logging to the customer
+  actions after one unexplained generic error.
+
+The 2026-12-06 and 2026-12-08 entries below were committed locally on 2026-12-09 as `cc6539f`
+(parent `1bdbf33`). Nothing has been pushed; no git remote is configured.
+
+### Docs — sync with the local Milestone 2 checkpoint (2026-12-09)
+
+#### Changed
+- Recorded the owner-approved local git checkpoint `cc6539f28bb3e0ffec89a62179bd4a82b617b6c0` (`main`,
+  2026-12-09; 13 files; staged diff reviewed, `git diff --cached --check` clean, no secrets; not pushed) in TASKS.md
+  and KNOWN_LIMITATIONS.md, and removed the statements that this work was uncommitted / awaiting a checkpoint.
+- Unchanged: live `0009` status remains **inferred** from read-only checks, not confirmed in
+  `supabase_migrations.schema_migrations`; `db:seed` and `db:verify-live` remain unapproved.
 
 ### Phase 2 · Milestone 2 — E2E 404 fixes & project audit (2026-12-08)
 

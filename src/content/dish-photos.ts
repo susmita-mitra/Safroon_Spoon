@@ -1,0 +1,281 @@
+/**
+ * Stock photographs for the SAMPLE kitchens' dishes (seed data), keyed by dish slug.
+ *
+ * Rules (owner decision 2026-12-09):
+ *  - Free-licence sources only (Unsplash License / Pexels License), self-hosted under
+ *    /public/images/dishes, credited on the dish page with a link to the original.
+ *  - Every photo was checked by eye: shows the dish (or, when marked "representative",
+ *    a close stand-in), and complies with the project content policy (CLAUDE.md rule 11).
+ *  - Only used for sample (`is_demo`) kitchens and labelled "not from this kitchen";
+ *    a real chef's listing never shows a stock photo as if it were theirs.
+ */
+export interface DishPhoto {
+  src: string;
+  width: number;
+  height: number;
+  source: "Unsplash" | "Pexels";
+  photoUrl: string;
+  photographer: string;
+  photographerUrl: string;
+  /** exact = the named dish; representative = a close stand-in for a dish with no free photo. */
+  match: "exact" | "representative";
+}
+
+/** Verified 2026-12-09 (25 sample dishes). */
+export const DISH_PHOTOS: Readonly<Record<string, DishPhoto>> = {
+  "akhni-pulao": {
+    src: "/images/dishes/akhni-pulao.jpg",
+    width: 1200,
+    height: 860,
+    source: "Unsplash",
+    photoUrl: "https://unsplash.com/photos/a-plate-of-chicken-and-rice-with-sauces-LPYP9_8dscU",
+    photographer: "Md Shohan Ridoy",
+    photographerUrl: "https://unsplash.com/@cherrylake",
+    match: "representative",
+  },
+  "bhorta-trio-ruma": {
+    src: "/images/dishes/bhorta-trio-ruma.jpg",
+    width: 1200,
+    height: 900,
+    source: "Pexels",
+    photoUrl: "https://www.pexels.com/photo/traditional-bengali-feast-with-rice-and-curry-38816975/",
+    photographer: "Jabir Ms",
+    photographerUrl: "https://www.pexels.com/@jabir-ms-40702964/",
+    match: "representative",
+  },
+  "borhani-dhakai": {
+    src: "/images/dishes/borhani-dhakai.jpg",
+    width: 1200,
+    height: 1800,
+    source: "Pexels",
+    photoUrl: "https://www.pexels.com/photo/glass-of-smoothie-20689315/",
+    photographer: "Galiya Tenisheva",
+    photographerUrl: "https://www.pexels.com/@galiiya/",
+    match: "representative",
+  },
+  "chattogram-duroos": {
+    src: "/images/dishes/chattogram-duroos.jpg",
+    width: 1200,
+    height: 800,
+    source: "Pexels",
+    photoUrl: "https://www.pexels.com/photo/roasted-chicken-on-a-white-plate-6163330/",
+    photographer: "Maksim Goncharenok",
+    photographerUrl: "https://www.pexels.com/@maksgelatin/",
+    match: "representative",
+  },
+  "chicken-bhuna-ruma": {
+    src: "/images/dishes/chicken-bhuna-ruma.jpg",
+    width: 1200,
+    height: 778,
+    source: "Pexels",
+    photoUrl: "https://www.pexels.com/photo/delicious-traditional-indian-chicken-curry-dish-35532821/",
+    photographer: "athul santhosh",
+    photographerUrl: "https://www.pexels.com/@athul-santhosh-1483733062/",
+    match: "representative",
+  },
+  "chicken-roast-dhakai": {
+    src: "/images/dishes/chicken-roast-dhakai.jpg",
+    width: 1200,
+    height: 800,
+    source: "Pexels",
+    photoUrl: "https://www.pexels.com/photo/chicken-in-a-dish-6113820/",
+    photographer: "Mian Shahbaz Anjum",
+    photographerUrl: "https://www.pexels.com/@shahbaz/",
+    match: "representative",
+  },
+  "chicken-suya": {
+    src: "/images/dishes/chicken-suya.jpg",
+    width: 1200,
+    height: 1800,
+    source: "Pexels",
+    photoUrl: "https://www.pexels.com/photo/grilled-chicken-skewers-with-fresh-salad-and-fries-39999841/",
+    photographer: "Jahra Tasfia Reza",
+    photographerUrl: "https://www.pexels.com/@jahratreza/",
+    match: "representative",
+  },
+  "chunga-pitha": {
+    src: "/images/dishes/chunga-pitha.jpg",
+    width: 1200,
+    height: 800,
+    source: "Pexels",
+    photoUrl: "https://www.pexels.com/photo/traditional-bamboo-sticky-rice-delicacy-closeup-37060140/",
+    photographer: "Sóc Năng Động",
+    photographerUrl: "https://www.pexels.com/@soc-nang-d-ng-2150345854/",
+    match: "representative",
+  },
+  "egusi-soup": {
+    src: "/images/dishes/egusi-soup.jpg",
+    width: 1200,
+    height: 800,
+    source: "Unsplash",
+    photoUrl: "https://unsplash.com/photos/kn_ANxnwCQ0",
+    photographer: "Femoree",
+    photographerUrl: "https://unsplash.com/@femoree",
+    match: "representative",
+  },
+  "falafel-wrap-lina": {
+    src: "/images/dishes/falafel-wrap-lina.jpg",
+    width: 1200,
+    height: 1800,
+    source: "Pexels",
+    photoUrl: "https://www.pexels.com/photo/falafel-and-sliced-vegetables-on-a-flatbread-13778655/",
+    photographer: "Karina Ustiuzhanina",
+    photographerUrl: "https://www.pexels.com/@karina-ustiuzhanina-313369745/",
+    match: "representative",
+  },
+  "lamb-mandi": {
+    src: "/images/dishes/lamb-mandi.jpg",
+    width: 1200,
+    height: 1200,
+    source: "Pexels",
+    photoUrl: "https://www.pexels.com/photo/meat-with-rice-pepper-and-lemon-17650169/",
+    photographer: "Ali Dashti",
+    photographerUrl: "https://www.pexels.com/@ali-dashti-506667798/",
+    match: "exact",
+  },
+  "mezbani-chana-dal": {
+    src: "/images/dishes/mezbani-chana-dal.jpg",
+    width: 1200,
+    height: 1800,
+    source: "Pexels",
+    photoUrl: "https://www.pexels.com/photo/yellow-chickpea-soup-served-in-black-bowl-next-to-tomato-17200447/",
+    photographer: "Rahul Sonawane",
+    photographerUrl: "https://www.pexels.com/@chefrbs/",
+    match: "representative",
+  },
+  "mezbani-mutton": {
+    src: "/images/dishes/mezbani-mutton.jpg",
+    width: 1200,
+    height: 1600,
+    source: "Pexels",
+    photoUrl: "https://www.pexels.com/photo/spicy-mutton-curry-in-bowl-indian-cuisine-34616638/",
+    photographer: "Masuma Rahaman",
+    photographerUrl: "https://www.pexels.com/@masuma-rahaman-437541976/",
+    match: "representative",
+  },
+  "mezze-sharing-box": {
+    src: "/images/dishes/mezze-sharing-box.jpg",
+    width: 1200,
+    height: 848,
+    source: "Unsplash",
+    photoUrl: "https://unsplash.com/photos/assortment-of-middle-eastern-dips-and-flatbread-zyeyksoJf78",
+    photographer: "Chetanya Sharma",
+    photographerUrl: "https://unsplash.com/@chetanya_designs",
+    match: "representative",
+  },
+  "mutton-kacchi-biryani": {
+    src: "/images/dishes/mutton-kacchi-biryani.jpg",
+    width: 1200,
+    height: 800,
+    source: "Pexels",
+    photoUrl: "https://www.pexels.com/photo/mouthwatering-biryani-meal-on-ceramic-plate-14731625/",
+    photographer: "Shameel mukkath",
+    photographerUrl: "https://www.pexels.com/@shameel-mukkath-3421394/",
+    match: "representative",
+  },
+  "mutton-kala-bhuna": {
+    src: "/images/dishes/mutton-kala-bhuna.jpg",
+    width: 1200,
+    height: 1200,
+    source: "Pexels",
+    photoUrl: "https://www.pexels.com/photo/authentic-indian-mutton-curry-in-traditional-pan-28674565/",
+    photographer: "Kunal Lakhotia",
+    photographerUrl: "https://www.pexels.com/@kunal-lakhotia-781256899/",
+    match: "representative",
+  },
+  "mutton-shatkora": {
+    src: "/images/dishes/mutton-shatkora.jpg",
+    width: 1200,
+    height: 900,
+    source: "Pexels",
+    photoUrl: "https://www.pexels.com/photo/cooked-food-in-a-bowl-9609846/",
+    photographer: "Prabal Pratap Singh",
+    photographerUrl: "https://www.pexels.com/@prabal/",
+    match: "representative",
+  },
+  "nakshi-pitha-box-ruma": {
+    src: "/images/dishes/nakshi-pitha-box-ruma.jpg",
+    width: 1200,
+    height: 1736,
+    source: "Pexels",
+    photoUrl: "https://www.pexels.com/photo/traditional-indian-pancakes-on-leaf-plate-35580913/",
+    photographer: "Sanchari Nag",
+    photographerUrl: "https://www.pexels.com/@mouriful/",
+    match: "representative",
+  },
+  "party-jollof": {
+    src: "/images/dishes/party-jollof.jpg",
+    width: 770,
+    height: 800,
+    source: "Unsplash",
+    photoUrl: "https://unsplash.com/photos/jollof-rice-with-grilled-fish-dinner-PqG32DYCTM8",
+    photographer: "Keesha's Kitchen",
+    photographerUrl: "https://unsplash.com/@keeshasskitchen",
+    match: "exact",
+  },
+  "pistachio-baklava": {
+    src: "/images/dishes/pistachio-baklava.jpg",
+    width: 1200,
+    height: 1800,
+    source: "Unsplash",
+    photoUrl: "https://unsplash.com/photos/golden-baklava-pastries-filled-with-chopped-pistachios-OEDeQheVySQ",
+    photographer: "Benjamin Chambon",
+    photographerUrl: "https://unsplash.com/@benjamin_chambon",
+    match: "exact",
+  },
+  "plantain-dodo": {
+    src: "/images/dishes/plantain-dodo.jpg",
+    width: 1200,
+    height: 800,
+    source: "Unsplash",
+    photoUrl: "https://unsplash.com/photos/cooked-food-iZizDMsDeIo",
+    photographer: "Griffin Wooldridge",
+    photographerUrl: "https://unsplash.com/@dzngriffin",
+    match: "exact",
+  },
+  "shahi-firni": {
+    src: "/images/dishes/shahi-firni.jpg",
+    width: 1200,
+    height: 1800,
+    source: "Pexels",
+    photoUrl: "https://www.pexels.com/photo/traditional-turkish-sutlac-in-clay-pots-30403808/",
+    photographer: "Serra Nur Çevikdal",
+    photographerUrl: "https://www.pexels.com/@serra-nur-cevikdal-2147703100/",
+    match: "representative",
+  },
+  "shatkora-dal": {
+    src: "/images/dishes/shatkora-dal.jpg",
+    width: 1200,
+    height: 800,
+    source: "Pexels",
+    photoUrl: "https://www.pexels.com/photo/aromatic-indian-dal-in-a-copper-pot-28674710/",
+    photographer: "Kunal Lakhotia",
+    photographerUrl: "https://www.pexels.com/@kunal-lakhotia-781256899/",
+    match: "representative",
+  },
+  "shorshe-ilish-ruma": {
+    src: "/images/dishes/shorshe-ilish-ruma.jpg",
+    width: 1200,
+    height: 800,
+    source: "Pexels",
+    photoUrl: "https://www.pexels.com/photo/delicious-fish-curry-with-fresh-tomatoes-and-lime-40000110/",
+    photographer: "Jahra Tasfia Reza",
+    photographerUrl: "https://www.pexels.com/@jahratreza/",
+    match: "representative",
+  },
+  "vegetable-khichuri-ruma": {
+    src: "/images/dishes/vegetable-khichuri-ruma.jpg",
+    width: 1200,
+    height: 800,
+    source: "Pexels",
+    photoUrl: "https://www.pexels.com/photo/a-delicious-khichdi-with-red-chilies-and-coriander-leaves-6363501/",
+    photographer: "Thomas Nahar",
+    photographerUrl: "https://www.pexels.com/@thomas-nahar-15365650/",
+    match: "representative",
+  },
+};
+
+/** Stock photo for a dish, only when it belongs to a sample kitchen. */
+export function samplePhotoFor(slug: string, isSample: boolean): DishPhoto | null {
+  return isSample ? (DISH_PHOTOS[slug] ?? null) : null;
+}

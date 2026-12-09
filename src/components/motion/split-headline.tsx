@@ -17,8 +17,10 @@ export function SplitHeadline({
   delay = 0,
   onScroll = true,
   id,
+  lang,
 }: {
   id?: string;
+  lang?: string;
   as?: ElementType;
   children: ReactNode;
   className?: string;
@@ -60,7 +62,7 @@ export function SplitHeadline({
   );
 
   return (
-    <Tag ref={ref} id={id} data-gsap="split-headline" className={cn(className)}>
+    <Tag ref={ref} id={id} lang={lang} data-gsap="split-headline" className={cn(className)}>
       {children}
     </Tag>
   );

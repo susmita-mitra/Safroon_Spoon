@@ -4,6 +4,9 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowRight, SearchX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Container, Eyebrow } from "@/components/layout/container";
+import { RevealGrid } from "@/components/motion/reveal-grid";
+import { SplitHeadline } from "@/components/motion/split-headline";
+import { SpiceField } from "@/components/three/spice-field";
 import { DEFAULT_REGION } from "@/config/regions";
 import { INTL_LOCALE, isLocale } from "@/i18n/config";
 import { ActiveFilters } from "@/features/marketplace/components/active-filters";
@@ -83,10 +86,11 @@ export default async function DiscoverPage({ searchParams }: PageProps<"/discove
 
   return (
     <>
-      <section className="bg-secondary pt-28 pb-12 lg:pt-36">
-        <Container>
+      <section className="relative overflow-hidden bg-secondary pt-28 pb-12 lg:pt-36">
+        <SpiceField className="opacity-60" />
+        <Container className="relative">
           <Eyebrow>{t("discover.eyebrow")}</Eyebrow>
-          <h1 className="mt-3 font-display text-display-lg text-primary">{t("discover.title")}</h1>
+          <SplitHeadline as="h1" onScroll={false} className="mt-3 font-display text-display-lg text-primary">{t("discover.title")}</SplitHeadline>
           <p className="mt-3 max-w-2xl text-lg text-foreground/75">{t("discover.subtitle")}</p>
           <div className="mt-8 max-w-2xl">
             <SearchForm filters={filters} />
@@ -125,7 +129,7 @@ export default async function DiscoverPage({ searchParams }: PageProps<"/discove
                 {t("discover.featured")}
               </h2>
               <p className="mt-1 text-sm text-muted-foreground">{t("discover.featuredBody")}</p>
-              <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{featured.map((d) => card(d))}</ul>
+              <RevealGrid className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{featured.map((d) => card(d))}</RevealGrid>
             </section>
           ) : null}
 
@@ -144,7 +148,7 @@ export default async function DiscoverPage({ searchParams }: PageProps<"/discove
                   </Link>
                 ) : null}
               </div>
-              <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{today.items.map((d) => card(d))}</ul>
+              <RevealGrid className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{today.items.map((d) => card(d))}</RevealGrid>
             </section>
           ) : null}
 
@@ -158,13 +162,13 @@ export default async function DiscoverPage({ searchParams }: PageProps<"/discove
                   {t("discover.viewAllKitchens")} <ArrowRight aria-hidden className="size-4" />
                 </Link>
               </div>
-              <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              <RevealGrid className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {kitchens.items.map((k) => (
                   <li key={k.slug}>
                     <KitchenCard kitchen={k} palette={palettes[k.cuisineTags[0] ?? ""]} cuisineNames={cuisineNames} />
                   </li>
                 ))}
-              </ul>
+              </RevealGrid>
             </section>
           ) : null}
 
@@ -200,7 +204,7 @@ export default async function DiscoverPage({ searchParams }: PageProps<"/discove
 
             {results.items.length ? (
               <>
-                <ul className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{results.items.map((d) => card(d))}</ul>
+                <RevealGrid className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{results.items.map((d) => card(d))}</RevealGrid>
                 <Pagination filters={filters} total={results.total} pageSize={PAGE_SIZE} />
               </>
             ) : (

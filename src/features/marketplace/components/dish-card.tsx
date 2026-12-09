@@ -8,6 +8,8 @@ import type { DishSummary } from "@/server/catalog/queries";
 import { formatPrice, localized } from "../format";
 import { AvailabilityBadge } from "./availability-badge";
 import { DishVisual } from "./dish-visual";
+import { samplePhotoFor } from "@/content/dish-photos";
+import { SaveButton } from "@/features/customers/components/save-button";
 
 export async function DishCard({
   dish,
@@ -31,12 +33,16 @@ export async function DishCard({
   return (
     <InteractiveCard>
       <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-card shadow-soft ring-1 ring-border transition-shadow hover:shadow-lift">
-        <DishVisual slug={dish.slug} palette={palette} className="aspect-[4/3]" />
+        <DishVisual slug={dish.slug} palette={palette} photo={samplePhotoFor(dish.slug, dish.isSample)} className="aspect-[4/3]" />
         {dish.isSample ? (
           <Badge variant="outline" className="absolute top-3 left-3 border-dashed bg-card/90 backdrop-blur">
             {t("sample")}
           </Badge>
         ) : null}
+        {/* Above the stretched link's overlay, so it stays its own control. */}
+        <div className="absolute top-3 right-3 z-10">
+          <SaveButton kind="dish" slug={dish.slug} name={name} variant="icon" />
+        </div>
         <div className="flex flex-1 flex-col gap-3 p-5">
           <div>
             <H className="font-display text-xl leading-snug text-primary" lang={locale === "bn" && dish.nameBn ? "bn" : undefined}>
