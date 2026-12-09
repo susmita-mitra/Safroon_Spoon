@@ -56,6 +56,8 @@ export default async function EditAddressPage({ params }: PageProps<"/app/addres
           postalCode: address.postalCode ?? "",
           deliveryNotes: address.deliveryNotes ?? "",
           isDefault: address.isDefault,
+          latitude: address.latitude,
+          longitude: address.longitude,
         }}
       />
     </AccountShell>

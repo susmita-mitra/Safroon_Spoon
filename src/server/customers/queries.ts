@@ -117,10 +117,12 @@ export interface CustomerAddress {
   postalCode: string | null;
   deliveryNotes: string | null;
   isDefault: boolean;
+  latitude: number | null;
+  longitude: number | null;
 }
 
 const ADDRESS_COLUMNS =
-  "id, label, recipient_name, phone, country_code, division_key, district_key, area, address_line, landmark, city, postal_code, delivery_notes, is_default";
+  "id, label, recipient_name, phone, country_code, division_key, district_key, area, address_line, landmark, city, postal_code, delivery_notes, is_default, latitude, longitude";
 
 function toAddress(r: Record<string, unknown>): CustomerAddress {
   return {
@@ -138,6 +140,8 @@ function toAddress(r: Record<string, unknown>): CustomerAddress {
     postalCode: (r.postal_code as string | null) ?? null,
     deliveryNotes: (r.delivery_notes as string | null) ?? null,
     isDefault: Boolean(r.is_default),
+    latitude: r.latitude === null || r.latitude === undefined ? null : Number(r.latitude),
+    longitude: r.longitude === null || r.longitude === undefined ? null : Number(r.longitude),
   };
 }
 

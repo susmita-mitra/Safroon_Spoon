@@ -4,19 +4,16 @@ import { useRef } from "react";
 import { CalendarClock, ChefHat, HandPlatter } from "lucide-react";
 import { Container, Eyebrow } from "@/components/layout/container";
 import { MEDIA, ScrollTrigger, gsap, useGSAP } from "@/components/motion/gsap";
-import { PlateArt } from "./plate-art";
+import Image from "next/image";
 
 const ICONS = [ChefHat, CalendarClock, HandPlatter] as const;
-const PALETTES = [
-  ["#c9472f", "#ebb353", "#3f7a4a"],
-  ["#dd9c39", "#a94c2e", "#f2eadb"],
-  ["#799673", "#c45e39", "#ebb353"],
-] as const;
 
 export interface StoryChapter {
   key: string;
   title: string;
   body: string;
+  /** Decorative photograph for the chapter (self-hosted, credited on the page). */
+  photo: string;
 }
 
 /**
@@ -100,7 +97,10 @@ export function StorySection({ eyebrow, title, chapters }: { eyebrow: string; ti
                     <span className="grid size-11 shrink-0 place-items-center rounded-full bg-background text-brand shadow-soft">
                       <Icon aria-hidden className="size-5" />
                     </span>
-                    <div>
+                    <div className="min-w-0">
+                      <div aria-hidden className="relative mb-4 aspect-[16/9] overflow-hidden rounded-2xl shadow-soft lg:hidden">
+                        <Image src={c.photo} alt="" fill sizes="90vw" className="object-cover" />
+                      </div>
                       <h3 className="font-display text-display-sm text-primary">
                         <span className="sr-only">{i + 1}. </span>
                         {c.title}
@@ -113,11 +113,12 @@ export function StorySection({ eyebrow, title, chapters }: { eyebrow: string; ti
             </ol>
           </div>
         </div>
-        <div aria-hidden className="relative mx-auto hidden aspect-square w-full max-w-md lg:block">
+        <div aria-hidden className="relative mx-auto hidden aspect-[4/5] w-full max-w-md lg:block">
           {chapters.map((c, i) => (
-            <div key={c.key} data-chapter-visual className="absolute inset-0 grid place-items-center">
-              <PlateArt seed={`story-${c.key}`} palette={PALETTES[i % PALETTES.length]} className="size-full drop-shadow-xl" />
-              <span className="absolute font-display text-[9rem] leading-none font-semibold text-primary/90 mix-blend-multiply">
+            <div key={c.key} data-chapter-visual className="absolute inset-0 overflow-hidden rounded-[2.5rem] shadow-lift ring-8 ring-background">
+              <Image src={c.photo} alt="" fill sizes="(min-width: 1024px) 28rem, 0px" className="object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+              <span className="absolute bottom-5 left-6 font-display text-[6rem] leading-none font-semibold text-white drop-shadow-lg">
                 {i + 1}
               </span>
             </div>

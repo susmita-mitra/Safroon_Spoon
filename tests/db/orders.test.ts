@@ -136,7 +136,7 @@ describe("place_order", () => {
   it("delivers to the customer's own address, snapshots it, and adds the kitchen's fee", async () => {
     const [addr] = await t.as<{ id: string }>(
       U(alice),
-      `insert into customer_addresses (label, recipient_name, phone, division_key, district_key, address_line) values ('Home', 'Alice', '+8801712345678', 'dhaka', 'dhaka', 'House 1') returning id`,
+      `insert into customer_addresses (label, recipient_name, phone, division_key, district_key, address_line, latitude, longitude) values ('Home', 'Alice', '+8801712345678', 'dhaka', 'dhaka', 'House 1', 23.746466, 90.376015) returning id`,
     );
     const [bobAddr] = await t.as<{ id: string }>(
       U(bob),
@@ -153,6 +153,7 @@ describe("place_order", () => {
     expect(Number(o.total_minor)).toBe(Number(o.subtotal_minor) + 6000);
     expect(o.delivery_address).toMatchObject({ recipient_name: "Alice", district_name_bn: "ঢাকা", address_line: "House 1" });
     expect(o.delivery_address.phone).toBeUndefined(); // not shared unless the customer opts in
+    expect(Number(o.delivery_address.latitude)).toBeCloseTo(23.746466, 5); // map pin travels with the order (0012)
     expect(o.payment_status).toBe("simulated_paid");
     const [pay] = await t.as<{ is_simulated: boolean; reference: string }>(U(alice), `select is_simulated, reference from payment_records where order_id = $1`, [await orderId(res.order_number!)]);
     expect(pay.is_simulated).toBe(true);

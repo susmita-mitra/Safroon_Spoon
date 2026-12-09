@@ -1,7 +1,7 @@
 # Known Limitations
 
 Honest list of what is missing, simulated, or constrained. Updated at every phase end.
-Last updated: 2026-12-09 (Phase 2 · Milestone 4 — cart, checkout, orders, local only).
+Last updated: 2026-12-09 (Phase 2 · Milestone 5 + landing redesign, local only).
 
 ## Product scope (current state)
 - Built: brand, cinematic homepage (with DB-driven cuisines and labelled sample chefs), auth (register/login/reset/onboarding), roles & tenancy schema, audit log, catalogue/availability schema (`0006`–`0009`), `/discover`, `/chefs`, `/chefs/[slug]`, `/food/[slug]`.
@@ -31,9 +31,9 @@ Last updated: 2026-12-09 (Phase 2 · Milestone 4 — cart, checkout, orders, loc
 - **`0010` (customers) is live** (applied by the owner 2026-12-09). Automated signed-in E2E for saving / addresses has
   not been run (needs live test users). One early save attempt failed with the generic error and its cause was not
   captured; customer actions now log database errors server-side (`[customers] …`).
-- **Migration `0011` (orders) is not applied live.** Until it is, a signed-in customer on a build with Milestone 4
-  sees "Add to cart", but adding fails with a generic error (the cart functions don't exist yet), and the
-  cart / checkout / orders pages show "unavailable".
+- **`0011` (orders) is live** (applied by the owner 2026-12-09; add to cart verified by the owner).
+- **Migrations `0012` (address map pin) and `0013` (reviews, refunds, reorder) are not applied live.** Until they are,
+  saving an address with a pin fails, and review / refund / reorder actions return an error.
 - **Featured dishes row is empty live**: `discover.featured_dishes` is `[]` until `db:seed` is re-run (owner approval
   pending). /discover simply omits the row.
 - **Real email delivery is unverified.** Automated tests use admin-generated one-time tokens (no email sent).
@@ -134,8 +134,19 @@ Last updated: 2026-12-09 (Phase 2 · Milestone 4 — cart, checkout, orders, loc
 - Sample kitchens accept orders for demonstration, but their seed owner accounts cannot sign in, so those orders
   stay "Waiting for kitchen" unless changed in the database.
 - Checkout slot list: 30-minute grid inside opening hours over 14 days, first 48 valid slots only.
+- Map: OpenStreetMap's public tile server is fine for development and light use only (its usage policy forbids
+  heavy use); production needs a tile provider. No address search (geocoding) — the pin is placed by hand or by
+  device location. The map is not keyboard-operable; the pin is optional and the typed address stays authoritative.
+- bKash / Nagad appear as colour badges, not their official logos (licensing; payments are simulated). Add the
+  official artwork with a real merchant integration.
+- Reviews: one per completed order, kitchen reply once, no editing or deletion by the author yet; moderation
+  (`is_hidden`) has no admin UI until Phase 5. No rating filter on /discover yet.
+- Refunds: 48-hour window is fixed (not configurable); cash refunds are settled outside the platform; no admin
+  dispute escalation until Phase 5.
+- Landing/kitchen photos are stock (credited) and sample-only; several show a similar dish or setting, not the
+  exact one. The 3D hero scene (`HeroVisual`) is no longer used on the homepage; its poster remains on auth pages.
 - No Content-Security-Policy header yet (planned for Phase 7).
-- Docs drift: `docs/DATABASE.md` documents Phase 1 tables and `0010`, but not the catalogue migrations `0006`–`0009`.
+- Docs drift: `docs/DATABASE.md` documents Phase 1 tables and `0010`–`0013`, but not the catalogue migrations `0006`–`0009`.
 
 ## Verification gaps
 - axe covers 11 URLs (7 core pages + 4 marketplace pages); manual screen-reader (NVDA/VoiceOver) review not yet done.

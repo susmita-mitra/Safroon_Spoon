@@ -81,6 +81,13 @@ export default async function AddressesPage() {
                 <span>{lines(a).filter(Boolean).join(", ")}</span>
               </address>
               {a.landmark ? <p className="mt-1 pl-6 text-sm text-muted-foreground">{t("landmark", { landmark: a.landmark })}</p> : null}
+              {a.latitude !== null && a.longitude !== null ? (
+                <p className="mt-1 pl-6 text-sm">
+                  <a href={`https://www.openstreetmap.org/?mlat=${a.latitude}&mlon=${a.longitude}#map=18/${a.latitude}/${a.longitude}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-4">
+                    {t("map.openInMap")}
+                  </a>
+                </p>
+              ) : null}
               {a.phone ? (
                 <p className="mt-1 flex items-center gap-2 text-foreground/80">
                   <Phone aria-hidden className="size-4 shrink-0 text-muted-foreground" />

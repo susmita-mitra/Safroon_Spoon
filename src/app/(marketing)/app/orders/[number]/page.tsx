@@ -4,10 +4,12 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { CheckCircle2, Info } from "lucide-react";
 import { AccountShell } from "@/components/layout/account-shell";
+import { PaymentMark } from "@/components/brand/payment-mark";
 import { requireUser } from "@/lib/auth/session";
 import { INTL_LOCALE, isLocale } from "@/i18n/config";
 import { formatPrice, localized } from "@/features/marketplace/format";
 import { CancelOrderForm, KitchenStatusForm } from "@/features/orders/components/order-forms";
+import { RefundDecisionForm, RefundRequestForm, ReorderButton, ReplyForm, ReviewForm } from "@/features/orders/components/after-order-forms";
 import { OrderStatusBadge } from "@/features/orders/components/order-status-badge";
 import { customerCanCancel, isSimulatedMethod, nextKitchenStatuses, progressSteps } from "@/features/orders/status";
 import { getOrder } from "@/server/orders/queries";
@@ -29,7 +31,10 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/ap
   const sp = await searchParams;
   const session = await requireUser(`/app/orders/${encodeURIComponent(number)}`);
   if (!NUMBER.test(number)) notFound();
-  const [t, to, ts, locale] = await Promise.all([getTranslations("orders.detail"), getTranslations("orders"), getTranslations("orders.status"), getLocale()]);
+  const [t, to, ts, tc, tr, trf, locale] = await Promise.all([
+    getTranslations("orders.detail"), getTranslations("orders"), getTranslations("orders.status"), getTranslations("customers"),
+    getTranslations("orders.review"), getTranslations("orders.refund"), getLocale(),
+  ]);
   const order = await getOrder(number);
   if (order === null) notFound();
   if (!order) {
@@ -108,6 +113,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/ap
       <section aria-labelledby="pay-h" className="mt-8 rounded-2xl bg-card p-5 ring-1 ring-border">
         <h2 id="pay-h" className="font-display text-xl text-primary">{t("payment")}</h2>
         <p className="mt-2 flex flex-wrap items-center gap-2">
+          <PaymentMark method={order.paymentMethod} />
           {to(`checkout.methods.${order.paymentMethod}`)}
           {simulated ? <span className="rounded-full border border-dashed border-primary/40 px-2 py-0.5 text-xs font-semibold text-primary">{to("checkout.simulated")}</span> : null}
           <span className="text-muted-foreground">· {t(`paymentStatus.${order.paymentStatus}` as never)}</span>
@@ -125,6 +131,11 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/ap
             {a.phone ? <><br /><span dir="ltr">{a.phone}</span></> : null}
           </address>
           {a.delivery_notes ? <p className="mt-1 text-sm text-muted-foreground">{t("note", { note: a.delivery_notes })}</p> : null}
+          {a.latitude && a.longitude ? (
+            <a href={`https://www.openstreetmap.org/?mlat=${a.latitude}&mlon=${a.longitude}#map=18/${a.latitude}/${a.longitude}`} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm font-semibold text-primary underline underline-offset-4">
+              {tc("addresses.map.openInMap")}
+            </a>
+          ) : null}
         </section>
       ) : null}
       {order.customerNotes ? <p className="mt-6 text-sm text-foreground/80">{t("customerNotes", { notes: order.customerNotes })}</p> : null}
@@ -142,9 +153,38 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/ap
         </ol>
       </section>
 
-      <div className="mt-10">
+      {order.review ? (
+        <section aria-labelledby="review-h" className="mt-10 rounded-2xl bg-card p-5 ring-1 ring-border">
+          <h2 id="review-h" className="font-display text-xl text-primary">{tr("yourReview")}</h2>
+          <p className="mt-2 font-semibold">
+            <span aria-hidden className="text-brand">{"★".repeat(order.review.rating)}{"☆".repeat(5 - order.review.rating)}</span>
+            <span className="sr-only">{tr("stars", { count: order.review.rating })}</span>
+          </p>
+          {order.review.body ? <p className="mt-1 text-foreground/80">{order.review.body}</p> : null}
+          {order.review.reply ? <p className="mt-3 border-l-2 border-border pl-3 text-sm text-foreground/80">{tr("kitchenReply", { reply: order.review.reply })}</p> : null}
+          {!isCustomer && !order.review.reply ? <div className="mt-4"><ReplyForm reviewId={order.review.id} /></div> : null}
+        </section>
+      ) : null}
+
+      {order.refund ? (
+        <section aria-labelledby="refund-h" className="mt-6 rounded-2xl bg-secondary p-5 text-secondary-foreground">
+          <h2 id="refund-h" className="font-display text-xl">{trf("statusTitle")}</h2>
+          <p className="mt-1">{trf(`status.${order.refund.status}`)}</p>
+          <p className="mt-1 text-sm">{trf("reasonLine", { reason: order.refund.reason })}</p>
+          {order.refund.decisionNote ? <p className="mt-1 text-sm">{trf("noteLine", { note: order.refund.decisionNote })}</p> : null}
+          {order.refund.status === "approved" && order.paymentMethod === "cash" ? <p className="mt-1 text-sm">{trf("cashNote")}</p> : null}
+          {!isCustomer && order.refund.status === "requested" ? <div className="mt-4"><RefundDecisionForm orderId={order.id} /></div> : null}
+        </section>
+      ) : null}
+
+      <div className="mt-10 flex flex-col gap-6">
         {isCustomer ? (
-          customerCanCancel(order.status) ? <CancelOrderForm orderId={order.id} /> : null
+          <>
+            {customerCanCancel(order.status) ? <CancelOrderForm orderId={order.id} /> : null}
+            {order.status === "completed" && !order.review ? <ReviewForm orderId={order.id} /> : null}
+            {order.status === "completed" && !order.refund && order.refundWindowOpen ? <RefundRequestForm orderId={order.id} /> : null}
+            <ReorderButton orderId={order.id} />
+          </>
         ) : (
           <KitchenStatusForm orderId={order.id} orderNumber={order.orderNumber} next={nextKitchenStatuses(order.status, order.fulfilment)} />
         )}

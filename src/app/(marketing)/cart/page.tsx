@@ -17,7 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** /cart — the signed-in customer's cart (one kitchen). Prices shown are current; checkout recalculates. */
-export default async function CartPage() {
+export default async function CartPage({ searchParams }: PageProps<"/cart">) {
+  const sp = await searchParams;
   const session = await requireUser("/cart");
   const [t, to, locale] = await Promise.all([getTranslations("orders.cart"), getTranslations("orders"), getLocale()]);
   const intl = INTL_LOCALE[isLocale(locale) ? locale : "en"];
@@ -51,6 +52,11 @@ export default async function CartPage() {
           link: (chunks) => <Link href={`/chefs/${cart.kitchen!.slug}`} className="font-semibold text-primary underline underline-offset-4">{chunks}</Link>,
         })}
       </p>
+      {sp.reordered ? (
+        <p role="status" className="mb-6 rounded-2xl bg-success p-4 text-sm font-semibold text-success-foreground">
+          {t(sp.reordered === "partial" ? "reorderedPartial" : "reordered")}
+        </p>
+      ) : null}
       {cart.kitchen.isSample ? (
         <p className="mb-6 flex items-start gap-2 rounded-2xl border border-dashed border-primary/30 p-4 text-sm text-foreground/80">
           <Info aria-hidden className="mt-0.5 size-4 shrink-0" /> {to("sampleKitchen")}

@@ -36,7 +36,7 @@ function logDbError(where: string, e: { code?: string; message?: string }) {
   console.error(`[orders] ${where} failed: ${e.code ?? "?"} ${e.message ?? ""}`);
 }
 
-type FnResult = { ok?: boolean; error?: string; order_number?: string; kitchen?: string; item?: string };
+type FnResult = { ok?: boolean; error?: string; order_number?: string; kitchen?: string; item?: string; added?: number; skipped?: number };
 
 /** Result for small form actions (useActionState). */
 export interface OrderFormState {
@@ -176,4 +176,66 @@ export async function updateOrderStatusAction(_prev: OrderFormState, formData: F
   if (!r?.ok) return { error: toOrderError(r?.error) };
   refresh();
   return { error: null, done: true };
+}
+
+// ---------------------------------------------------------------- Milestone 5 (migration 0013)
+
+async function callFn(permission: Permission, fn: string, args: Record<string, unknown>): Promise<OrderFormState & { raw?: FnResult }> {
+  const g = await gate(permission);
+  if (!g.ok) return { error: g.error };
+  const { data, error } = await g.supabase.rpc(fn, args);
+  if (error) {
+    logDbError(fn, error);
+    return { error: "generic" };
+  }
+  const r = data as FnResult;
+  if (!r?.ok) return { error: toOrderError(r?.error) };
+  return { error: null, done: true, raw: r };
+}
+
+export async function submitReviewAction(_prev: OrderFormState, formData: FormData): Promise<OrderFormState> {
+  const id = orderIdSchema.safeParse(formData.get("orderId"));
+  const rating = Number(formData.get("rating"));
+  const body = String(formData.get("body") ?? "").trim();
+  if (!id.success || !Number.isInteger(rating) || rating < 1 || rating > 5 || body.length > 1000) return { error: "invalid" };
+  const res = await callFn("reviews.write_verified", "submit_review", { p_order_id: id.data, p_rating: rating, p_body: body });
+  if (res.done) refresh();
+  return { error: res.error, done: res.done };
+}
+
+export async function replyReviewAction(_prev: OrderFormState, formData: FormData): Promise<OrderFormState> {
+  const id = orderIdSchema.safeParse(formData.get("reviewId"));
+  const reply = String(formData.get("reply") ?? "").trim();
+  if (!id.success || reply.length < 1 || reply.length > 1000) return { error: "invalid" };
+  const res = await callFn("orders.fulfil_own", "reply_to_review", { p_review_id: id.data, p_reply: reply });
+  if (res.done) refresh();
+  return { error: res.error, done: res.done };
+}
+
+export async function requestRefundAction(_prev: OrderFormState, formData: FormData): Promise<OrderFormState> {
+  const id = orderIdSchema.safeParse(formData.get("orderId"));
+  const reason = String(formData.get("reason") ?? "").trim();
+  if (!id.success || reason.length < 5 || reason.length > 1000) return { error: "invalid" };
+  const res = await callFn("orders.view_own", "request_refund", { p_order_id: id.data, p_reason: reason });
+  if (res.done) refresh();
+  return { error: res.error, done: res.done };
+}
+
+export async function decideRefundAction(_prev: OrderFormState, formData: FormData): Promise<OrderFormState> {
+  const id = orderIdSchema.safeParse(formData.get("orderId"));
+  const decision = formData.get("decision");
+  const note = String(formData.get("note") ?? "").trim().slice(0, 500);
+  if (!id.success || (decision !== "approve" && decision !== "decline")) return { error: "invalid" };
+  const res = await callFn("orders.fulfil_own", "decide_refund", { p_order_id: id.data, p_approve: decision === "approve", p_note: note });
+  if (res.done) refresh();
+  return { error: res.error, done: res.done };
+}
+
+/** Puts a past order's dishes back in the cart (replacing it) and opens the cart. */
+export async function reorderAction(_prev: OrderFormState, formData: FormData): Promise<OrderFormState> {
+  const id = orderIdSchema.safeParse(formData.get("orderId"));
+  if (!id.success) return { error: "not_found" };
+  const res = await callFn("orders.place", "reorder", { p_order_id: id.data });
+  if (!res.done) return { error: res.error };
+  redirect(`/cart?reordered=${res.raw?.skipped ? "partial" : "1"}`);
 }

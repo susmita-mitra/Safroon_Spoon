@@ -123,6 +123,7 @@ export interface OrderSummary {
   isDemo: boolean;
   createdAt: string;
   kitchen: { slug: string; name: string; timeZone: string };
+  refundStatus: "requested" | "approved" | "declined" | null;
 }
 
 export interface OrderDetail extends OrderSummary {
@@ -142,10 +143,20 @@ export interface OrderDetail extends OrderSummary {
   }[];
   history: { toStatus: OrderStatus; actorRole: "customer" | "kitchen" | "system"; note: string | null; createdAt: string }[];
   payments: { method: string; kind: string; amountMinor: number; isSimulated: boolean; reference: string; createdAt: string }[];
+  review: { id: string; rating: number; body: string; reply: string | null } | null;
+  refund: { status: "requested" | "approved" | "declined"; reason: string; decisionNote: string | null } | null;
+  completedAt: string | null;
+  /** Refund requests are accepted for 48 hours after completion (public.request_refund re-checks). */
+  refundWindowOpen: boolean;
+}
+
+const REFUND_WINDOW_MS = 48 * 60 * 60 * 1000;
+function withinRefundWindow(completedAt: string | null, now = Date.now()) {
+  return completedAt !== null && now - Date.parse(completedAt) <= REFUND_WINDOW_MS;
 }
 
 const ORDER_COLUMNS =
-  "id, customer_id, order_number, status, fulfilment, scheduled_for, currency, subtotal_minor, delivery_fee_minor, total_minor, payment_method, payment_status, is_demo, created_at, businesses(slug, name, time_zone)";
+  "id, customer_id, order_number, status, fulfilment, scheduled_for, currency, subtotal_minor, delivery_fee_minor, total_minor, payment_method, payment_status, is_demo, created_at, businesses(slug, name, time_zone), refund_requests(status)";
 
 function toSummary(r: Record<string, unknown>): OrderSummary {
   const b = (Array.isArray(r.businesses) ? r.businesses[0] : r.businesses) as { slug: string; name: string; time_zone: string } | null;
@@ -165,6 +176,7 @@ function toSummary(r: Record<string, unknown>): OrderSummary {
     isDemo: Boolean(r.is_demo),
     createdAt: String(r.created_at),
     kitchen: { slug: b?.slug ?? "", name: b?.name ?? "", timeZone: b?.time_zone ?? "Asia/Dhaka" },
+    refundStatus: ((Array.isArray(r.refund_requests) ? r.refund_requests[0] : r.refund_requests) as { status: OrderSummary["refundStatus"] } | null)?.status ?? null,
   };
 }
 
@@ -206,7 +218,9 @@ export async function getOrder(orderNumber: string): Promise<OrderDetail | null 
       `${ORDER_COLUMNS}, customer_notes, status_reason, delivery_address,
        order_items(item_slug, item_name, item_name_bn, variant_name, variant_name_bn, unit_price_minor, quantity, line_total_minor, instructions),
        order_status_history(to_status, actor_role, note, created_at, id),
-       payment_records(method, kind, amount_minor, is_simulated, reference, created_at)`,
+       payment_records(method, kind, amount_minor, is_simulated, reference, created_at),
+       reviews(id, rating, body, reply),
+       refund_requests(status, reason, decision_note)`,
     )
     .eq("order_number", orderNumber)
     .maybeSingle();
@@ -216,8 +230,16 @@ export async function getOrder(orderNumber: string): Promise<OrderDetail | null 
   type Item = { item_slug: string; item_name: string; item_name_bn: string | null; variant_name: string; variant_name_bn: string | null; unit_price_minor: number; quantity: number; line_total_minor: number; instructions: string };
   type Hist = { to_status: OrderStatus; actor_role: "customer" | "kitchen" | "system"; note: string | null; created_at: string; id: number };
   type Pay = { method: string; kind: string; amount_minor: number; is_simulated: boolean; reference: string; created_at: string };
+  const one = <T,>(v: unknown): T | null => (Array.isArray(v) ? ((v[0] as T) ?? null) : ((v as T) ?? null));
+  const review = one<{ id: string; rating: number; body: string; reply: string | null }>(r.reviews);
+  const refund = one<{ status: "requested" | "approved" | "declined"; reason: string; decision_note: string | null }>(r.refund_requests);
+  const history = ((r.order_status_history ?? []) as Hist[]).sort((a, z) => Number(a.id) - Number(z.id));
   return {
     ...toSummary(r),
+    review: review ? { id: review.id, rating: Number(review.rating), body: review.body, reply: review.reply } : null,
+    refund: refund ? { status: refund.status, reason: refund.reason, decisionNote: refund.decision_note } : null,
+    completedAt: history.filter((h) => h.to_status === "completed").at(0)?.created_at ?? null,
+    refundWindowOpen: withinRefundWindow(history.filter((h) => h.to_status === "completed").at(0)?.created_at ?? null),
     customerNotes: String(r.customer_notes ?? ""),
     statusReason: (r.status_reason as string | null) ?? null,
     deliveryAddress: (r.delivery_address as Record<string, string> | null) ?? null,
@@ -238,5 +260,43 @@ export async function getOrder(orderNumber: string): Promise<OrderDetail | null 
     payments: ((r.payment_records ?? []) as Pay[])
       .sort((a, z) => a.created_at.localeCompare(z.created_at))
       .map((p) => ({ method: p.method, kind: p.kind, amountMinor: n(p.amount_minor), isSimulated: p.is_simulated, reference: p.reference, createdAt: p.created_at })),
+  };
+}
+
+export interface KitchenReview {
+  id: string;
+  rating: number;
+  body: string;
+  reviewerName: string;
+  reply: string | null;
+  createdAt: string;
+}
+
+/** Public rating summary + latest visible reviews for a kitchen. Null when unavailable. */
+export async function getKitchenReviews(slug: string, businessId: string): Promise<{ average: number | null; count: number; reviews: KitchenReview[] } | null> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return null;
+  const [summary, list] = await Promise.all([
+    supabase.rpc("kitchen_rating", { p_slug: slug }),
+    supabase
+      .from("reviews")
+      .select("id, rating, body, reviewer_name, reply, created_at")
+      .eq("business_id", businessId)
+      .order("created_at", { ascending: false })
+      .limit(12),
+  ]);
+  if (summary.error || list.error) return null;
+  const row = (Array.isArray(summary.data) ? summary.data[0] : summary.data) as { average: number | null; review_count: number } | null;
+  return {
+    average: row?.average === null || row?.average === undefined ? null : Number(row.average),
+    count: Number(row?.review_count ?? 0),
+    reviews: ((list.data ?? []) as Record<string, unknown>[]).map((x) => ({
+      id: String(x.id),
+      rating: Number(x.rating),
+      body: String(x.body ?? ""),
+      reviewerName: String(x.reviewer_name),
+      reply: (x.reply as string | null) ?? null,
+      createdAt: String(x.created_at),
+    })),
   };
 }

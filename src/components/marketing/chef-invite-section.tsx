@@ -5,7 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Container, Eyebrow } from "@/components/layout/container";
 import { Reveal } from "@/components/motion/reveal";
 import { SplitHeadline } from "@/components/motion/split-headline";
-import { PlateArt } from "./plate-art";
+import Image from "next/image";
+import { MediaReveal } from "@/components/motion/media-reveal";
+import { SITE_PHOTOS } from "@/content/site-photos";
 
 /** §3.3 item 13 — chef onboarding invitation. */
 export async function ChefInviteSection() {
@@ -16,7 +18,11 @@ export async function ChefInviteSection() {
       <Container className="grid items-center gap-14 lg:grid-cols-2">
         <div className="relative order-last mx-auto aspect-square w-full max-w-md lg:order-first">
           <div aria-hidden className="absolute inset-0 rounded-full bg-highlight/30 blur-3xl" />
-          <PlateArt seed="chef-signature" palette={["#a94c2e", "#ebb353", "#3f7a4a"]} className="relative size-full drop-shadow-2xl" />
+          <MediaReveal className="relative size-full rounded-[2.5rem] shadow-lift ring-8 ring-background">
+            <div aria-hidden className="absolute inset-0">
+              <Image src={SITE_PHOTOS["chef-invite"].src} alt="" fill sizes="(min-width: 1024px) 28rem, 90vw" className="object-cover" />
+            </div>
+          </MediaReveal>
         </div>
         <div>
           <Eyebrow>{t("eyebrow")}</Eyebrow>

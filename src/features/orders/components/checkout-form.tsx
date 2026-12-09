@@ -3,7 +3,8 @@
 import { useActionState, useId, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { Bike, Banknote, Loader2, ShoppingBag, Smartphone, CreditCard } from "lucide-react";
+import { Bike, Loader2, ShoppingBag } from "lucide-react";
+import { PaymentMark } from "@/components/brand/payment-mark";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -25,7 +26,6 @@ export interface AddressOption {
   isDefault: boolean;
 }
 
-const METHOD_ICON = { cash: Banknote, bkash: Smartphone, nagad: Smartphone, card: CreditCard } as const;
 
 /**
  * Checkout. Posts to placeOrderAction (works before hydration); totals shown here
@@ -173,7 +173,6 @@ export function CheckoutForm({
         <legend className="font-display text-xl text-primary">{t("payment")}</legend>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           {PAYMENT_METHODS.map((m) => {
-            const Icon = METHOD_ICON[m];
             return (
               <label
                 key={m}
@@ -182,7 +181,7 @@ export function CheckoutForm({
                 <input type="radio" name="paymentMethod" value={m} checked={method === m} onChange={() => setMethod(m)} className="mt-1 accent-primary" />
                 <span>
                   <span className="flex flex-wrap items-center gap-2 font-semibold">
-                    <Icon aria-hidden className="size-4" />
+                    <PaymentMark method={m} />
                     {t(`methods.${m}`)}
                     {isSimulatedMethod(m) ? (
                       <span className="rounded-full border border-dashed border-primary/40 px-2 py-0.5 text-xs font-semibold text-primary">{t("simulated")}</span>

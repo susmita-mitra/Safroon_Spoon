@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, CloudRain, Leaf, PartyPopper, Timer } from "lucide-react";
@@ -15,6 +16,8 @@ export interface Craving {
   label: string;
   body: string;
   query: string;
+  /** Decorative photograph for the craving panel. */
+  photo: string;
 }
 
 /**
@@ -78,7 +81,7 @@ export function DiscoverySection({
                 );
               })}
             </div>
-            <div className="relative min-h-56 rounded-3xl bg-card p-8 shadow-soft" aria-live="polite">
+            <div className="relative min-h-56 overflow-hidden rounded-3xl bg-card shadow-soft" aria-live="polite">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={current.key}
@@ -87,10 +90,16 @@ export function DiscoverySection({
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <span className="grid size-12 place-items-center rounded-2xl bg-highlight text-highlight-foreground">
-                    <Icon aria-hidden className="size-6" />
-                  </span>
-                  <h3 className="mt-5 font-display text-display-sm text-primary">{current.label}</h3>
+                  <div aria-hidden className="relative aspect-[16/8] overflow-hidden">
+                    <motion.div className="absolute inset-0" initial={{ scale: 1.12 }} animate={{ scale: 1 }} transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}>
+                      <Image src={current.photo} alt="" fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" />
+                    </motion.div>
+                    <span className="absolute bottom-4 left-4 grid size-12 place-items-center rounded-2xl bg-highlight text-highlight-foreground shadow-soft">
+                      <Icon className="size-6" />
+                    </span>
+                  </div>
+                  <div className="p-8 pt-6">
+                  <h3 className="font-display text-display-sm text-primary">{current.label}</h3>
                   <p className="mt-3 text-lg text-foreground/75">{current.body}</p>
                   <Button asChild className="mt-6 rounded-full" size="lg">
                     <Link href={`/discover?craving=${current.query}`}>
@@ -98,6 +107,7 @@ export function DiscoverySection({
                       <ArrowRight data-icon="inline-end" />
                     </Link>
                   </Button>
+                  </div>
                 </motion.div>
               </AnimatePresence>
             </div>

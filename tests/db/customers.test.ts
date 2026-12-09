@@ -183,6 +183,15 @@ describe("address book", () => {
     expect(gb.id).toBeTruthy();
   });
 
+  it("accepts an optional map pin only as a valid latitude/longitude pair (0012)", async () => {
+    const ins = (lat: string, lng: string) =>
+      t.as(U(alice), `insert into customer_addresses (label, recipient_name, division_key, district_key, address_line, latitude, longitude) values ('Pin', 'A', 'dhaka', 'dhaka', 'Line', ${lat}, ${lng}) returning id`);
+    await expectDenied(ins("23.75", "null"), /customer_addresses_pin_pair/);
+    await expectDenied(ins("91", "90.4"), /customer_addresses_latitude_check/);
+    const [row] = await ins("23.746466", "90.376015");
+    expect(row).toBeTruthy();
+  });
+
   it("stores phones only in E.164 form", async () => {
     await expectDenied(
       t.as(U(alice), `insert into customer_addresses (label, recipient_name, division_key, district_key, address_line, phone) values ('P', 'A', 'dhaka', 'dhaka', 'Line', '01712345678')`),

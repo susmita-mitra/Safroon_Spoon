@@ -4,6 +4,44 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Phase 2 · Milestone 5 + landing redesign + address map + payment marks (2026-12-09, local)
+
+Owner requests (2026-12-09): real payment icons · map option when adding an address · continue with the next
+steps · a professional, animated landing page with real, specific photos (no sample images) · a kitchen-specific
+photo above each kitchen's name.
+
+#### Added
+- **Migration `20261209000012_address_pin.sql`** (not applied live): optional `latitude` / `longitude` on
+  `customer_addresses` (pair + range checks, owner-only like the address); `place_order` redefined to copy the pin
+  into the order's address snapshot (otherwise identical to 0011).
+- **Migration `20261209000013_reviews_refunds.sql`** (not applied live): `reviews` (verified — one per completed
+  order; public sees rating, text, reviewer display name and kitchen reply, never ids), `refund_requests` (48 h
+  after completion; kitchen approves/declines; approved online refunds are simulated), functions `submit_review`,
+  `reply_to_review`, `kitchen_rating`, `request_refund`, `decide_refund`, `reorder`. All audited; denials return
+  `{ok:false}`.
+- **Map pin** on the address form: Leaflet 1.9.4 + react-leaflet 5 + OpenStreetMap tiles (attribution shown),
+  tap / drag / "use my location" / remove; lazy-loaded, optional; "Open pin in OpenStreetMap" links on the
+  address list and order page (the kitchen sees the pin with the order).
+- **Payment marks**: real Visa / Mastercard logos (Simple Icons, CC0); bKash / Nagad shown as brand-colour name
+  badges, not their logos (not freely licensed; payments are simulated). Badge contrast tested (AA).
+- **Milestone 5 UI**: review form (stars as a native radio group) and refund request on completed orders,
+  "Order again" on every order, kitchen refund decision + review reply, refund requests surfaced in the kitchen
+  queue, reviews section and rating summary on kitchen pages.
+- **Landing page redesign** with 21 new verified photos (Unsplash / Pexels, credited in a "Photo credits" list):
+  photographic hero (clip-path reveal, settle zoom, three floating round accents with scroll depth, over the
+  three.js spice layer), story chapters with crossfading photos, photo cuisine cards, sample-chef cards with
+  kitchen photos that now link to the kitchen pages, craving panel photos, catering backdrop, chef-invite photo.
+  Two candidates were rejected because their meat could not be identified (a kacchi banner, a buffet).
+- **Kitchen page banners** for the six sample kitchens (`PhotoBanner`: settle zoom + scroll parallax, AA scrim,
+  credit line). Real kitchens get no stock banner.
+- Tests: reviews / refunds / reorder DB tests (8), map-pin DB tests, payment-mark contrast test.
+
+#### Verified (2026-12-09, local)
+- `npm run verify` ✔ — 266 tests / 24 files, lint 0, contrast ✔ · build ✔ · screenshots of the new homepage
+  (desktop + mobile) and a kitchen banner reviewed.
+- E2E: 203 passed / 10 skipped by design / 0 failed (about 11 passed on retry — known timing flakiness).
+- **Not verified:** the map, reviews, refunds and reorder in a signed-in browser (need `0012` + `0013` applied live).
+
 ### Phase 2 · Milestone 4 — cart, checkout, orders (2026-12-09, local, uncommitted)
 
 Owner decisions (2026-12-09): cash on pickup/delivery plus **simulated** bKash / Nagad / card · one flat delivery

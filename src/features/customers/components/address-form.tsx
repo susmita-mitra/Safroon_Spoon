@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { FormAlert } from "@/features/auth/components/form-bits";
 import { saveAddressAction } from "../actions";
+import { MapPicker } from "./map-picker";
 import { ADDRESS_COUNTRIES, addressSchema, type AddressInput, type AddressValues, type CustomerErrorKey } from "../schemas";
 import { cn } from "@/lib/utils";
 
@@ -101,6 +102,13 @@ export function AddressForm({
   // useWatch, not form.watch(): the React Compiler memoizes renders that read form.watch().
   const country = useWatch({ control: form.control, name: "countryCode" });
   const isBd = country === "BD";
+  const lat = useWatch({ control: form.control, name: "latitude" });
+  const lng = useWatch({ control: form.control, name: "longitude" });
+  const pin = typeof lat === "number" && typeof lng === "number" ? { lat, lng } : null;
+  const setPin = (p: { lat: number; lng: number } | null) => {
+    form.setValue("latitude", p ? p.lat : null, { shouldDirty: true });
+    form.setValue("longitude", p ? p.lng : null, { shouldDirty: true });
+  };
   const errors = form.formState.errors;
   const err = (k: keyof AddressInput) => errors[k]?.message as string | undefined;
   const regionName = new Intl.DisplayNames([locale === "bn" ? "bn-BD" : "en-GB"], { type: "region" });
@@ -196,6 +204,8 @@ export function AddressForm({
       <Field label={t("landmark")} optional={t("optional")} hint={t("landmarkHint")} error={err("landmark")}>
         {(a) => <Input {...a} autoComplete="off" maxLength={120} className="h-11 rounded-xl bg-card text-base" {...form.register("landmark")} />}
       </Field>
+
+      <MapPicker pin={pin} countryCode={country ?? "BD"} onChange={setPin} />
 
       <Field label={t("deliveryNotes")} optional={t("optional")} hint={t("deliveryNotesHint")} error={err("deliveryNotes")}>
         {(a) => <Textarea {...a} rows={3} maxLength={300} className="rounded-xl bg-card text-base" {...form.register("deliveryNotes")} />}

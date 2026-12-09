@@ -9,12 +9,15 @@ import { RevealGrid } from "@/components/motion/reveal-grid";
 import { SplitHeadline } from "@/components/motion/split-headline";
 import { SpiceField } from "@/components/three/spice-field";
 import { PlateArt } from "@/components/marketing/plate-art";
+import { PhotoBanner } from "@/components/marketing/photo-banner";
+import { kitchenBannerFor } from "@/content/site-photos";
 import { INTL_LOCALE, isLocale } from "@/i18n/config";
 import { SaveButton } from "@/features/customers/components/save-button";
 import { DishCard } from "@/features/marketplace/components/dish-card";
 import { formatClock, formatDuration, isoWeekdayIn, localized, weekdayName, weeklySchedule } from "@/features/marketplace/format";
 import { emptyFilters } from "@/features/marketplace/search-params";
 import { getFacets, getKitchen, searchDishes, type DishSummary } from "@/server/catalog/queries";
+import { getKitchenReviews } from "@/server/orders/queries";
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
@@ -42,7 +45,9 @@ export default async function KitchenPage({ params }: PageProps<"/chefs/[slug]">
     );
   }
   const intl = INTL_LOCALE[isLocale(locale) ? locale : "en"];
-  const facets = await getFacets();
+  const banner = kitchenBannerFor(kitchen.slug, kitchen.isSample);
+  const [facets, reviews] = await Promise.all([getFacets(), getKitchenReviews(kitchen.slug, kitchen.id)]);
+  const tr = await getTranslations("orders.review");
   const name = (f: { nameEn: string; nameBn: string }) => localized(locale, f.nameEn, f.nameBn);
   const cuisineNames = Object.fromEntries((facets?.cuisines ?? []).map((c) => [c.key, name(c)]));
   const palettes = Object.fromEntries((facets?.cuisines ?? []).map((c) => [c.key, c.palette ?? []]));
@@ -54,12 +59,24 @@ export default async function KitchenPage({ params }: PageProps<"/chefs/[slug]">
   return (
     <>
       <section className="relative overflow-hidden bg-secondary pt-28 pb-12 lg:pt-36">
-        <div aria-hidden className="absolute -top-10 -right-24 size-80 opacity-80 lg:right-10 lg:size-96">
-          {mainPalette.length === 3 ? (
-            <PlateArt seed={kitchen.slug} palette={mainPalette as unknown as readonly [string, string, string]} className="size-full" />
-          ) : null}
-        </div>
-        <SpiceField className="opacity-50" />
+        {banner ? (
+          <>
+            <PhotoBanner src={banner.src} />
+            {/* Scrim: the text side stays an almost-solid surface (AA contrast for the heading and body text). */}
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-secondary from-45% via-secondary/90 to-secondary/40 lg:bg-gradient-to-r lg:from-secondary lg:from-30% lg:via-secondary/85 lg:to-secondary/0" />
+            {/* Keeps the transparent site header (nav, language switch) readable over the photo. */}
+            <div aria-hidden className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-secondary via-secondary/80 to-transparent" />
+          </>
+        ) : (
+          <>
+            <div aria-hidden className="absolute -top-10 -right-24 size-80 opacity-80 lg:right-10 lg:size-96">
+              {mainPalette.length === 3 ? (
+                <PlateArt seed={kitchen.slug} palette={mainPalette as unknown as readonly [string, string, string]} className="size-full" />
+              ) : null}
+            </div>
+            <SpiceField className="opacity-50" />
+          </>
+        )}
         <Container className="relative">
           <Eyebrow>{t("chefs.eyebrow")}</Eyebrow>
           <SplitHeadline as="h1" onScroll={false} className="mt-3 max-w-3xl font-display text-display-lg text-primary">{kitchen.name}</SplitHeadline>
@@ -75,12 +92,28 @@ export default async function KitchenPage({ params }: PageProps<"/chefs/[slug]">
               <li key={c} className="rounded-full bg-card px-3 py-1 text-sm font-semibold ring-1 ring-border">{cuisineNames[c] ?? c}</li>
             ))}
           </ul>
+          {reviews && reviews.count > 0 && reviews.average !== null ? (
+            <p className="mt-4 flex items-center gap-2 font-semibold text-foreground">
+              <span aria-hidden className="text-brand">★</span>
+              {tr("summary", { average: new Intl.NumberFormat(intl, { maximumFractionDigits: 1 }).format(reviews.average), count: reviews.count })}
+            </p>
+          ) : null}
           <div className="mt-6">
             <SaveButton kind="kitchen" slug={kitchen.slug} name={kitchen.name} />
           </div>
           {kitchen.isSample ? (
             <p className="mt-6 inline-flex items-center gap-2 rounded-xl border border-dashed border-primary/30 bg-card/80 px-4 py-2 text-sm text-foreground/80">
               <Info aria-hidden className="size-4 shrink-0" /> {t("kitchen.sampleNotice")}
+            </p>
+          ) : null}
+          {banner ? (
+            <p className="mt-6 text-xs text-muted-foreground">
+              {t.rich("kitchen.photoCredit", {
+                name: banner.photographer,
+                source: banner.source,
+                author: (chunks) => <a href={banner.photographerUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">{chunks}</a>,
+                site: (chunks) => <a href={banner.photoUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">{chunks}</a>,
+              })}
             </p>
           ) : null}
           {kitchen.temporarilyClosed ? (
@@ -99,7 +132,33 @@ export default async function KitchenPage({ params }: PageProps<"/chefs/[slug]">
           </Suspense>
         </section>
 
-        <aside className="space-y-8">
+        <section aria-labelledby="reviews-h" className="min-w-0 space-y-5 lg:col-start-1">
+          <h2 id="reviews-h" className="font-display text-display-md text-primary">{tr("title_kitchen")}</h2>
+          {!reviews ? null : reviews.reviews.length === 0 ? (
+            <p className="rounded-3xl border border-dashed border-border p-6 text-foreground/75">{tr("none")}</p>
+          ) : (
+            <ul className="space-y-4">
+              {reviews.reviews.map((r) => (
+                <li key={r.id} className="rounded-3xl bg-card p-6 shadow-soft ring-1 ring-border">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="font-semibold">{r.reviewerName}</p>
+                    <p>
+                      <span aria-hidden className="text-brand">{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</span>
+                      <span className="sr-only">{tr("stars", { count: r.rating })}</span>
+                    </p>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    {tr("verified")} · {new Intl.DateTimeFormat(intl, { day: "numeric", month: "short", year: "numeric" }).format(new Date(r.createdAt))}
+                  </p>
+                  {r.body ? <p className="mt-3 text-foreground/85">{r.body}</p> : null}
+                  {r.reply ? <p className="mt-3 border-l-2 border-border pl-3 text-sm text-foreground/80">{tr("kitchenReply", { reply: r.reply })}</p> : null}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <aside className="space-y-8 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           {kitchen.description || kitchen.story ? (
             <section aria-labelledby="about-h" className="rounded-3xl bg-card p-6 shadow-soft ring-1 ring-border">
               <h2 id="about-h" className="font-display text-xl text-primary">{t("kitchen.about")}</h2>

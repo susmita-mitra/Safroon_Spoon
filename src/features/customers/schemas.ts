@@ -51,12 +51,18 @@ export const addressSchema = z
     postalCode: text(20).optional().default(""),
     deliveryNotes: text(300).optional().default(""),
     isDefault: z.boolean().optional().default(false),
+    /** Optional map pin (WGS84). Both or neither. */
+    latitude: z.number().min(-90).max(90).nullable().optional().default(null),
+    longitude: z.number().min(-180).max(180).nullable().optional().default(null),
   })
   .superRefine((v, ctx) => {
     if (v.countryCode === "BD") {
       if (!KEY.test(v.districtKey)) ctx.addIssue({ code: "custom", path: ["districtKey"], message: "districtRequired" });
     } else if (!v.city) {
       ctx.addIssue({ code: "custom", path: ["city"], message: "required" });
+    }
+    if ((v.latitude === null) !== (v.longitude === null)) {
+      ctx.addIssue({ code: "custom", path: ["latitude"], message: "pinInvalid" });
     }
     if (v.phone && !normalizePhone(v.phone, v.countryCode)) {
       ctx.addIssue({ code: "custom", path: ["phone"], message: "phoneInvalid" });

@@ -34,8 +34,9 @@ export default async function KitchenOrdersPage() {
   if (!orders) {
     return <AccountShell title={t("title")} back={back}><p role="status" className="text-lg text-foreground/75">{to("unavailable")}</p></AccountShell>;
   }
-  const open = orders.filter((o) => isOpenStatus(o.status));
-  const closed = orders.filter((o) => !isOpenStatus(o.status)).reverse().slice(0, 30);
+  const needsAction = (o: OrderSummary) => isOpenStatus(o.status) || o.refundStatus === "requested";
+  const open = orders.filter(needsAction);
+  const closed = orders.filter((o) => !needsAction(o)).reverse().slice(0, 30);
 
   const row = (o: OrderSummary) => {
     const when = new Intl.DateTimeFormat(intl, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: o.kitchen.timeZone }).format(new Date(o.scheduledFor));
@@ -52,6 +53,11 @@ export default async function KitchenOrdersPage() {
           </div>
           <div className="flex items-center gap-3">
             <OrderStatusBadge status={o.status} />
+            {o.refundStatus === "requested" ? (
+              <Link href={`/app/orders/${o.orderNumber}`} className="rounded-full bg-warning px-3 py-1 text-xs font-bold text-warning-foreground underline-offset-2 hover:underline">
+                {t("refundRequested")}
+              </Link>
+            ) : null}
             <span className="font-bold tabular-nums">{formatPrice(o.totalMinor, o.currency, intl)}</span>
           </div>
         </div>

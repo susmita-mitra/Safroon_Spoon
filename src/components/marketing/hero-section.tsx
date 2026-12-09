@@ -5,10 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Container, Eyebrow } from "@/components/layout/container";
 import { Reveal } from "@/components/motion/reveal";
 import { SplitHeadline } from "@/components/motion/split-headline";
-import { HeroVisual } from "@/components/three/hero-visual";
+import { SITE_PHOTOS } from "@/content/site-photos";
+import { HeroPhotos } from "./hero-photos";
 import { HeroParallax } from "./hero-parallax";
 
-/** §3.3 items 1–6: full-screen hero, brand, 3D/illustrated food, animated headline, CTAs, floating ingredients. */
+/** §3.3 items 1–6: full-screen hero, brand, real food photography over a 3D spice layer, animated headline, CTAs. */
 export async function HeroSection() {
   const t = await getTranslations("home.hero");
   const tb = await getTranslations("brand");
@@ -23,7 +24,13 @@ export async function HeroSection() {
         className="absolute top-1/4 right-[-10%] -z-10 size-[70vmax] rounded-full bg-[radial-gradient(closest-side,oklch(0.85_0.115_80/0.38),transparent)] lg:right-[-5%] lg:size-[55vmax]"
       />
       <HeroParallax
-        visual={<HeroVisual className="size-full" />}
+        visual={
+          <HeroPhotos
+            className="size-full"
+            main={{ src: SITE_PHOTOS["hero-main"].src }}
+            accents={[{ src: SITE_PHOTOS["hero-a"].src }, { src: SITE_PHOTOS["hero-b"].src }, { src: SITE_PHOTOS["hero-c"].src }]}
+          />
+        }
         watermark={
           <p
             lang="bn"

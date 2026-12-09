@@ -209,6 +209,7 @@ export async function listKitchens(opts: { q?: string; cuisine?: string; limit?:
 }
 
 export interface KitchenDetail extends Omit<KitchenSummary, "dishCount"> {
+  id: string;
   description: string | null;
   story: string | null;
   timeZone: string;
@@ -252,6 +253,7 @@ export const getKitchen = cache(async (slug: string): Promise<KitchenDetail | nu
       .limit(5),
   ]);
   return {
+    id: b.id,
     slug: b.slug,
     name: b.name,
     tagline: b.tagline,

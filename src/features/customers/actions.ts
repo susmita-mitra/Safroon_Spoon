@@ -112,6 +112,8 @@ export async function saveAddressAction(id: string | null, input: AddressFields)
     city: v.city || null,
     postal_code: v.postalCode || null,
     delivery_notes: v.deliveryNotes || null,
+    latitude: v.latitude === null ? null : Math.round(v.latitude * 1e6) / 1e6,
+    longitude: v.longitude === null ? null : Math.round(v.longitude * 1e6) / 1e6,
   };
 
   if (id === null) {

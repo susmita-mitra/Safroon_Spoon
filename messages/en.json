@@ -248,6 +248,10 @@
       "body": "Find a cook near you, or become the cook your neighbourhood talks about.",
       "ctaDiscover": "Discover food",
       "ctaChef": "Become a chef"
+    },
+    "credits": {
+      "title": "Photo credits ({count})",
+      "note": "Food photos are free-licence stock photography from Unsplash and Pexels, used to illustrate cuisines and the sample kitchens. They are not photos of dishes from kitchens on KhaiKhai."
     }
   },
   "placeholder": {
@@ -503,7 +507,8 @@
       "leadTime": "Usually needs {duration} notice",
       "cuisines": "Cuisines",
       "uncategorised": "More dishes",
-      "reopens": "reopens {date}"
+      "reopens": "reopens {date}",
+      "photoCredit": "Banner: sample photo, not this kitchen · <author>{name}</author> on <site>{source}</site>"
     },
     "dish": {
       "illustration": "Illustrated preview — photos coming soon",
@@ -620,6 +625,19 @@
         "add": "Save address",
         "saveChanges": "Save changes",
         "cancel": "Cancel"
+      },
+      "map": {
+        "title": "Pin on map",
+        "optional": "optional",
+        "useLocation": "Use my location",
+        "openMap": "Open map",
+        "remove": "Remove pin",
+        "mapLabel": "Map: tap to place your delivery pin",
+        "hint": "Tap the map or drag the pin to your door. Map data © OpenStreetMap contributors.",
+        "geoError": "We couldn't get your location. Allow location access or place the pin by hand.",
+        "pinned": "Pinned at {lat}, {lng}",
+        "noPin": "No pin yet — the written address will be used.",
+        "openInMap": "Open pin in OpenStreetMap"
       }
     },
     "errors": {
@@ -633,7 +651,8 @@
       "forbidden": "Your account can't do this.",
       "notFound": "We couldn't find that. It may have been removed.",
       "addressLimit": "You can save up to 10 addresses. Delete one to add another.",
-      "favoritesLimit": "You've saved the maximum of 500 items. Remove some to save more."
+      "favoritesLimit": "You've saved the maximum of 500 items. Remove some to save more.",
+      "pinInvalid": "Pin location is incomplete."
     }
   },
   "orders": {
@@ -673,7 +692,9 @@
       "subtotal": "Subtotal",
       "feesAtCheckout": "Delivery charge, if any, is added at checkout.",
       "fixFirst": "Fix the highlighted items to continue.",
-      "checkout": "Go to checkout"
+      "checkout": "Go to checkout",
+      "reordered": "Your previous order is back in the cart at today's prices.",
+      "reorderedPartial": "Your previous order is back in the cart at today's prices. Some dishes are no longer available and were left out."
     },
     "checkout": {
       "title": "Checkout",
@@ -764,7 +785,8 @@
       "optional": "optional",
       "confirmCancel": "Yes, cancel this order",
       "keepOrder": "Keep order",
-      "cancelled": "Order cancelled."
+      "cancelled": "Order cancelled.",
+      "reorder": "Order again"
     },
     "kitchen": {
       "title": "Kitchen orders",
@@ -779,7 +801,8 @@
       "reject": "Reject",
       "rejectReason": "Reason for the customer (optional)",
       "confirmReject": "Reject {order}",
-      "back": "Back"
+      "back": "Back",
+      "refundRequested": "Refund requested"
     },
     "list": {
       "title": "Your orders",
@@ -814,7 +837,54 @@
       "address_required": "Choose one of your delivery addresses.",
       "not_found": "We couldn't find that order.",
       "too_late": "The kitchen has already accepted this order, so it can't be cancelled here.",
-      "invalid_transition": "That step isn't possible for this order any more. Refresh the page."
+      "invalid_transition": "That step isn't possible for this order any more. Refresh the page.",
+      "not_completed": "This is possible only after the order is completed.",
+      "already_reviewed": "You have already reviewed this order.",
+      "already_replied": "This review already has a reply.",
+      "refund_window_closed": "Refund requests close 48 hours after completion.",
+      "already_requested": "A refund was already requested for this order.",
+      "already_decided": "This refund request has already been decided.",
+      "nothing_available": "None of these dishes is available any more."
+    },
+    "review": {
+      "title": "Rate this order",
+      "verifiedNote": "Only customers with a completed order can review — this keeps reviews honest.",
+      "stars": "{count, plural, one {# star} other {# stars}} out of 5",
+      "body": "Your review",
+      "optional": "optional",
+      "nameNote": "Your display name is shown with the review.",
+      "submit": "Post review",
+      "thanks": "Thank you — your review is live.",
+      "replied": "Reply posted.",
+      "replyLabel": "Reply to this review (shown publicly)",
+      "reply": "Post reply",
+      "yourReview": "Your review",
+      "kitchenReply": "Kitchen's reply: {reply}",
+      "summary": "{average} · {count, plural, one {# verified review} other {# verified reviews}}",
+      "title_kitchen": "Reviews",
+      "none": "No reviews yet. Only customers who complete an order can review.",
+      "verified": "Verified order"
+    },
+    "refund": {
+      "request": "Request a refund",
+      "title": "Request a refund",
+      "note": "Tell the kitchen what went wrong. Requests are possible for 48 hours after the order is completed.",
+      "send": "Send request",
+      "cancel": "Cancel",
+      "sent": "Refund request sent to the kitchen.",
+      "decided": "Decision saved.",
+      "decisionNote": "Note to the customer (optional)",
+      "approve": "Approve refund",
+      "decline": "Decline",
+      "statusTitle": "Refund request",
+      "status": {
+        "requested": "Waiting for the kitchen's decision.",
+        "approved": "Approved.",
+        "declined": "Declined by the kitchen."
+      },
+      "reasonLine": "Reason: {reason}",
+      "noteLine": "Kitchen's note: {note}",
+      "cashNote": "This order was paid in cash, so the kitchen returns the money directly."
     }
   }
 }

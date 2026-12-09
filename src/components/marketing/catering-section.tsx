@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Container, Eyebrow } from "@/components/layout/container";
 import { Reveal } from "@/components/motion/reveal";
 import { SplitHeadline } from "@/components/motion/split-headline";
-import { PlateArt } from "./plate-art";
+import { SITE_PHOTOS } from "@/content/site-photos";
+import { PhotoBanner } from "./photo-banner";
 
 /** §3.3 item 10 — catering promotion. */
 export async function CateringSection() {
@@ -13,9 +14,9 @@ export async function CateringSection() {
   const events = t.raw("events") as string[];
   return (
     <section aria-labelledby="catering-title" className="relative overflow-hidden bg-surface-inverse py-24 text-surface-inverse-foreground lg:py-32">
-      <div aria-hidden className="absolute -right-24 -bottom-24 size-[28rem] opacity-90 lg:-right-10 lg:size-[36rem]">
-        <PlateArt seed="catering-feast" palette={["#c45e39", "#ebb353", "#799673"]} className="size-full" />
-      </div>
+      {/* Event photo with a dark scrim so the light text keeps AA contrast. */}
+      <PhotoBanner src={SITE_PHOTOS.catering.src} priority={false} />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-surface-inverse from-35% via-surface-inverse/90 to-surface-inverse/45" />
       <Container className="relative">
         <div className="max-w-2xl">
           <Eyebrow className="text-highlight">{t("eyebrow")}</Eyebrow>

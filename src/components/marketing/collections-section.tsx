@@ -6,10 +6,10 @@ import { Container, Eyebrow } from "@/components/layout/container";
 import { Reveal } from "@/components/motion/reveal";
 import { COLLECTIONS, SAMPLE_CHEFS } from "@/content/home";
 import { localized } from "@/features/marketplace/format";
-import { readableTextOn } from "@/lib/color";
 import { listCuisines } from "@/server/catalog/queries";
 import { InteractiveCard } from "./interactive-card";
-import { PlateArt } from "./plate-art";
+import Image from "next/image";
+import { CUISINE_PHOTOS, KITCHEN_BANNERS, SAMPLE_CHEF_KITCHEN } from "@/content/site-photos";
 
 /** §3.3 item 8 — cultural collections (DB-driven with static fallback) + labelled sample chef profiles. */
 export async function CollectionsSection() {
@@ -64,11 +64,18 @@ export async function CollectionsSection() {
                   href={`/discover?cuisine=${c.query}`}
                   className="group block h-full rounded-3xl bg-card p-5 shadow-soft ring-1 ring-border transition-shadow hover:shadow-lift"
                 >
-                  <PlateArt
-                    seed={c.key}
-                    palette={c.palette}
-                    className="mx-auto aspect-square w-full transition-transform duration-slow ease-brand-out group-hover:rotate-12"
-                  />
+                  <div aria-hidden className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-secondary">
+                    {CUISINE_PHOTOS[c.key] ? (
+                      <Image
+                        src={CUISINE_PHOTOS[c.key].src}
+                        alt=""
+                        fill
+                        sizes="16rem"
+                        className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-110"
+                      />
+                    ) : null}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+                  </div>
                   <h3 className="mt-4 font-display text-2xl text-primary">{c.name}</h3>
                   {c.note ? <p className="mt-1 text-sm text-muted-foreground">{c.note}</p> : null}
                 </Link>
@@ -85,25 +92,27 @@ export async function CollectionsSection() {
         </div>
         <Reveal as="ul" className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {SAMPLE_CHEFS.map((chef) => {
-            const palette = COLLECTIONS.find((c) => c.key === chef.cuisine)?.palette ?? COLLECTIONS[0].palette;
+            const slug = SAMPLE_CHEF_KITCHEN[chef.id];
+            const banner = slug ? KITCHEN_BANNERS[slug] : undefined;
             return (
               <li key={chef.id} data-reveal>
                 <InteractiveCard>
-                  <article className="flex h-full flex-col rounded-3xl bg-card p-6 shadow-soft ring-1 ring-border">
-                    <div className="flex items-center justify-between">
-                      <span
-                        aria-hidden
-                        className="grid size-12 place-items-center rounded-full font-display text-lg font-semibold"
-                        style={{ background: palette[0], color: readableTextOn(palette[0]) }}
-                      >
-                        {chef.initials}
-                      </span>
-                      <Badge variant="outline" className="border-dashed">
-                        {tc("sample")}
-                      </Badge>
+                  <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-card shadow-soft ring-1 ring-border transition-shadow hover:shadow-lift">
+                    <div aria-hidden className="relative aspect-[16/10] overflow-hidden bg-secondary">
+                      {banner ? (
+                        <Image src={banner.src} alt="" fill sizes="(min-width: 1024px) 20rem, 90vw" className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105" />
+                      ) : null}
                     </div>
-                    <h4 className="mt-5 font-display text-xl text-primary" lang={bn ? "bn" : undefined}>
-                      {bn ? chef.nameBn : chef.name}
+                    <Badge variant="outline" className="absolute top-3 left-3 border-dashed bg-card/90 backdrop-blur">
+                      {tc("sample")}
+                    </Badge>
+                    <div className="flex flex-1 flex-col p-6 pt-5">
+                    <h4 className="font-display text-xl text-primary" lang={bn ? "bn" : undefined}>
+                      {slug ? (
+                        <Link href={`/chefs/${slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
+                          {bn ? chef.nameBn : chef.name}
+                        </Link>
+                      ) : bn ? chef.nameBn : chef.name}
                     </h4>
                     <p className="mt-1 text-sm text-foreground/75" lang={bn ? "bn" : undefined}>
                       {bn ? chef.specialtyBn : chef.specialty}
@@ -112,6 +121,7 @@ export async function CollectionsSection() {
                       <MapPin aria-hidden className="size-4" />
                       {chef.city} · {t(`items.${chef.cuisine}.name`)}
                     </p>
+                    </div>
                   </article>
                 </InteractiveCard>
               </li>

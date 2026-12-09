@@ -2,7 +2,7 @@
 
 Status: `[x]` done & verified · `[~]` in progress / partial · `[ ]` not started · `[!]` blocked (reason given)
 Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
-**Current gate:** Phase 2 · Milestone 4 (cart, checkout, orders) — code complete and verified **locally** (2026-12-09). Migration `0011` is **not applied live** yet (owner applies it via the SQL Editor). Local commits: `cc6539f` (M2), `a3d1cd6` (M3 + visual upgrade); not pushed, no remote. Awaiting owner approval: apply `0011` · local commit for M4 · `db:seed` · `db:verify-live` · confirm live `0009` record. **Milestone 5 must not start until the user explicitly instructs.**
+**Current gate:** Phase 2 · Milestone 5 (reviews, refund requests, reorder) + landing redesign + address map — code complete and verified **locally** (2026-12-09). Migrations `0012` and `0013` are **not applied live** yet. Local commits: `cc6539f` (M2), `a3d1cd6` (M3 + photos), `106abde` (M4). Awaiting owner: apply `0012`+`0013` · `db:seed` · `db:verify-live` · confirm live `0009` record. **Phase 3 must not start until the user explicitly instructs.**
 
 ---
 
@@ -144,7 +144,15 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
   - Unknown `/chefs/[slug]` → 200: same, plus the **parent** `chefs/loading.tsx` also wrapped `[slug]`. Removed `[slug]/loading.tsx` (menu streams in an in-page `<Suspense>`) and moved the directory's `page.tsx` + `loading.tsx` into the route group `chefs/(directory)/` (Next.js documented pattern) so the skeleton applies to `/chefs` only. URLs unchanged.
 - [x] **Local git checkpoint** for Milestone 2 (owner-approved): commit `cc6539f28bb3e0ffec89a62179bd4a82b617b6c0` on `main`, 2026-12-09 — 13 files (homepage DB cuisines, 404 fixes, `chefs/(directory)/` renames, a11y loading announcements, docs). Staged diff reviewed, `git diff --cached --check` clean, no secrets; working tree clean afterwards. Not pushed (no remote configured).
 
-### Phase 2 · Milestone 4 — cart, checkout, orders (2026-12-09, local only)
+### Phase 2 · Milestone 5 + polish (2026-12-09, local only)
+- [x] Migration `0012`: optional map pin on addresses, carried into the order snapshot
+- [x] Migration `0013`: verified reviews (+ kitchen reply, rating summary), refund requests (48 h, kitchen decides, simulated refunds), reorder
+- [x] Map picker (Leaflet + OpenStreetMap), payment marks (real card logos; bKash/Nagad colour badges), landing redesign with 21 verified photos + GSAP, sample-kitchen banners
+- [x] verify ✔ (266) · build ✔ · E2E 203 passed / 10 skipped / 0 failed
+- [ ] **Owner:** apply `0012` + `0013` (`npm run db:combine -- --from 20261209000012`)
+- [ ] Signed-in browser test of map, reviews, refunds, reorder
+
+### Phase 2 · Milestone 4 — cart, checkout, orders (2026-12-09, committed `106abde`; `0011` live)
 - [x] Migration `20261209000011_orders.sql`: flat delivery fee, carts, orders, items, status history, payment records (simulated online), `place_order` (atomic, idempotent, full re-validation), lifecycle + cancel functions, real capacity counting
 - [x] UI: add to cart, header cart badge, /cart, /checkout, /app/orders, /app/orders/[number], /app/kitchen/orders (simple; Phase 3 replaces)
 - [x] Tests: 13 DB tests, status unit tests, signed-out E2E · verify ✔ (255) · build ✔ · E2E 203 passed / 10 skipped / 0 failed
@@ -168,7 +176,7 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 - [ ] **Phase 3 prerequisite:** membership-checked SECURITY DEFINER read for owners' capacity + closure reasons (do NOT re-grant columns)
 - [ ] **Phase 5 prerequisite:** permission-checked admin function for owner information
 - [~] "Popular" dishes: needs real order data (Milestone 4); page shows an honest note instead
-- [ ] Rating filter (reviews, 0012) · distance filter (maps, Phase 3) · dish photos (Storage uploads, Phase 3)
+- [~] Verified reviews ✔ (0013) · rating filter on /discover — not built · distance filter (maps, Phase 3) · dish photo uploads (Phase 3)
 
 ### Phase 2 scope overview (Milestones 1–5)
 - [x] Migrations (M1–M2): cuisines/categories, menu_items, variants, ingredients, allergens (+ joins), availability, preorder_rules, inventory, daily_capacity (`0006`–`0009`)
@@ -184,8 +192,8 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 - [~] Cart (variants, instructions, one vendor per checkout), totals, flat delivery charge per kitchen ✔ (M4) · delivery zones, coupons, structured customisation — not built
 - [x] Checkout: auth, address, pickup/delivery, scheduled fulfilment slot, **simulated payment** label (M4)
 - [x] `place_order` transactional function: inventory, capacity, availability, lead time, min qty, cutoff, idempotency (M4)
-- [~] Order lifecycle incl. cancelled/rejected, status history & timeline ✔ (M4) · refund requested, notifications — Milestone 5
-- [ ] Order history, reorder, cancellation rules, refund request
+- [~] Order lifecycle incl. cancelled/rejected, status history & timeline, refund requests ✔ (M4–M5) · notifications — Phase 5
+- [x] Order history, reorder, cancellation rules, refund request (M4 + M5)
 - [ ] Tests: search/filter, cart, checkout, duplicate-submit, validations, RLS on orders
 
 ## Phase 3 — Business operations (§6, §8, §10, §11, §12)

@@ -65,3 +65,12 @@ Orders (Milestone 4) must **snapshot** the chosen address onto the order rather 
 | `place_order(...)` | Atomic checkout: re-validates every dish with `fulfilment_problem` at the chosen time, serialises per customer and per kitchen-day (advisory locks), takes stock, writes the order + audit row, clears the cart. Returns `{ok, order_number}` or `{ok:false, error[, item]}`. |
 | `checkout_slots(limit)` | Valid times for the whole cart (30-minute grid, 14 days). |
 | `update_order_status` / `cancel_my_order` | Kitchen transitions (member + `orders.fulfil_own`; non-members get `not_found`); customer cancels only while pending. Both restore stock and record simulated refunds. |
+
+## Address pin (0012) · Reviews, refunds, reorder (0013) — Phase 2 Milestone 5
+| Object | Purpose / rules |
+|---|---|
+| `customer_addresses.latitude/longitude` | Optional WGS84 pin (both or neither, range-checked); owner-only; copied into `orders.delivery_address` by `place_order`. |
+| `reviews` | One per completed order (`order_id` unique). Anon may read only `id, business_id, rating, body, reviewer_name, reply, replied_at, created_at` of visible reviews of public kitchens. Written only by `submit_review` (`reviews.write_verified`) and `reply_to_review` (kitchen member, once). |
+| `kitchen_rating(slug)` | Average (1 decimal) and count of visible reviews. |
+| `refund_requests` | One per order, within 48 h of completion (`request_refund`); `decide_refund` by a kitchen member records a refund payment row (simulated for online methods). Visible to the customer and the kitchen. |
+| `reorder(order_id)` | Replaces the caller's cart with the order's still-available variants at current prices. |

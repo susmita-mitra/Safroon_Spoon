@@ -63,6 +63,8 @@ export default async function NewAddressPage() {
           postalCode: "",
           deliveryNotes: "",
           isDefault: existing.length === 0,
+          latitude: null,
+          longitude: null,
         }}
       />
     </AccountShell>
