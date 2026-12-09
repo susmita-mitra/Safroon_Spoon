@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { Building2, Heart, Info, MapPin } from "lucide-react";
+import { Building2, ChefHat, Heart, Info, MapPin, Receipt } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { AccountShell } from "@/components/layout/account-shell";
@@ -101,12 +101,18 @@ export default async function AppEntryPage() {
         )}
       </section>
 
-      {can(session.roles, "favorites.manage") || can(session.roles, "addresses.manage") ? (
+      {can(session.roles, "favorites.manage") || can(session.roles, "addresses.manage") || can(session.roles, "orders.view_own") ? (
         <section aria-labelledby="account-h" className="mt-10">
           <h2 id="account-h" className="text-sm font-bold tracking-widest text-muted-foreground uppercase">
             {t("accountLabel")}
           </h2>
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+            {can(session.roles, "orders.view_own") ? (
+              <AccountLink href="/app/orders" icon={<Receipt aria-hidden className="size-5 text-brand" />} title={t("ordersLink")} body={t("ordersLinkBody")} />
+            ) : null}
+            {can(session.roles, "orders.fulfil_own") ? (
+              <AccountLink href="/app/kitchen/orders" icon={<ChefHat aria-hidden className="size-5 text-brand" />} title={t("kitchenOrdersLink")} body={t("kitchenOrdersLinkBody")} />
+            ) : null}
             {can(session.roles, "favorites.manage") ? (
               <AccountLink href="/app/saved" icon={<Heart aria-hidden className="size-5 text-brand" />} title={t("savedLink")} body={t("savedLinkBody")} />
             ) : null}

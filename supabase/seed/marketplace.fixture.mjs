@@ -19,7 +19,7 @@
  * @typedef {[weekday: number, opens: string, closes: string]} Hours
  * @typedef {{
  *   slug: string, name: string, tagline: string, description: string, city: string, country: string,
- *   currency: string, timeZone: string, cuisines: string[], delivery: boolean, dailyOrderLimit: number,
+ *   currency: string, timeZone: string, cuisines: string[], delivery: boolean, deliveryFeeMinor: number, dailyOrderLimit: number,
  *   leadMinutes: number, hours: Hours[], categories: string[], items: FixtureItem[]
  * }} Kitchen
  */
@@ -42,6 +42,7 @@ export const KITCHENS = [
     timeZone: "Asia/Dhaka",
     cuisines: ["bengali"],
     delivery: true,
+    deliveryFeeMinor: 6000,
     dailyOrderLimit: 25,
     leadMinutes: 120,
     hours: everyDay("11:00", "21:30"),
@@ -65,6 +66,7 @@ export const KITCHENS = [
     timeZone: "Asia/Dhaka",
     cuisines: ["south-asian", "bengali"],
     delivery: true,
+    deliveryFeeMinor: 8000,
     dailyOrderLimit: 12,
     leadMinutes: 240,
     hours: [[3, "12:00", "22:00"], [4, "12:00", "22:00"], [5, "12:00", "22:30"], [6, "12:00", "22:30"], [7, "12:00", "22:00"]],
@@ -87,6 +89,7 @@ export const KITCHENS = [
     timeZone: "Asia/Dhaka",
     cuisines: ["bengali"],
     delivery: false,
+    deliveryFeeMinor: 0,
     dailyOrderLimit: 15,
     leadMinutes: 90,
     hours: everyDay("12:00", "21:00"),
@@ -109,6 +112,7 @@ export const KITCHENS = [
     timeZone: "Asia/Dhaka",
     cuisines: ["bengali"],
     delivery: true,
+    deliveryFeeMinor: 7000,
     dailyOrderLimit: 8,
     leadMinutes: 360,
     hours: [[5, "10:00", "20:00"], [6, "10:00", "20:00"], [7, "10:00", "18:00"]],
@@ -131,6 +135,7 @@ export const KITCHENS = [
     timeZone: "Europe/London",
     cuisines: ["middle-eastern", "mediterranean"],
     delivery: true,
+    deliveryFeeMinor: 399,
     dailyOrderLimit: 20,
     leadMinutes: 120,
     hours: [[2, "11:00", "20:00"], [3, "11:00", "20:00"], [4, "11:00", "20:00"], [5, "11:00", "21:00"], [6, "10:00", "21:00"]],
@@ -153,6 +158,7 @@ export const KITCHENS = [
     timeZone: "America/Toronto",
     cuisines: ["african"],
     delivery: false,
+    deliveryFeeMinor: 0,
     dailyOrderLimit: 18,
     leadMinutes: 150,
     hours: [[4, "12:00", "20:00"], [5, "12:00", "21:00"], [6, "11:00", "21:00"], [7, "11:00", "18:00"]],

@@ -3,10 +3,11 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { getSession } from "@/lib/auth/session";
+import { getCartCount } from "@/server/orders/queries";
 
 export default async function MarketingLayout({ children }: LayoutProps<"/">) {
-  const [session, t] = await Promise.all([getSession(), getTranslations("nav")]);
-  const user = session ? { displayName: session.profile?.displayName ?? session.email ?? "" } : null;
+  const [session, t, cartCount] = await Promise.all([getSession(), getTranslations("nav"), getCartCount()]);
+  const user = session ? { displayName: session.profile?.displayName ?? session.email ?? "", cartCount } : null;
   return (
     <>
       <a

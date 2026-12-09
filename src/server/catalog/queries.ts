@@ -287,7 +287,7 @@ export interface DishDetail {
   minQuantity: number;
   offersPickup: boolean;
   offersDelivery: boolean;
-  variants: { name: string; nameBn: string | null; priceMinor: number; currency: string; isDefault: boolean }[];
+  variants: { id: string; name: string; nameBn: string | null; priceMinor: number; currency: string; isDefault: boolean }[];
   allergens: Facet[];
   dietary: Facet[];
   ingredients: { name: string; nameBn: string | null }[];
@@ -306,7 +306,7 @@ export const getDish = cache(async (slug: string): Promise<DishDetail | null | u
        offers_pickup, offers_delivery, business_id,
        cuisines(key, name_en, name_bn),
        menu_categories(name),
-       menu_variants(name, name_bn, price_minor, currency, is_default, is_available, sort_order),
+       menu_variants(id, name, name_bn, price_minor, currency, is_default, is_available, sort_order),
        menu_item_allergens(allergens(key, name_en, name_bn, sort_order)),
        menu_item_dietary_tags(dietary_tags(key, name_en, name_bn, sort_order)),
        menu_item_ingredients(sort_order, ingredients(name, name_bn)),
@@ -354,10 +354,10 @@ export const getDish = cache(async (slug: string): Promise<DishDetail | null | u
     minQuantity: d.min_quantity,
     offersPickup: d.offers_pickup,
     offersDelivery: d.offers_delivery,
-    variants: ((d.menu_variants ?? []) as { name: string; name_bn: string | null; price_minor: number; currency: string; is_default: boolean; is_available: boolean; sort_order: number }[])
+    variants: ((d.menu_variants ?? []) as { id: string; name: string; name_bn: string | null; price_minor: number; currency: string; is_default: boolean; is_available: boolean; sort_order: number }[])
       .filter((v) => v.is_available)
       .sort(bySort)
-      .map((v) => ({ name: v.name, nameBn: v.name_bn, priceMinor: Number(v.price_minor), currency: v.currency.trim(), isDefault: v.is_default })),
+      .map((v) => ({ id: v.id, name: v.name, nameBn: v.name_bn, priceMinor: Number(v.price_minor), currency: v.currency.trim(), isDefault: v.is_default })),
     allergens: ((d.menu_item_allergens ?? []) as unknown as { allergens: Tag | Tag[] }[])
       .map((x) => one(x.allergens))
       .filter((x): x is Tag => Boolean(x))

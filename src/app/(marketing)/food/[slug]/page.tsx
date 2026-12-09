@@ -3,13 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { AlertTriangle, CalendarClock, ChevronRight, Info } from "lucide-react";
+import { AlertTriangle, CalendarClock, ChevronRight } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/layout/container";
 import { INTL_LOCALE, isLocale } from "@/i18n/config";
 import { AvailabilityBadge } from "@/features/marketplace/components/availability-badge";
 import { SaveButton } from "@/features/customers/components/save-button";
+import { OrderPanel } from "@/features/orders/components/order-panel";
 import { DishCard } from "@/features/marketplace/components/dish-card";
 import { MediaReveal } from "@/components/motion/media-reveal";
 import { RevealGrid } from "@/components/motion/reveal-grid";
@@ -337,10 +338,9 @@ export default async function DishPage({ params }: PageProps<"/food/[slug]">) {
                 </li>
               ) : null}
             </ul>
-            <p className="mt-5 flex items-start gap-2 rounded-xl bg-muted p-3 text-sm text-muted-foreground">
-              <Info aria-hidden className="mt-0.5 size-4 shrink-0" />{" "}
-              {t("dish.orderingSoon")}
-            </p>
+            <div className="mt-6">
+              <OrderPanel dish={dish} />
+            </div>
           </section>
 
           <div className="grid gap-6 sm:grid-cols-2">

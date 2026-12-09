@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
-import { Menu, LayoutDashboard, LogOut } from "lucide-react";
+import { Menu, LayoutDashboard, LogOut, ShoppingBag } from "lucide-react";
 import { Wordmark } from "@/components/brand/wordmark";
 import { Button } from "@/components/ui/button";
 import {
@@ -24,6 +24,8 @@ import { LocaleSwitcher } from "./locale-switcher";
 
 export interface HeaderUser {
   displayName: string;
+  /** Lines in the cart (0 hides the badge). */
+  cartCount: number;
 }
 
 function isActive(pathname: string, href: string) {
@@ -85,6 +87,22 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
           </ul>
         </nav>
 
+        <div className="flex items-center gap-2">
+        {user ? (
+          <Link
+            href="/cart"
+            aria-current={pathname === "/cart" ? "page" : undefined}
+            className="relative inline-flex size-11 items-center justify-center rounded-full text-primary transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          >
+            <ShoppingBag aria-hidden className="size-5" />
+            <span className="sr-only">{t("nav.cart", { count: user.cartCount })}</span>
+            {user.cartCount > 0 ? (
+              <span aria-hidden className="absolute -top-0.5 -right-0.5 grid min-w-5 place-items-center rounded-full bg-brand px-1 text-xs font-bold text-brand-foreground">
+                {user.cartCount}
+              </span>
+            ) : null}
+          </Link>
+        ) : null}
         <div className="hidden items-center gap-3 lg:flex">
           <LocaleSwitcher />
           {user ? (
@@ -170,6 +188,7 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
             </div>
           </SheetContent>
         </Sheet>
+        </div>
       </div>
     </header>
   );

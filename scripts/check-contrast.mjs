@@ -66,6 +66,9 @@ const PAIRS = [
   ["info-foreground", "info", 4.5],
   ["destructive-foreground", "destructive", 4.5],
   ["destructive", "background", 4.5],
+  ["destructive", "card", 4.5], // order errors and rejected badge (on a 10% tint of itself, close to card)
+  ["success", "card", 4.5], // "Added to cart" confirmation
+  ["success", "background", 4.5],
   ["ring", "background", 3],
   ["sidebar-foreground", "sidebar", 4.5],
   ["sidebar-primary-foreground", "sidebar-primary", 4.5],

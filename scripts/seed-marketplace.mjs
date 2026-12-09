@@ -71,7 +71,7 @@ async function seedKitchen(k) {
     : must(await db.from("businesses").insert(row).select("id").single(), `insert ${k.slug}`);
   const businessId = biz.id;
   must(await db.from("chef_businesses").upsert({ business_id: businessId, cuisine_tags: k.cuisines, offers_pickup: true,
-    offers_delivery: k.delivery, daily_order_limit: k.dailyOrderLimit, default_lead_time_minutes: k.leadMinutes }, { onConflict: "business_id" }), "chef details");
+    offers_delivery: k.delivery, delivery_fee_minor: k.deliveryFeeMinor, daily_order_limit: k.dailyOrderLimit, default_lead_time_minutes: k.leadMinutes }, { onConflict: "business_id" }), "chef details");
   must(await db.from("business_members").upsert({ business_id: businessId, user_id: ownerId, member_role: "owner" }, { onConflict: "business_id,user_id" }), "membership");
 
   // Hours are fully owned by the fixture: replace.

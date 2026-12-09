@@ -1,7 +1,7 @@
 # Known Limitations
 
 Honest list of what is missing, simulated, or constrained. Updated at every phase end.
-Last updated: 2026-12-09 (Phase 2 · Milestone 3 — saved items & address book, local only).
+Last updated: 2026-12-09 (Phase 2 · Milestone 4 — cart, checkout, orders, local only).
 
 ## Product scope (current state)
 - Built: brand, cinematic homepage (with DB-driven cuisines and labelled sample chefs), auth (register/login/reset/onboarding), roles & tenancy schema, audit log, catalogue/availability schema (`0006`–`0009`), `/discover`, `/chefs`, `/chefs/[slug]`, `/food/[slug]`.
@@ -31,6 +31,9 @@ Last updated: 2026-12-09 (Phase 2 · Milestone 3 — saved items & address book,
 - **`0010` (customers) is live** (applied by the owner 2026-12-09). Automated signed-in E2E for saving / addresses has
   not been run (needs live test users). One early save attempt failed with the generic error and its cause was not
   captured; customer actions now log database errors server-side (`[customers] …`).
+- **Migration `0011` (orders) is not applied live.** Until it is, a signed-in customer on a build with Milestone 4
+  sees "Add to cart", but adding fails with a generic error (the cart functions don't exist yet), and the
+  cart / checkout / orders pages show "unavailable".
 - **Featured dishes row is empty live**: `discover.featured_dishes` is `[]` until `db:seed` is re-run (owner approval
   pending). /discover simply omits the row.
 - **Real email delivery is unverified.** Automated tests use admin-generated one-time tokens (no email sent).
@@ -123,6 +126,14 @@ Last updated: 2026-12-09 (Phase 2 · Milestone 3 — saved items & address book,
 - `next/image` optimisation of the self-hosted dish photos works with `next start`; on Cloudflare (OpenNext) it needs
   an image-optimisation setup — check in Phase 7. The photos add 3.5 MB to the repository.
 - The three.js spice layer and GSAP reveals have not been measured for Core Web Vitals yet (Phase 7).
+- Milestone 4 limits: payments for bKash / Nagad / card are **simulated** (no provider connected; labelled
+  everywhere). One flat delivery fee per kitchen (no zones or distance); no coupons; customisation is free-text
+  instructions only. No notifications (in-app or email) when an order changes — the customer must open the order
+  page. Customers can cancel only before acceptance; refund requests arrive in Milestone 5. The kitchen orders page
+  is deliberately simple (Phase 3 dashboard replaces it); kitchens cannot edit delivery fees or capacity in the UI.
+- Sample kitchens accept orders for demonstration, but their seed owner accounts cannot sign in, so those orders
+  stay "Waiting for kitchen" unless changed in the database.
+- Checkout slot list: 30-minute grid inside opening hours over 14 days, first 48 valid slots only.
 - No Content-Security-Policy header yet (planned for Phase 7).
 - Docs drift: `docs/DATABASE.md` documents Phase 1 tables and `0010`, but not the catalogue migrations `0006`–`0009`.
 

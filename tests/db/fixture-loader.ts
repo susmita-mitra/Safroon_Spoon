@@ -18,11 +18,13 @@ export async function loadMarketplaceFixture(t: TestDb) {
     );
     businessIds[k.slug] = b.id;
     await t.admin(
-      `insert into chef_businesses (business_id, cuisine_tags, offers_pickup, offers_delivery, daily_order_limit, default_lead_time_minutes)
-       values ($1, $2, true, $3, $4, $5)`,
-      [b.id, k.cuisines, k.delivery, k.dailyOrderLimit, k.leadMinutes],
+      `insert into chef_businesses (business_id, cuisine_tags, offers_pickup, offers_delivery, daily_order_limit, default_lead_time_minutes, delivery_fee_minor)
+       values ($1, $2, true, $3, $4, $5, $6)`,
+      [b.id, k.cuisines, k.delivery, k.dailyOrderLimit, k.leadMinutes, k.deliveryFeeMinor],
     );
     await t.admin(`insert into business_members (business_id, user_id, member_role) values ($1, $2, 'owner')`, [b.id, owner]);
+    // Like onboarding and scripts/seed-marketplace.mjs: kitchen owners hold the home_chef role.
+    await t.admin(`insert into user_roles (user_id, role) values ($1, 'home_chef') on conflict do nothing`, [owner]);
     for (const [weekday, opens, closes] of k.hours) {
       await t.admin(`insert into chef_availability (business_id, weekday, opens_at, closes_at) values ($1, $2, $3, $4)`, [b.id, weekday, opens, closes]);
     }

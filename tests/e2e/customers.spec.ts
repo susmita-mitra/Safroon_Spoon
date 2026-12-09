@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
  * which requires owner approval; those flows are covered by tests/db/customers.test.ts.
  */
 test.describe("account pages require sign-in", () => {
-  for (const path of ["/app/saved", "/app/addresses", "/app/addresses/new"]) {
+  for (const path of ["/app/saved", "/app/addresses", "/app/addresses/new", "/cart", "/checkout", "/app/orders", "/app/kitchen/orders"]) {
     test(`${path} redirects to login and comes back`, async ({ page }) => {
       await page.goto(path);
       await expect(page).toHaveURL(new RegExp(`/login\\?next=${encodeURIComponent(path)}$`));
@@ -36,5 +36,21 @@ test.describe("save buttons when signed out", () => {
     await page.goto("/discover?q=biryani");
     await expect(page.getByRole("article").first()).toBeVisible();
     await expect(page.getByRole("button", { name: /^Save / })).toHaveCount(0);
+  });
+});
+
+test.describe("ordering when signed out (Milestone 4)", () => {
+  test("dish page offers sign-in to order, returning to the dish", async ({ page }) => {
+    await page.goto("/food/chicken-bhuna-ruma");
+    await expect(page.getByRole("link", { name: "Sign in to order" })).toHaveAttribute(
+      "href",
+      `/login?next=${encodeURIComponent("/food/chicken-bhuna-ruma")}`,
+    );
+    await expect(page.getByRole("button", { name: "Add to cart" })).toHaveCount(0);
+  });
+
+  test("order pages require sign-in, even for a made-up order number", async ({ page }) => {
+    await page.goto("/app/orders/KK-261209-ABC123");
+    await expect(page).toHaveURL(/\/login\?next=/);
   });
 });

@@ -54,3 +54,14 @@
 
 No audit rows are written for these: they are a customer's own low-risk preferences, not consequential actions.
 Orders (Milestone 4) must **snapshot** the chosen address onto the order rather than give kitchens access to this table.
+
+## Orders (0011 · Phase 2 Milestone 4)
+| Object | Purpose / rules |
+|---|---|
+| `chef_businesses.delivery_fee_minor` | Flat delivery charge per kitchen (minor units). Public read. |
+| `carts` / `cart_items` | One cart per customer, one kitchen per cart, ≤ 30 lines, quantity 1–99. Owner-only read; writes only via `cart_add` / `cart_set_quantity` / `cart_clear` (SECURITY DEFINER, `orders.place`). |
+| `orders` | Snapshot of what was ordered: prices, totals (`total = subtotal + delivery fee`, CHECK), delivery address JSON (phone only if shared), payment method/status, idempotency key (unique per customer). Readable by the customer and members of the kitchen. No direct writes. |
+| `order_items` / `order_status_history` / `payment_records` | Line snapshots (+ the stock row taken); every status change with actor; payment events — online methods must be `is_simulated` (CHECK). |
+| `place_order(...)` | Atomic checkout: re-validates every dish with `fulfilment_problem` at the chosen time, serialises per customer and per kitchen-day (advisory locks), takes stock, writes the order + audit row, clears the cart. Returns `{ok, order_number}` or `{ok:false, error[, item]}`. |
+| `checkout_slots(limit)` | Valid times for the whole cart (30-minute grid, 14 days). |
+| `update_order_status` / `cancel_my_order` | Kitchen transitions (member + `orders.fulfil_own`; non-members get `not_found`); customer cancels only while pending. Both restore stock and record simulated refunds. |

@@ -2,7 +2,7 @@
 
 Status: `[x]` done & verified · `[~]` in progress / partial · `[ ]` not started · `[!]` blocked (reason given)
 Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
-**Current gate:** Phase 2 · Milestone 3 (saved items + address book) — code complete and verified **locally** (2026-12-09). Migration `0010` applied live by the owner (2026-12-09). Milestone 2 checkpoint: `cc6539f` (not pushed, no remote). Still awaiting separate owner approval: confirm the live `0009` version record · `db:seed` · `db:verify-live` · applying `0010`. Visual upgrade (dish photos + motion) done locally 2026-12-09. **Milestone 4 must not start until the user explicitly instructs.**
+**Current gate:** Phase 2 · Milestone 4 (cart, checkout, orders) — code complete and verified **locally** (2026-12-09). Migration `0011` is **not applied live** yet (owner applies it via the SQL Editor). Local commits: `cc6539f` (M2), `a3d1cd6` (M3 + visual upgrade); not pushed, no remote. Awaiting owner approval: apply `0011` · local commit for M4 · `db:seed` · `db:verify-live` · confirm live `0009` record. **Milestone 5 must not start until the user explicitly instructs.**
 
 ---
 
@@ -144,7 +144,14 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
   - Unknown `/chefs/[slug]` → 200: same, plus the **parent** `chefs/loading.tsx` also wrapped `[slug]`. Removed `[slug]/loading.tsx` (menu streams in an in-page `<Suspense>`) and moved the directory's `page.tsx` + `loading.tsx` into the route group `chefs/(directory)/` (Next.js documented pattern) so the skeleton applies to `/chefs` only. URLs unchanged.
 - [x] **Local git checkpoint** for Milestone 2 (owner-approved): commit `cc6539f28bb3e0ffec89a62179bd4a82b617b6c0` on `main`, 2026-12-09 — 13 files (homepage DB cuisines, 404 fixes, `chefs/(directory)/` renames, a11y loading announcements, docs). Staged diff reviewed, `git diff --cached --check` clean, no secrets; working tree clean afterwards. Not pushed (no remote configured).
 
-### Visual upgrade (owner-approved 2026-12-09, local)
+### Phase 2 · Milestone 4 — cart, checkout, orders (2026-12-09, local only)
+- [x] Migration `20261209000011_orders.sql`: flat delivery fee, carts, orders, items, status history, payment records (simulated online), `place_order` (atomic, idempotent, full re-validation), lifecycle + cancel functions, real capacity counting
+- [x] UI: add to cart, header cart badge, /cart, /checkout, /app/orders, /app/orders/[number], /app/kitchen/orders (simple; Phase 3 replaces)
+- [x] Tests: 13 DB tests, status unit tests, signed-out E2E · verify ✔ (255) · build ✔ · E2E 203 passed / 10 skipped / 0 failed
+- [ ] **Owner:** apply `0011` (`npm run db:combine -- --from 20261209000011`) — needs approval
+- [ ] Signed-in browser test of the full ordering flow (needs `0011` live + test accounts)
+
+### Visual upgrade (owner-approved 2026-12-09, committed `a3d1cd6`)
 - [x] 25 credited free-stock dish photos for sample kitchens, each checked by eye (4 exact, 21 labelled representative)
 - [x] GSAP headline / grid / photo reveals on public marketplace pages; three.js spice layer in headers (capability-gated)
 - [x] Verified: verify ✔ (239 tests) · build ✔ · screenshots reviewed · E2E: full run (port 3100) 184 passed / 10 skipped by design / 1 failed — the dish page's kitchen-link click missed under 4 parallel workers (late web-font load re-wraps the word-split headline and moves the link). The test now waits for fonts + layout first (same rule as the homepage tests); rerun of `marketplace.spec.ts` + `customers.spec.ts` with **no retries**: 63/63 passed. About 11 tests in the full run passed only on retry (timing flakiness, also seen before this change).
@@ -174,10 +181,10 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 - [x] Food listing fields per §5 shown on /food/[slug] (allergens, dietary tags, cutoff, min qty, fulfilment, chef info); editing is Phase 3
 - [x] Favourites (dishes) + saved kitchens (M3, `0010`) — locally verified; not live until `0010` is applied
 - [x] Customer address book with 64 seeded BD districts (bn + en), optional owner-only phone, 10-address limit, one default (M3, `0010`) — locally verified
-- [ ] Cart (variants, customisation, instructions, one vendor per checkout), totals, delivery charge by zone, coupons
-- [ ] Checkout: auth, address, pickup/delivery, scheduled preorder & fulfilment window, **simulated payment** label
-- [ ] `place_order` transactional function: inventory, capacity, availability, lead time, min qty, cutoff, idempotency
-- [ ] Order lifecycle states incl. cancelled/rejected/refund requested; status history & timeline; notifications
+- [~] Cart (variants, instructions, one vendor per checkout), totals, flat delivery charge per kitchen ✔ (M4) · delivery zones, coupons, structured customisation — not built
+- [x] Checkout: auth, address, pickup/delivery, scheduled fulfilment slot, **simulated payment** label (M4)
+- [x] `place_order` transactional function: inventory, capacity, availability, lead time, min qty, cutoff, idempotency (M4)
+- [~] Order lifecycle incl. cancelled/rejected, status history & timeline ✔ (M4) · refund requested, notifications — Milestone 5
 - [ ] Order history, reorder, cancellation rules, refund request
 - [ ] Tests: search/filter, cart, checkout, duplicate-submit, validations, RLS on orders
 

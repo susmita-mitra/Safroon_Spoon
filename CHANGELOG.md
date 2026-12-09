@@ -4,7 +4,41 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
-### Visual upgrade — real dish photos & marketplace motion (2026-12-09, local, uncommitted)
+### Phase 2 · Milestone 4 — cart, checkout, orders (2026-12-09, local, uncommitted)
+
+Owner decisions (2026-12-09): cash on pickup/delivery plus **simulated** bKash / Nagad / card · one flat delivery
+fee per kitchen · a simple kitchen orders page now (Phase 3 replaces it) · cart stored in the database for
+signed-in customers, one kitchen per cart.
+
+#### Added
+- Migration `20261209000011_orders.sql` (**not applied to the hosted project**): `chef_businesses.delivery_fee_minor`
+  (sample kitchens get fees), `carts` / `cart_items`, `orders`, `order_items`, `order_status_history`,
+  `payment_records` (online methods always `is_simulated = true`, enforced by a CHECK). Functions:
+  `cart_add` / `cart_set_quantity` / `cart_clear` / `my_cart`, `checkout_slots`, `place_order`,
+  `update_order_status`, `cancel_my_order`; `capacity_used` and `item_quantity_ordered` now count real orders.
+  - `place_order` re-validates everything in one transaction (availability, hours, lead time, cutoff, minimum
+    quantity, per-day dish limits, stock, kitchen capacity, fulfilment method, address ownership), uses current
+    prices, snapshots the delivery address (phone only if the customer opts in), takes stock, is idempotent per
+    (customer, key) and serialises per customer and per kitchen-day. Totals are integer minor units.
+  - Lifecycle: pending → accepted → preparing → ready for pickup / out for delivery → completed; kitchen may reject,
+    customer may cancel only before acceptance; both return stock and refund simulated payments. Audit rows for
+    placement and status changes (denials return `{ok:false}`, ADR-010).
+- UI: "Add to cart" on dish pages (sign-in link when signed out), header cart badge, `/cart`, `/checkout` (valid
+  slots only, address picker, "Simulated" labels), `/app/orders`, `/app/orders/[number]` (timeline, cancel),
+  `/app/kitchen/orders` (accept / reject / progress); links from `/app`. All forms post to Server Actions.
+- Sample-kitchen orders are labelled as demonstration only. `orders` message namespace (en + bn).
+- Tests: `tests/db/orders.test.ts` (13: cart, slots, idempotency, privacy, validation, delivery snapshot + fee,
+  capacity, stock + restore, lifecycle, cancel/reject + simulated refund), `src/features/orders/status.test.ts`
+  (UI transitions match the SQL), signed-out E2E for the new pages. The fixture now gives kitchen owners the
+  `home_chef` role and delivery fees, like the live seed.
+
+#### Verified (2026-12-09, local)
+- `npm run verify` ✔ — 255 tests / 22 files, lint 0, contrast ✔ (new pairs: success/destructive on card) · build ✔.
+- E2E (port 3100): 203 passed / 10 skipped by design / 0 failed (about 11 passed on retry — known timing flakiness).
+- **Not verified:** any signed-in ordering flow in a browser or against the live project (needs `0011` applied and
+  test accounts). Sample kitchens' owner accounts cannot sign in, so the kitchen orders page is covered only by DB tests.
+
+### Visual upgrade — real dish photos & marketplace motion (2026-12-09, committed locally as `a3d1cd6`)
 
 Owner decisions (2026-12-09): credited free-stock photos; polished three.js + GSAP motion on public pages only
 (`/app` account pages stay light).
@@ -35,7 +69,7 @@ Owner decisions (2026-12-09): credited free-stock photos; polished three.js + GS
 - Screenshots of /discover, a dish page and a kitchen page reviewed (photos, credits, 3D layer placement).
 - E2E: full run (port 3100) 184 passed / 10 skipped by design / 1 failed — the dish page's kitchen-link click missed under 4 parallel workers (late web-font load re-wraps the word-split headline and moves the link). The test now waits for fonts + layout first (same rule as the homepage tests); rerun of `marketplace.spec.ts` + `customers.spec.ts` with **no retries**: 63/63 passed. About 11 tests in the full run passed only on retry (timing flakiness, also seen before this change).
 
-### Phase 2 · Milestone 3 — saved items & address book (2026-12-09, local, uncommitted)
+### Phase 2 · Milestone 3 — saved items & address book (2026-12-09, committed locally as `a3d1cd6`)
 
 Owner decisions (2026-12-09): save dishes **and** kitchens · build the address book now · seeded BD district
 list · optional phone per address, visible only to the customer.
