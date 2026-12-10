@@ -32,8 +32,9 @@ Last updated: 2026-12-09 (Phase 2 · Milestone 5 + landing redesign, local only)
   not been run (needs live test users). One early save attempt failed with the generic error and its cause was not
   captured; customer actions now log database errors server-side (`[customers] …`).
 - **`0011` (orders) is live** (applied by the owner 2026-12-09; add to cart verified by the owner).
-- **Migrations `0012` (address map pin), `0013` (reviews, refunds, reorder) and `0014` (kitchen dashboard) are not
-  applied live.** Until they are, those actions return an error and /app/kitchen and /app/availability show "unavailable".
+- **`0012` (address map pin) and `0013` (reviews, refunds, reorder) are live** (applied by the owner; confirmed by a
+  read-only check on 2026-12-09: `latitude` column, `reviews` table and review functions exist).
+- **`0014` (kitchen dashboard) is live** (owner-applied; read-only check 2026-12-10: `kitchen_settings` exists, anon refused).
 - **Featured dishes row is empty live**: `discover.featured_dishes` is `[]` until `db:seed` is re-run (owner approval
   pending). /discover simply omits the row.
 - **Real email delivery is unverified.** Automated tests use admin-generated one-time tokens (no email sent).

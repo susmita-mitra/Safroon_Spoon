@@ -2,7 +2,7 @@
 
 Status: `[x]` done & verified · `[~]` in progress / partial · `[ ]` not started · `[!]` blocked (reason given)
 Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
-**Current gate:** Phase 3 · Milestone 1 (kitchen dashboard) — built and verified **locally** (2026-12-09). Migrations `0012`, `0013`, `0014` are **not applied live** yet. Next: Phase 3 · Milestone 2 (menu editor) when the owner says so.
+**Current gate:** Phase 3 · Milestone 1 (kitchen dashboard) — built and verified **locally** (2026-12-09). Migrations `0012` + `0013` are live (owner-applied, read-only check 2026-12-09); `0014` live too (read-only check 2026-12-10). Next: Phase 3 · Milestone 2 (menu editor) when the owner says so.
 
 ---
 
@@ -149,7 +149,7 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 - [x] Migration `0013`: verified reviews (+ kitchen reply, rating summary), refund requests (48 h, kitchen decides, simulated refunds), reorder
 - [x] Map picker (Leaflet + OpenStreetMap), payment marks (real card logos; bKash/Nagad colour badges), landing redesign with 21 verified photos + GSAP, sample-kitchen banners
 - [x] verify ✔ (266) · build ✔ · E2E 203 passed / 10 skipped / 0 failed
-- [ ] **Owner:** apply `0012` + `0013` (`npm run db:combine -- --from 20261209000012`)
+- [x] `0012` + `0013` applied live by the owner (read-only check 2026-12-09)
 - [ ] Signed-in browser test of map, reviews, refunds, reorder
 
 ### Phase 2 · Milestone 4 — cart, checkout, orders (2026-12-09, committed `106abde`; `0011` live)
