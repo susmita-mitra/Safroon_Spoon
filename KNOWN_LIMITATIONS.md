@@ -156,6 +156,9 @@ Last updated: 2026-12-09 (Phase 2 · Milestone 5 + landing redesign, local only)
   checked from the file bytes, size ≤ 5 MB. The Storage bucket and its policies are not exercised by the PGlite tests.
   No scheduled publication, seasonal menus or ingredient costs yet (pricing is M4). Kitchen photos are shown without
   moderation (Phase 5).
+- Homepage: the intro curtain plays on every homepage load (~1.3 s, no "once per visit" memory, so it needs no
+  JavaScript); the hero pins for ~70% of a screen height on desktop while the circle reveal plays. Performance of the
+  photo + 3D + GSAP hero is not yet measured (Phase 7).
 - No Content-Security-Policy header yet (planned for Phase 7).
 - Docs drift: `docs/DATABASE.md` documents Phase 1 tables and `0010`–`0013`, but not the catalogue migrations `0006`–`0009`.
 

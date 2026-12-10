@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { CheckCircle2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { AccountShell } from "@/components/layout/account-shell";
+import { NotKitchen } from "@/features/kitchen/components/not-kitchen";
 import { requireUser } from "@/lib/auth/session";
 import { can } from "@/lib/auth/roles";
 import { menuPhotoUrl } from "@/lib/storage";
@@ -33,7 +34,7 @@ export default async function EditDishPage({ params, searchParams }: PageProps<"
   const intl = INTL_LOCALE[isLocale(locale) ? locale : "en"];
   const back = { href: "/app/menu", label: t("back") };
   if (!can(session.roles, "menu.manage_own")) {
-    return <AccountShell title={t("editTitle")} back={back}><p role="status" className="text-lg text-foreground/75">{td("notKitchen")}</p></AccountShell>;
+    return <AccountShell title={t("editTitle")} back={back}><NotKitchen /></AccountShell>;
   }
   const item = await getEditorItem(id);
   if (item === null) notFound();

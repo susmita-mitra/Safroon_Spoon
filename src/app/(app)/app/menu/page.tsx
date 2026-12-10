@@ -5,6 +5,7 @@ import { ExternalLink, Pencil, Plus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { AccountShell } from "@/components/layout/account-shell";
+import { NotKitchen } from "@/features/kitchen/components/not-kitchen";
 import { requireUser } from "@/lib/auth/session";
 import { can } from "@/lib/auth/roles";
 import { INTL_LOCALE, isLocale } from "@/i18n/config";
@@ -26,7 +27,7 @@ export default async function MenuPage({ searchParams }: PageProps<"/app/menu">)
   const [t, td, locale] = await Promise.all([getTranslations("dashboard.menu"), getTranslations("dashboard"), getLocale()]);
   const intl = INTL_LOCALE[isLocale(locale) ? locale : "en"];
   if (!can(session.roles, "menu.manage_own")) {
-    return <AccountShell title={t("title")}><p role="status" className="text-lg text-foreground/75">{td("notKitchen")}</p></AccountShell>;
+    return <AccountShell title={t("title")}><NotKitchen /></AccountShell>;
   }
   const kitchens = await listMyKitchens(session.userId);
   const kitchen = kitchens ? pickKitchen(kitchens, sp.b) : null;

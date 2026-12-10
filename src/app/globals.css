@@ -394,3 +394,25 @@ html.lenis body {
   background-clip: text;
   color: transparent;
 }
+
+/* ---------- Homepage intro curtain (CSS only: never blocks content, even without JS) ---------- */
+@keyframes kk-intro-word {
+  from { transform: translateY(110%) skewY(8deg); }
+  to { transform: translateY(0) skewY(0); }
+}
+@keyframes kk-intro-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes kk-intro-out {
+  to { clip-path: inset(0 0 100% 0); visibility: hidden; }
+}
+.kk-intro {
+  clip-path: inset(0 0 0 0);
+  animation: kk-intro-out 0.9s cubic-bezier(0.76, 0, 0.24, 1) 1.25s forwards;
+}
+.kk-intro-word { animation: kk-intro-word 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
+.kk-intro-line { transform-origin: left; animation: kk-intro-line 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both; }
+@media (prefers-reduced-motion: reduce) {
+  .kk-intro { display: none; }
+}

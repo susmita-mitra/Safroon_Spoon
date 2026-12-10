@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AccountShell } from "@/components/layout/account-shell";
+import { NotKitchen } from "@/features/kitchen/components/not-kitchen";
 import { requireUser } from "@/lib/auth/session";
 import { can } from "@/lib/auth/roles";
 import { INTL_LOCALE, isLocale } from "@/i18n/config";
@@ -21,7 +22,7 @@ export default async function AvailabilityPage({ searchParams }: PageProps<"/app
   const [t, td, locale] = await Promise.all([getTranslations("dashboard.hours"), getTranslations("dashboard"), getLocale()]);
   const intl = INTL_LOCALE[isLocale(locale) ? locale : "en"];
   if (!can(session.roles, "availability.manage_own")) {
-    return <AccountShell title={t("pageTitle")}><p role="status" className="text-lg text-foreground/75">{td("notKitchen")}</p></AccountShell>;
+    return <AccountShell title={t("pageTitle")}><NotKitchen /></AccountShell>;
   }
   const kitchens = await listMyKitchens(session.userId);
   const kitchen = kitchens ? pickKitchen(kitchens, sp.b) : null;

@@ -4,7 +4,10 @@ import { cn } from "@/lib/utils"
 import { Slot } from "radix-ui"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button relative isolate overflow-hidden inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 " +
+    // Premium hover (motion-safe only): a light sweep across the button, a small lift, and a nudge of the trailing icon.
+    "before:pointer-events-none before:absolute before:inset-y-0 before:-left-2/3 before:-z-10 before:w-1/2 before:-skew-x-12 before:bg-white/25 before:opacity-0 before:transition-[left,opacity] before:duration-700 motion-safe:hover:before:left-[130%] motion-safe:hover:before:opacity-100 " +
+    "motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-lift [&_svg[data-icon=inline-end]]:transition-transform [&_svg[data-icon=inline-end]]:duration-300 motion-safe:hover:[&_svg[data-icon=inline-end]]:translate-x-1",
   {
     variants: {
       variant: {

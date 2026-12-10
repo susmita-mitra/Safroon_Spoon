@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Bike, ChefHat, ShoppingBag } from "lucide-react";
 import { AccountShell } from "@/components/layout/account-shell";
+import { NotKitchen } from "@/features/kitchen/components/not-kitchen";
 import { requireUser } from "@/lib/auth/session";
 import { can } from "@/lib/auth/roles";
 import { INTL_LOCALE, isLocale } from "@/i18n/config";
@@ -28,7 +29,7 @@ export default async function KitchenOrdersPage() {
   const intl = INTL_LOCALE[isLocale(locale) ? locale : "en"];
   const back = { href: "/app", label: to("backToAccount") };
   if (!can(session.roles, "orders.fulfil_own")) {
-    return <AccountShell title={t("title")} back={back}><p role="status" className="text-lg text-foreground/75">{t("notKitchen")}</p></AccountShell>;
+    return <AccountShell title={t("title")} back={back}><NotKitchen /></AccountShell>;
   }
   const orders = await listKitchenOrders(session.userId);
   if (!orders) {

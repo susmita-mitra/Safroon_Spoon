@@ -40,7 +40,7 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
   const [open, setOpen] = useState(false);
 
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
-  // On the homepage the hero is dark (night emerald): before scrolling, the header uses light text.
+  // Homepage, top of page: a solid emerald bar above the gold hero, with light text.
   const inverse = pathname === "/" && !scrolled;
 
   return (
@@ -49,9 +49,11 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
       // hydration mismatch and no invisible header without JS / with reduced motion.
       className={cn(
         "fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,backdrop-filter] duration-300 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-4 motion-safe:duration-500",
-        scrolled
-          ? "bg-background/85 shadow-soft backdrop-blur-md supports-[backdrop-filter]:bg-background/70"
-          : "bg-transparent",
+        inverse
+          ? "bg-night"
+          : scrolled
+            ? "bg-background/85 shadow-soft backdrop-blur-md supports-[backdrop-filter]:bg-background/70"
+            : "bg-transparent",
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
@@ -71,6 +73,8 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "relative rounded-full px-3 py-2 text-sm font-medium transition-colors duration-fast",
+                      // Premium hover: an underline grows from the centre (motion-safe).
+                      "after:pointer-events-none after:absolute after:inset-x-3 after:bottom-1 after:h-px after:origin-center after:scale-x-0 after:bg-current after:transition-transform after:duration-300 motion-safe:hover:after:scale-x-100",
                       inverse
                         ? active
                           ? "text-night"

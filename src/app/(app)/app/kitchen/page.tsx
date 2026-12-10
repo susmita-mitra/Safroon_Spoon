@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AccountShell } from "@/components/layout/account-shell";
+import { NotKitchen } from "@/features/kitchen/components/not-kitchen";
 import { requireUser } from "@/lib/auth/session";
 import { can } from "@/lib/auth/roles";
 import { minorUnitDigits, toCurrencyCode } from "@/lib/money";
@@ -22,7 +23,7 @@ export default async function KitchenSettingsPage({ searchParams }: PageProps<"/
   const session = await requireUser("/app/kitchen");
   const [t, td, locale] = await Promise.all([getTranslations("dashboard.kitchen"), getTranslations("dashboard"), getLocale()]);
   if (!can(session.roles, "business.manage_own")) {
-    return <AccountShell title={t("title")}><p role="status" className="text-lg text-foreground/75">{td("notKitchen")}</p></AccountShell>;
+    return <AccountShell title={t("title")}><NotKitchen /></AccountShell>;
   }
   const kitchens = await listMyKitchens(session.userId);
   const kitchen = kitchens ? pickKitchen(kitchens, sp.b) : null;
@@ -36,6 +37,7 @@ export default async function KitchenSettingsPage({ searchParams }: PageProps<"/
   const digits = minorUnitDigits(toCurrencyCode(settings.currency));
   return (
     <AccountShell title={t("title")} eyebrow={settings.name}>
+      {sp.opened ? <p role="status" className="mb-6 rounded-2xl bg-success p-4 text-sm font-semibold text-success-foreground">{td("openedKitchen")}</p> : null}
       <KitchenPicker kitchens={kitchens} current={kitchen.id} basePath="/app/kitchen" />
       <KitchenStatusBanner status={settings.status} slug={settings.slug}>
         {settings.status === "draft" && settings.isOwner ? <SubmitForReview businessId={settings.id} /> : null}

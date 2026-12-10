@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { HeroSection } from "@/components/marketing/hero-section";
+import { IntroCurtain } from "@/components/marketing/intro-curtain";
 import { DishMarqueeSection } from "@/components/marketing/dish-marquee-section";
 import { StorySection } from "@/components/marketing/story-section";
 import { CollectionsSection } from "@/components/marketing/collections-section";
@@ -32,6 +33,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <IntroCurtain tagline={t("hero.eyebrow")} />
       <HeroSection />
       <DishMarqueeSection />
       <StorySection eyebrow={t("story.eyebrow")} title={t("story.title")} chapters={chapters} />

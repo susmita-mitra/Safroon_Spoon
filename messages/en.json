@@ -72,7 +72,9 @@
       "subtitle": "Discover authentic meals cooked in real home kitchens — Bengali bhuna to Levantine mezze — ordered ahead, picked up warm, or catered for the people you love.",
       "ctaDiscover": "Discover food",
       "ctaChef": "Become a chef",
-      "scrollHint": "Scroll to explore"
+      "scrollHint": "Scroll to explore",
+      "cities": "Dhaka · London · Toronto",
+      "chapter": "01 — A taste of home"
     },
     "story": {
       "eyebrow": "How a meal finds you",
@@ -1122,6 +1124,16 @@
         "photoSize": "The photo is larger than 5 MB.",
         "photoUpload": "The photo couldn't be uploaded. Please try again."
       }
-    }
+    },
+    "openKitchen": {
+      "title": "Open your own kitchen",
+      "body": "Cook and sell from home: create your kitchen, add your menu and hours, then submit it for review.",
+      "name": "Kitchen name",
+      "city": "City or area",
+      "submit": "Open my kitchen",
+      "note": "Your kitchen starts as a draft — nobody sees it until it's reviewed and live.",
+      "cta": "Open your own kitchen"
+    },
+    "openedKitchen": "Your kitchen is created as a draft. Fill in the details, add your hours and menu, then submit it for review."
   }
 }

@@ -4,6 +4,27 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Premium motion — new hero, intro, hover effects; "Open your own kitchen" (2026-12-10, local)
+Owner request: premium, attractive animation and hover effects everywhere; hero animation in the spirit of a
+reference site (studied from screenshots only — layout ideas, no copied assets or code).
+- **Intro curtain** (homepage): the Bengali wordmark rises out of a mask on deep emerald, then the curtain lifts
+  (~1.3 s). Pure CSS, aria-hidden, never catches clicks, hidden under reduced motion.
+- **New hero** (`HeroStage`): saffron-gold stage with editorial grid lines and corner labels; the headline is split
+  across the stage and rises word by word; a real top-down plate photo spins in and keeps turning slowly; orbit rings
+  draw with travelling dots; "খেতে ভালোবাসি!" wipes in; the three.js spices float over the stage; pointer depth
+  parallax on desktop; on scroll the hero pins briefly while an emerald circle grows out of the plate and the
+  headline lines part. The header is a solid emerald bar above it until you scroll. Reduced motion: static.
+- **Hover effects**: buttons get a light sweep, a small lift and a trailing-icon nudge; cards tilt toward the pointer
+  in 3D with a soft spotlight (mouse only, off under reduced motion, same markup on server and client); header nav
+  links get a centre-out underline.
+- **Open your own kitchen**: signed-in customers can open a draft kitchen from /app (reuses the idempotent
+  `complete_onboarding`); kitchen-only pages now offer this instead of a dead end.
+- Fixed during testing: SplitText put `aria-label` on plain spans in the hero (axe: aria-prohibited-attr) — the hero
+  split now uses `aria: "none"` because the `<h1>` itself carries the text.
+- Verified: verify ✔ (294) · build ✔ · E2E full run 213 passed / 10 skipped / 2 failed (that axe finding) → after
+  the fix, a11y + public specs 107 passed / 0 failed without retries · screenshots (intro, hero, scroll reveal, mobile)
+  reviewed.
+
 ### Phase 3 · Milestone 2 — menu editor (2026-12-10, local)
 - **Migration `20261210000015_menu_editor.sql`** (not applied live): `menu_items.photo_path`; audited, membership-checked
   functions `save_menu_category` / `delete_menu_category`, `save_menu_item` (fields, 1–10 variants with ids kept on

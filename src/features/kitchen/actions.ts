@@ -1,6 +1,7 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getSession } from "@/lib/auth/session";
 import { can, type Permission } from "@/lib/auth/roles";
@@ -146,4 +147,38 @@ export async function submitForReviewAction(_prev: KitchenFormState, fd: FormDat
   const businessId = id.safeParse(fd.get("businessId"));
   if (!businessId.success) return { error: "not_found" };
   return call("business.manage_own", "submit_kitchen_for_review", { p_business_id: businessId.data });
+}
+
+const openKitchenSchema = z.object({
+  name: z.string().trim().min(2, "nameShort").max(100, "tooLong"),
+  city: z.string().trim().max(80, "tooLong"),
+});
+
+/**
+ * An existing customer opens their own kitchen (draft). Reuses complete_onboarding,
+ * which is idempotent: it adds the home_chef role and creates one kitchen per owner.
+ */
+export async function openKitchenAction(_prev: KitchenFormState, fd: FormData): Promise<KitchenFormState> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return { error: "notConfigured" };
+  const session = await getSession();
+  if (!session?.profile) return { error: "signInRequired" };
+  const parsed = openKitchenSchema.safeParse({ name: fd.get("name") ?? "", city: fd.get("city") ?? "" });
+  if (!parsed.success) {
+    const fieldErrors: Record<string, string> = {};
+    for (const i of parsed.error.issues) fieldErrors[String(i.path[0])] ??= i.message;
+    return { error: "invalid", fieldErrors };
+  }
+  const { data, error } = await supabase.rpc("complete_onboarding", {
+    p_role: "home_chef",
+    p_display_name: session.profile.displayName,
+    p_business_name: parsed.data.name,
+    p_city: parsed.data.city || null,
+    p_country_code: session.profile.countryCode,
+  });
+  if (error || !(data as { ok?: boolean } | null)?.ok) {
+    if (error) console.error(`[kitchen] open kitchen failed: ${error.code ?? "?"} ${error.message}`);
+    return { error: "generic" };
+  }
+  redirect("/app/kitchen?opened=1");
 }

@@ -10,6 +10,7 @@ import { can } from "@/lib/auth/roles";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { listMyKitchens } from "@/server/kitchens/queries";
 import { KitchenOverview } from "@/features/kitchen/components/kitchen-overview";
+import { OpenKitchenForm } from "@/features/kitchen/components/open-kitchen-form";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("pages");
@@ -83,7 +84,7 @@ export default async function AppEntryPage() {
         </ul>
       </section>
 
-      {kitchens.length && can(session.roles, "orders.fulfil_own") ? <KitchenOverview kitchens={kitchens} userId={session.userId} /> : null}
+      {kitchens.length && can(session.roles, "orders.fulfil_own") ? <KitchenOverview kitchens={kitchens} userId={session.userId} /> : <OpenKitchenForm />}
 
       {businesses.length || !kitchens.length ? (
       <section aria-labelledby="biz-h" className="mt-10">
