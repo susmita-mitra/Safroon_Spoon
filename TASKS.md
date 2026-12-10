@@ -2,7 +2,7 @@
 
 Status: `[x]` done & verified · `[~]` in progress / partial · `[ ]` not started · `[!]` blocked (reason given)
 Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
-**Current gate:** Phase 3 · Milestone 2 (menu editor) + Emerald & Gold luxe pass — built and verified **locally** (2026-12-10). Migration `0015` is **not applied live** yet. Next: Phase 3 · Milestone 3 (catering) — the owner asked to start it (2026-12-10).
+**Current gate:** Phase 3 · Milestone 2 (menu editor) + Emerald & Gold luxe pass — built and verified **locally** (2026-12-10). Migration `0015` is **not applied live** yet. **Phase 3 · Milestone 3 (catering) in progress:** database layer done locally (migration `0016`, 15 DB tests; owner decisions: any kitchen opts in, simulated deposit % per quote, packages now). Next: kitchen dashboard pages (/app/catering), customer request + quote acceptance pages, public /catering.
 
 ---
 
