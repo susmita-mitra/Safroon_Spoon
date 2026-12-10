@@ -34,7 +34,8 @@ const GROUPS = [
 export async function SiteFooter() {
   const t = await getTranslations();
   return (
-    <footer className="bg-surface-inverse text-surface-inverse-foreground">
+    <footer className="grain relative bg-surface-inverse text-surface-inverse-foreground">
+      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent" />
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.4fr_2fr] lg:px-8">
         <div className="space-y-5">
           <Wordmark tone="inverse" showBengali />

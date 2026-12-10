@@ -22,7 +22,7 @@ export async function KitchenCard({
   const initials = kitchen.name.split(/\s+/).filter((w) => /^[A-Za-z]/.test(w)).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
   return (
     <InteractiveCard>
-      <article className="relative flex h-full flex-col rounded-3xl bg-card p-6 shadow-soft ring-1 ring-border transition-shadow hover:shadow-lift">
+      <article className="relative flex h-full flex-col rounded-3xl bg-card p-6 shadow-soft ring-1 ring-border transition-[box-shadow,--tw-ring-color] duration-300 hover:shadow-lift hover:ring-gold/70">
         <div className="flex items-start justify-between gap-3">
           <div className="relative size-16 shrink-0">
             <PlateArt seed={kitchen.slug} palette={p} className="size-16" />

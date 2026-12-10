@@ -4,6 +4,21 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Emerald & Gold luxe — premium pass on the remaining pages (2026-12-10, local)
+Owner choice: "Emerald & Gold luxe".
+- **Tokens**: `ink` (#0b1410), `gold` (#c9a45c), `gold-soft` (#e5cf9f); utilities `grain` (fine film-grain
+  overlay) and `text-gold-foil`. New pairs added to the contrast tests.
+- **`PageHero`**: dark ink hero with a real photo behind a scrim, a gold eyebrow, a gold rule that draws in (GSAP),
+  and a word-by-word headline. Used on /discover, /chefs and every "being built" page (about, pricing, contact…).
+- **Kitchen page**: dark, photo-backed header with gold accents. **Dish page**: ink breadcrumb band with a gold
+  hairline; gold-framed photo with a deep shadow. **Cards**: gold ring on hover. **Footer**: grain + gold hairline.
+- **Header**: light text over every dark hero, with a soft ink scrim behind it (not only on the homepage); cart,
+  checkout and design-system keep the light header.
+- Fixed during testing: header nav was dark-on-dark on the new dark heroes; /chefs search inputs inherited cream
+  text; axe contrast on the dish page (transparent header) — solved by the ink scrim.
+- Verified: verify ✔ (300) · build ✔ · E2E full run 213 passed / 10 skipped / 2 failed (that axe finding) → after the
+  fix, a11y + public + marketplace specs 152 passed / 10 skipped / 0 failed · screenshots reviewed.
+
 ### Premium motion — new hero, intro, hover effects; "Open your own kitchen" (2026-12-10, local)
 Owner request: premium, attractive animation and hover effects everywhere; hero animation in the spirit of a
 reference site (studied from screenshots only — layout ideas, no copied assets or code).

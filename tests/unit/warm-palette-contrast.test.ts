@@ -37,6 +37,13 @@ describe("warm palette contrast", () => {
     ["night on saffron (button)", NIGHT, "#f5b23d", 4.5],
     ["gradient start on night (large text)", "#f7c548", NIGHT, 3],
     ["gradient end on night (large text)", "#e4572e", NIGHT, 3],
+    // Emerald & Gold luxe (2026-12-10)
+    ["cream on ink", "#fdf6e8", "#0b1410", 4.5],
+    ["cream-muted on ink", "#e6d9bf", "#0b1410", 4.5],
+    ["gold on ink", "#c9a45c", "#0b1410", 4.5],
+    ["gold on night", "#c9a45c", NIGHT, 4.5],
+    ["gold-soft on ink", "#e5cf9f", "#0b1410", 4.5],
+    ["gold foil darkest stop on ink (large text)", "#b88f45", "#0b1410", 3],
   ])("%s ≥ %s", (_name, fg, bg, min) => {
     expect(ratio(fg as string, bg as string)).toBeGreaterThanOrEqual(min as number);
   });

@@ -28,6 +28,9 @@ export interface HeaderUser {
   cartCount: number;
 }
 
+/** Marketing routes whose first section is light (cream), so the header stays dark-on-light. */
+const LIGHT_TOP_ROUTES = ["/cart", "/checkout", "/design-system"] as const;
+
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
@@ -40,8 +43,12 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
   const [open, setOpen] = useState(false);
 
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
-  // Homepage, top of page: a solid emerald bar above the gold hero, with light text.
-  const inverse = pathname === "/" && !scrolled;
+  // Every marketing page except these opens on a dark (ink / emerald) hero, so at the top
+  // of the page the header uses light text. The homepage gets a solid emerald bar above its
+  // gold stage; the other pages keep the bar transparent over their dark photo hero.
+  const lightTop = LIGHT_TOP_ROUTES.some((r) => pathname === r || pathname.startsWith(`${r}/`));
+  const inverse = !lightTop && !scrolled;
+  const solidInverse = pathname === "/";
 
   return (
     <header
@@ -50,7 +57,10 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
       className={cn(
         "fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,backdrop-filter] duration-300 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-4 motion-safe:duration-500",
         inverse
-          ? "bg-night"
+          ? solidInverse
+            ? "bg-night"
+            : // A soft ink scrim keeps the light nav legible over any hero photo.
+              "bg-gradient-to-b from-ink/85 via-ink/50 to-transparent"
           : scrolled
             ? "bg-background/85 shadow-soft backdrop-blur-md supports-[backdrop-filter]:bg-background/70"
             : "bg-transparent",

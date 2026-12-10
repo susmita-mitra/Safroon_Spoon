@@ -89,14 +89,15 @@ export default async function DishPage({ params }: PageProps<"/food/[slug]">) {
 
   return (
     <>
-      <div className="bg-secondary pt-24 lg:pt-28">
+      <div className="grain relative bg-ink pt-24 lg:pt-28">
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
         <Container>
           <nav aria-label={t("dish.breadcrumb")} className="py-4 text-sm">
-            <ol className="flex flex-wrap items-center gap-1 text-muted-foreground">
+            <ol className="relative flex flex-wrap items-center gap-1 text-cream-muted">
               <li>
                 <Link
                   href="/discover"
-                  className="hover:text-foreground hover:underline"
+                  className="hover:text-cream hover:underline"
                 >
                   {t("discover.eyebrow")}
                 </Link>
@@ -107,7 +108,7 @@ export default async function DishPage({ params }: PageProps<"/food/[slug]">) {
               <li>
                 <Link
                   href={`/chefs/${dish.kitchen.slug}`}
-                  className="hover:text-foreground hover:underline"
+                  className="hover:text-cream hover:underline"
                 >
                   {dish.kitchen.name}
                 </Link>
@@ -115,7 +116,7 @@ export default async function DishPage({ params }: PageProps<"/food/[slug]">) {
               <li aria-hidden>
                 <ChevronRight className="size-3.5" />
               </li>
-              <li aria-current="page" className="font-medium text-foreground">
+              <li aria-current="page" className="font-medium text-gold-soft">
                 {name}
               </li>
             </ol>
@@ -132,7 +133,7 @@ export default async function DishPage({ params }: PageProps<"/food/[slug]">) {
               photo={photo ?? (ownPhoto ? { src: ownPhoto } : null)}
               priority
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="aspect-square rounded-[2rem] shadow-soft ring-1 ring-border"
+              className="aspect-square rounded-[2rem] shadow-[0_30px_70px_-25px_rgb(11_20_16/0.55)] ring-1 ring-gold/50"
             />
           </MediaReveal>
           <figcaption className="mt-2 text-center text-xs text-muted-foreground">

@@ -3,10 +3,10 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowRight, SearchX } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Container, Eyebrow } from "@/components/layout/container";
+import { Container } from "@/components/layout/container";
+import { PageHero } from "@/components/layout/page-hero";
+import { SITE_PHOTOS } from "@/content/site-photos";
 import { RevealGrid } from "@/components/motion/reveal-grid";
-import { SplitHeadline } from "@/components/motion/split-headline";
-import { SpiceField } from "@/components/three/spice-field";
 import { DEFAULT_REGION } from "@/config/regions";
 import { INTL_LOCALE, isLocale } from "@/i18n/config";
 import { ActiveFilters } from "@/features/marketplace/components/active-filters";
@@ -86,20 +86,14 @@ export default async function DiscoverPage({ searchParams }: PageProps<"/discove
 
   return (
     <>
-      <section className="relative overflow-hidden bg-secondary pt-28 pb-12 lg:pt-36">
-        <SpiceField className="opacity-60" />
-        <Container className="relative">
-          <Eyebrow>{t("discover.eyebrow")}</Eyebrow>
-          <SplitHeadline as="h1" onScroll={false} className="mt-3 font-display text-display-lg text-primary">{t("discover.title")}</SplitHeadline>
-          <p className="mt-3 max-w-2xl text-lg text-foreground/75">{t("discover.subtitle")}</p>
+      <PageHero eyebrow={t("discover.eyebrow")} title={t("discover.title")} subtitle={t("discover.subtitle")} photo={SITE_PHOTOS["hero-b"].src}>
           <div className="mt-8 max-w-2xl">
             <SearchForm filters={filters} />
           </div>
-          <p className="mt-4 text-sm text-muted-foreground">
+          <p className="mt-4 text-sm text-cream-muted">
             {t("discover.stats", { dishes: facets.dishCount, kitchens: facets.kitchenCount })}
           </p>
-        </Container>
-      </section>
+      </PageHero>
 
       {landing ? (
         <Container className="space-y-16 py-14">

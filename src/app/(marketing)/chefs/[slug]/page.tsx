@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Container, Eyebrow } from "@/components/layout/container";
 import { RevealGrid } from "@/components/motion/reveal-grid";
 import { SplitHeadline } from "@/components/motion/split-headline";
+import { GoldRule } from "@/components/motion/gold-rule";
 import { SpiceField } from "@/components/three/spice-field";
 import { PlateArt } from "@/components/marketing/plate-art";
 import { PhotoBanner } from "@/components/marketing/photo-banner";
@@ -58,14 +59,15 @@ export default async function KitchenPage({ params }: PageProps<"/chefs/[slug]">
 
   return (
     <>
-      <section className="relative overflow-hidden bg-secondary pt-28 pb-12 lg:pt-36">
+      <section className="grain relative isolate overflow-hidden bg-ink pt-28 pb-14 text-cream lg:pt-36">
+        <div aria-hidden className="absolute inset-x-0 bottom-0 z-10 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
         {banner ? (
           <>
             <PhotoBanner src={banner.src} />
             {/* Scrim: the text side stays an almost-solid surface (AA contrast for the heading and body text). */}
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-secondary from-45% via-secondary/90 to-secondary/40 lg:bg-gradient-to-r lg:from-secondary lg:from-30% lg:via-secondary/85 lg:to-secondary/0" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink from-45% via-ink/90 to-ink/45 lg:bg-gradient-to-r lg:from-ink lg:from-30% lg:via-ink/85 lg:to-ink/10" />
             {/* Keeps the transparent site header (nav, language switch) readable over the photo. */}
-            <div aria-hidden className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-secondary via-secondary/80 to-transparent" />
+            <div aria-hidden className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-ink via-ink/70 to-transparent" />
           </>
         ) : (
           <>
@@ -78,10 +80,11 @@ export default async function KitchenPage({ params }: PageProps<"/chefs/[slug]">
           </>
         )}
         <Container className="relative">
-          <Eyebrow>{t("chefs.eyebrow")}</Eyebrow>
-          <SplitHeadline as="h1" onScroll={false} className="mt-3 max-w-3xl font-display text-display-lg text-primary">{kitchen.name}</SplitHeadline>
-          {kitchen.tagline ? <p className="mt-3 max-w-2xl text-lg text-foreground/80">{kitchen.tagline}</p> : null}
-          <ul className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-foreground/80">
+          <Eyebrow className="text-gold">{t("chefs.eyebrow")}</Eyebrow>
+          <GoldRule className="mt-4" />
+          <SplitHeadline as="h1" onScroll={false} className="mt-4 max-w-3xl font-display text-display-lg text-cream">{kitchen.name}</SplitHeadline>
+          {kitchen.tagline ? <p className="mt-3 max-w-2xl text-lg text-cream-muted">{kitchen.tagline}</p> : null}
+          <ul className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-cream-muted">
             <li className="inline-flex items-center gap-1.5"><MapPin aria-hidden className="size-4" />{kitchen.city ?? kitchen.countryCode}</li>
             {kitchen.offersPickup ? <li className="inline-flex items-center gap-1.5"><ShoppingBag aria-hidden className="size-4" />{t("kitchen.pickup")}</li> : null}
             {kitchen.offersDelivery ? <li className="inline-flex items-center gap-1.5"><Bike aria-hidden className="size-4" />{t("kitchen.delivery")}</li> : null}
@@ -89,12 +92,12 @@ export default async function KitchenPage({ params }: PageProps<"/chefs/[slug]">
           </ul>
           <ul className="mt-4 flex flex-wrap gap-2" aria-label={t("kitchen.cuisines")}>
             {kitchen.cuisineTags.map((c) => (
-              <li key={c} className="rounded-full bg-card px-3 py-1 text-sm font-semibold ring-1 ring-border">{cuisineNames[c] ?? c}</li>
+              <li key={c} className="rounded-full border border-gold/50 px-3 py-1 text-sm font-semibold text-gold-soft">{cuisineNames[c] ?? c}</li>
             ))}
           </ul>
           {reviews && reviews.count > 0 && reviews.average !== null ? (
-            <p className="mt-4 flex items-center gap-2 font-semibold text-foreground">
-              <span aria-hidden className="text-brand">★</span>
+            <p className="mt-4 flex items-center gap-2 font-semibold text-cream">
+              <span aria-hidden className="text-gold">★</span>
               {tr("summary", { average: new Intl.NumberFormat(intl, { maximumFractionDigits: 1 }).format(reviews.average), count: reviews.count })}
             </p>
           ) : null}
@@ -102,17 +105,17 @@ export default async function KitchenPage({ params }: PageProps<"/chefs/[slug]">
             <SaveButton kind="kitchen" slug={kitchen.slug} name={kitchen.name} />
           </div>
           {kitchen.isSample ? (
-            <p className="mt-6 inline-flex items-center gap-2 rounded-xl border border-dashed border-primary/30 bg-card/80 px-4 py-2 text-sm text-foreground/80">
+            <p className="mt-6 inline-flex items-center gap-2 rounded-xl border border-dashed border-gold/40 px-4 py-2 text-sm text-cream-muted">
               <Info aria-hidden className="size-4 shrink-0" /> {t("kitchen.sampleNotice")}
             </p>
           ) : null}
           {banner ? (
-            <p className="mt-6 text-xs text-muted-foreground">
+            <p className="mt-6 text-xs text-cream-muted">
               {t.rich("kitchen.photoCredit", {
                 name: banner.photographer,
                 source: banner.source,
-                author: (chunks) => <a href={banner.photographerUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">{chunks}</a>,
-                site: (chunks) => <a href={banner.photoUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">{chunks}</a>,
+                author: (chunks) => <a href={banner.photographerUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-cream">{chunks}</a>,
+                site: (chunks) => <a href={banner.photoUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-cream">{chunks}</a>,
               })}
             </p>
           ) : null}

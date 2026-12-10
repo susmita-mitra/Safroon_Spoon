@@ -4,10 +4,10 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Search } from "lucide-react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
-import { Container, Eyebrow } from "@/components/layout/container";
+import { Container } from "@/components/layout/container";
+import { PageHero } from "@/components/layout/page-hero";
+import { SITE_PHOTOS } from "@/content/site-photos";
 import { RevealGrid } from "@/components/motion/reveal-grid";
-import { SplitHeadline } from "@/components/motion/split-headline";
-import { SpiceField } from "@/components/three/spice-field";
 import { KitchenCard } from "@/features/marketplace/components/kitchen-card";
 import { localized } from "@/features/marketplace/format";
 import { getFacets, listKitchens } from "@/server/catalog/queries";
@@ -47,12 +47,7 @@ export default async function ChefsPage({ searchParams }: PageProps<"/chefs">) {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-secondary pt-28 pb-12 lg:pt-36">
-        <SpiceField className="opacity-60" />
-        <Container className="relative">
-          <Eyebrow>{t("chefs.eyebrow")}</Eyebrow>
-          <SplitHeadline as="h1" onScroll={false} className="mt-3 font-display text-display-lg text-primary">{t("chefs.title")}</SplitHeadline>
-          <p className="mt-3 max-w-2xl text-lg text-foreground/75">{t("chefs.subtitle")}</p>
+      <PageHero eyebrow={t("chefs.eyebrow")} title={t("chefs.title")} subtitle={t("chefs.subtitle")} photo={SITE_PHOTOS["story-cook"].src}>
           <Form action="/chefs" role="search" className="mt-8 flex max-w-3xl flex-wrap gap-2">
             <label htmlFor="chefs-q" className="sr-only">{t("chefs.searchLabel")}</label>
             <div className="relative min-w-60 flex-1">
@@ -64,7 +59,7 @@ export default async function ChefsPage({ searchParams }: PageProps<"/chefs">) {
                 defaultValue={q ?? ""}
                 maxLength={100}
                 placeholder={t("chefs.searchPlaceholder")}
-                className="h-12 w-full rounded-full border border-input bg-card pr-4 pl-12 text-base shadow-soft focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                className="h-12 w-full rounded-full border border-input bg-card pr-4 pl-12 text-base text-foreground shadow-soft placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
               />
             </div>
             <label htmlFor="chefs-cuisine" className="sr-only">{t("filters.cuisine")}</label>
@@ -72,7 +67,7 @@ export default async function ChefsPage({ searchParams }: PageProps<"/chefs">) {
               id="chefs-cuisine"
               name="cuisine"
               defaultValue={cuisine ?? ""}
-              className="h-12 rounded-full border border-input bg-card px-4 text-base focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="h-12 rounded-full border border-input bg-card px-4 text-base text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               <option value="">{t("chefs.allCuisines")}</option>
               {facets.cuisines.map((c) => (
@@ -83,8 +78,7 @@ export default async function ChefsPage({ searchParams }: PageProps<"/chefs">) {
               {t("discover.searchButton")}
             </Button>
           </Form>
-        </Container>
-      </section>
+      </PageHero>
 
       <Container className="py-14">
         <h2 className="font-display text-display-sm text-primary" aria-live="polite">

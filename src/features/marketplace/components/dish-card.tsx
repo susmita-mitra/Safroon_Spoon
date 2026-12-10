@@ -33,7 +33,7 @@ export async function DishCard({
 
   return (
     <InteractiveCard>
-      <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-card shadow-soft ring-1 ring-border transition-shadow hover:shadow-lift">
+      <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-card shadow-soft ring-1 ring-border transition-[box-shadow,--tw-ring-color] duration-300 hover:shadow-lift hover:ring-gold/70">
         <DishVisual slug={dish.slug} palette={palette} photo={samplePhotoFor(dish.slug, dish.isSample) ?? (dish.photoPath ? { src: menuPhotoUrl(dish.photoPath)! } : null)} className="aspect-[4/3]" />
         {dish.isSample ? (
           <Badge variant="outline" className="absolute top-3 left-3 border-dashed bg-card/90 backdrop-blur">
