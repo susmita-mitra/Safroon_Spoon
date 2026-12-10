@@ -2,7 +2,7 @@
 
 Status: `[x]` done & verified · `[~]` in progress / partial · `[ ]` not started · `[!]` blocked (reason given)
 Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
-**Current gate:** Phase 3 · Milestone 1 (kitchen dashboard) — built and verified **locally** (2026-12-09). Migrations `0012` + `0013` are live (owner-applied, read-only check 2026-12-09); `0014` live too (read-only check 2026-12-10). Next: Phase 3 · Milestone 2 (menu editor) when the owner says so.
+**Current gate:** Phase 3 · Milestone 2 (menu editor) — built and verified **locally** (2026-12-10). Migration `0015` is **not applied live** yet. Next: Phase 3 · Milestone 3 (catering) when the owner says so.
 
 ---
 
@@ -198,11 +198,11 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 
 ## Phase 3 — Business operations (§6, §8, §10, §11, §12)
 Milestones (planned 2026-12-09): **M1** dashboard shell + kitchen profile/operations + hours/closures ✔ (local) ·
-**M2** menu editor + photo uploads · **M3** catering · **M4** pricing calculator + compliance · **M5** delivery
+**M2** menu editor + photo uploads ✔ (local) · **M3** catering · **M4** pricing calculator + compliance · **M5** delivery
 simulation, CRM/messages, ledger & simulated payouts.
 - [x] /app shell with role-aware nav (§21) + permission-denied states (M1; only built modules listed)
 - [~] Chef dashboard: overview ✔, orders (accept/reject/progress) ✔, business profile ✔ · profile/cover images (M2 uploads)
-- [ ] Menu CRUD: categories, items, variants, ingredients, allergens, dietary tags, portions, costs, scheduled publication, seasonal menus
+- [~] Menu CRUD: categories, items, variants, ingredients, allergens, dietary tags, portions, preorder rules, stock, photos ✔ (M2) · costs (M4 pricing), scheduled publication, seasonal menus — not built
 - [~] Availability (hours ✔, closures ✔), temporary closure ✔, daily order limits ✔ (M1) · prep capacity per day, stock, low-stock alerts (M2)
 - [ ] Caterer dashboard: packages, inquiries, itemised quotes (per-person, extras), revisions, negotiation thread, accept/reject, bookings, deposits/balances (simulated), schedules, fulfilment
 - [ ] Catering lifecycle Inquiry→Review→Quote Sent→Negotiation→Accepted→Confirmed→In Preparation→Completed (quote ≠ booking until customer accepts)

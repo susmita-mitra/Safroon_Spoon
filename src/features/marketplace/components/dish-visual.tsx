@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { PlateArt } from "@/components/marketing/plate-art";
 import { cn } from "@/lib/utils";
-import type { DishPhoto } from "@/content/dish-photos";
 
 const FALLBACK: readonly [string, string, string] = ["#c45e39", "#ebb353", "#3f7a4a"];
 
@@ -20,7 +19,8 @@ export function DishVisual({
 }: {
   slug: string;
   palette?: string[] | null;
-  photo?: DishPhoto | null;
+  /** A verified stock photo (sample kitchens) or the kitchen's own upload. */
+  photo?: { src: string } | null;
   sizes?: string;
   priority?: boolean;
   className?: string;

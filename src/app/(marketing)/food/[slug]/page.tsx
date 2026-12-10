@@ -17,6 +17,7 @@ import { RevealGrid } from "@/components/motion/reveal-grid";
 import { SplitHeadline } from "@/components/motion/split-headline";
 import { DishVisual } from "@/features/marketplace/components/dish-visual";
 import { samplePhotoFor } from "@/content/dish-photos";
+import { menuPhotoUrl } from "@/lib/storage";
 import {
   formatClock,
   formatDuration,
@@ -74,6 +75,7 @@ export default async function DishPage({ params }: PageProps<"/food/[slug]">) {
     (c) => c.key === dish.cuisine?.key,
   )?.palette;
   const photo = samplePhotoFor(dish.slug, dish.kitchen.isSample);
+  const ownPhoto = !photo && dish.photoPath ? menuPhotoUrl(dish.photoPath) : null;
   const tag = (f: { nameEn: string; nameBn: string }) =>
     localized(locale, f.nameEn, f.nameBn);
   const leadMinutes = dish.preorder
@@ -127,7 +129,7 @@ export default async function DishPage({ params }: PageProps<"/food/[slug]">) {
             <DishVisual
               slug={dish.slug}
               palette={palette}
-              photo={photo}
+              photo={photo ?? (ownPhoto ? { src: ownPhoto } : null)}
               priority
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="aspect-square rounded-[2rem] shadow-soft ring-1 ring-border"
@@ -164,7 +166,9 @@ export default async function DishPage({ params }: PageProps<"/food/[slug]">) {
                     ),
                   },
                 )
-              : t("dish.illustration")}
+              : ownPhoto
+                ? t("dish.kitchenPhoto")
+                : t("dish.illustration")}
           </figcaption>
         </figure>
 

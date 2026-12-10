@@ -4,6 +4,27 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Phase 3 · Milestone 2 — menu editor (2026-12-10, local)
+- **Migration `20261210000015_menu_editor.sql`** (not applied live): `menu_items.photo_path`; audited, membership-checked
+  functions `save_menu_category` / `delete_menu_category`, `save_menu_item` (fields, 1–10 variants with ids kept on
+  edit and never re-parented, allergens, dietary tags, per-kitchen ingredients, preorder rule), `set_menu_item_published`
+  (needs an available variant), `delete_menu_item` (soft; also clears carts), `set_menu_item_stock`,
+  `set_menu_item_photo` (path must be inside the kitchen's own folder), `menu_editor_item` (members' full read incl.
+  private `max_per_day` and stock). `search_dishes` now also returns `photo_path` (drop + recreate, otherwise
+  identical). Storage bucket `menu-photos` (public read, 5 MB, JPEG/PNG/WebP) with member-only upload/delete policies
+  — created only where the `storage` schema exists (hosted project), so not covered by the PGlite tests.
+- **UI**: /app/menu (dishes grouped by category, publish/unpublish, quick stock, category manager), /app/menu/new and
+  /app/menu/[id] (full dish form with sizes and prices in major units → integer minor units, allergens, dietary tags,
+  ingredients, preorder rules; photo upload with byte-level type check and 5 MB limit; remove with confirmation).
+  "Menu" added to the dashboard sidebar.
+- Kitchen-uploaded photos now show on dish cards and dish pages ("Photo from the kitchen"); sample kitchens keep their
+  credited stock photos. The dish-page photo read is fail-soft until 0015 is live.
+- Server Action body limit raised to 6 MB (`experimental.serverActions.bodySizeLimit`) for photo uploads.
+- Tests: 8 menu DB tests (tenancy, validation, variant ids, publish, stock, photo path, read-only tables),
+  `menu-helpers` unit tests (image byte sniffing, minor→major formatting), signed-out E2E for the new pages.
+- Verified: verify ✔ (294 tests) · build ✔ · E2E 215 passed / 10 skipped / 0 failed.
+- **Not verified:** a signed-in browser run of the editor and a real photo upload to Storage (needs 0015 live).
+
 ### Landing — "Rich & warm" colours + reveal accessibility fix (2026-12-09, local)
 Owner choice (2026-12-09): "Rich & warm" palette.
 - New tokens `night`, `night-2`, `cream`, `cream-muted`, `saffron`, `turmeric`, `chilli` and a `text-gradient-warm`

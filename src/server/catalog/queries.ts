@@ -41,6 +41,8 @@ export interface DishSummary {
   dietary: string[];
   allergens: string[];
   availability: Availability;
+  /** Kitchen-uploaded photo (path in the menu-photos bucket), if any. */
+  photoPath: string | null;
 }
 
 export interface SearchResult {
@@ -77,6 +79,7 @@ function toDish(r: RpcRow): DishSummary {
     dietary: (r.dietary as string[]) ?? [],
     allergens: (r.allergens as string[]) ?? [],
     availability: toAvailability(r.availability),
+    photoPath: (r.photo_path as string | null) ?? null,
   };
 }
 
@@ -296,6 +299,7 @@ export interface DishDetail {
   preorder: { leadMinutes: number; cutoffTime: string | null; cutoffDaysBefore: number; allowedWeekdays: number[] | null } | null;
   kitchen: { slug: string; name: string; city: string | null; timeZone: string; isSample: boolean; defaultLeadMinutes: number; temporarilyClosed: boolean };
   availability: Availability;
+  photoPath: string | null;
 }
 
 export const getDish = cache(async (slug: string): Promise<DishDetail | null | undefined> => {
@@ -321,7 +325,7 @@ export const getDish = cache(async (slug: string): Promise<DishDetail | null | u
   if (error) throw new Error(`dish lookup failed: ${error.message}`);
   if (!d) return null;
 
-  const [{ data: b }, { data: chef }, avail] = await Promise.all([
+  const [{ data: b }, { data: chef }, avail, photo] = await Promise.all([
     supabase
       .from("businesses")
       .select("slug, name, city, time_zone, is_demo, temporarily_closed, status, deleted_at")
@@ -329,6 +333,8 @@ export const getDish = cache(async (slug: string): Promise<DishDetail | null | u
       .maybeSingle(),
     supabase.from("chef_businesses").select("default_lead_time_minutes").eq("business_id", d.business_id).maybeSingle(),
     supabase.rpc("item_availability", { p_item_id: d.id }),
+    // Separate and fail-soft: photo_path arrives with migration 0015.
+    supabase.from("menu_items").select("photo_path").eq("id", d.id).maybeSingle(),
   ]);
   // Public page: the kitchen itself must be active (owners can see their drafts via RLS).
   if (!b || b.status !== "active" || b.deleted_at) return null;
@@ -388,6 +394,7 @@ export const getDish = cache(async (slug: string): Promise<DishDetail | null | u
       temporarilyClosed: b.temporarily_closed,
     },
     availability: toAvailability(avail.data),
+    photoPath: photo.error ? null : ((photo.data as { photo_path: string | null } | null)?.photo_path ?? null),
   };
 });
 

@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
  * which requires owner approval; those flows are covered by tests/db/customers.test.ts.
  */
 test.describe("account pages require sign-in", () => {
-  for (const path of ["/app/saved", "/app/addresses", "/app/addresses/new", "/cart", "/checkout", "/app/orders", "/app/kitchen/orders", "/app/kitchen", "/app/availability"]) {
+  for (const path of ["/app/saved", "/app/addresses", "/app/addresses/new", "/cart", "/checkout", "/app/orders", "/app/kitchen/orders", "/app/kitchen", "/app/availability", "/app/menu", "/app/menu/new"]) {
     test(`${path} redirects to login and comes back`, async ({ page }) => {
       await page.goto(path);
       await expect(page).toHaveURL(new RegExp(`/login\\?next=${encodeURIComponent(path)}$`));

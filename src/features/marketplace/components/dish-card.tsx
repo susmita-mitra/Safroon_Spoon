@@ -9,6 +9,7 @@ import { formatPrice, localized } from "../format";
 import { AvailabilityBadge } from "./availability-badge";
 import { DishVisual } from "./dish-visual";
 import { samplePhotoFor } from "@/content/dish-photos";
+import { menuPhotoUrl } from "@/lib/storage";
 import { SaveButton } from "@/features/customers/components/save-button";
 
 export async function DishCard({
@@ -33,7 +34,7 @@ export async function DishCard({
   return (
     <InteractiveCard>
       <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-card shadow-soft ring-1 ring-border transition-shadow hover:shadow-lift">
-        <DishVisual slug={dish.slug} palette={palette} photo={samplePhotoFor(dish.slug, dish.isSample)} className="aspect-[4/3]" />
+        <DishVisual slug={dish.slug} palette={palette} photo={samplePhotoFor(dish.slug, dish.isSample) ?? (dish.photoPath ? { src: menuPhotoUrl(dish.photoPath)! } : null)} className="aspect-[4/3]" />
         {dish.isSample ? (
           <Badge variant="outline" className="absolute top-3 left-3 border-dashed bg-card/90 backdrop-blur">
             {t("sample")}

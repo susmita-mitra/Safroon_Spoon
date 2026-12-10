@@ -15,6 +15,10 @@ import createNextIntlPlugin from "next-intl/plugin";
  */
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  experimental: {
+    // Menu photo uploads (Phase 3 M2) post a file to a Server Action: 5 MB file limit + form overhead.
+    serverActions: { bodySizeLimit: "6mb" },
+  },
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
