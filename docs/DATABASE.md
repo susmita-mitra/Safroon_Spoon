@@ -74,3 +74,16 @@ Orders (Milestone 4) must **snapshot** the chosen address onto the order rather 
 | `kitchen_rating(slug)` | Average (1 decimal) and count of visible reviews. |
 | `refund_requests` | One per order, within 48 h of completion (`request_refund`); `decide_refund` by a kitchen member records a refund payment row (simulated for online methods). Visible to the customer and the kitchen. |
 | `reorder(order_id)` | Replaces the caller's cart with the order's still-available variants at current prices. |
+
+## Event catering (0016 · Phase 3 Milestone 3) — live since 2026-12-10
+Owner decisions: any kitchen opts in (home chefs gain `catering.*` permissions); simulated deposit % per quote; packages.
+| Object | Purpose / rules |
+|---|---|
+| `catering_profiles` | Per-kitchen opt-in (`accepts_catering`, off by default), guest range, notice days, event types, note. Public when opted in and the kitchen is active. Written only by `save_catering_profile` (`business.manage_own`). |
+| `catering_packages` | Per-person sets (integer minor units, kitchen currency). Public when published; soft delete. `save_catering_package` / `set_catering_package_published` / `delete_catering_package` (`catering.packages.manage_own`). |
+| `catering_inquiries` | The request and its single lifecycle status: `inquiry → review → quote_sent ⇄ negotiation → accepted → confirmed → in_preparation → completed` (+ `declined`, `cancelled`). Customer + kitchen members only. `submit_catering_inquiry` checks opt-in, guest range, notice in the kitchen's time zone, ≤ 1 year ahead, package ownership, not your own kitchen, ≤ 10 open requests. |
+| `catering_quotes` / `catering_quote_items` | Versioned itemised quotes; one live (`sent`/`accepted`) per inquiry (partial unique index). `send_catering_quote` computes every line, subtotal, discount, total and deposit (half-up %) in SQL; CHECKs pin `line = qty × unit`, `total = subtotal − discount`, `deposit ≤ total`. |
+| `catering_messages` | Negotiation thread (customer / kitchen / system codes). A customer reply to a sent quote moves the status to `negotiation`. |
+| `catering_payments` | Deposit/balance rows: `simulated_online` (written by `accept_catering_quote`, `is_simulated` CHECK) or `cash` (recorded by the kitchen via `record_catering_payment`, capped at the balance). |
+| `catering_bookings` | Written only by `confirm_catering_booking` after the customer accepted — a quote is never a booking by itself. |
+| `advance_catering_booking` / `cancel_catering_inquiry` / `decline_catering_inquiry` / `mark_catering_inquiry_reviewing` / `post_catering_message` | Lifecycle moves; all audited (`catering.*` actions), denials return `{ok:false}`. |

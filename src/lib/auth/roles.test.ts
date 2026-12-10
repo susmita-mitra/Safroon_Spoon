@@ -14,9 +14,11 @@ describe("role permissions", () => {
     expect(can(["customer"], "admin.users.manage")).toBe(false);
   });
 
-  it("home chefs cannot manage catering quotes; caterers can", () => {
-    expect(can(["home_chef"], "catering.quotes.manage_own")).toBe(false);
+  it("any kitchen (home chef or caterer) may manage catering — opt-in per kitchen (owner decision 2026-12-10)", () => {
+    expect(can(["home_chef"], "catering.quotes.manage_own")).toBe(true);
     expect(can(["caterer"], "catering.quotes.manage_own")).toBe(true);
+    expect(can(["customer"], "catering.quotes.manage_own")).toBe(false);
+    expect(can(["customer"], "catering.request")).toBe(true);
   });
 
   it("platform admins cannot change settings or roles; super admins can", () => {

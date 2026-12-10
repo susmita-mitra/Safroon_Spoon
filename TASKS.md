@@ -2,7 +2,7 @@
 
 Status: `[x]` done & verified · `[~]` in progress / partial · `[ ]` not started · `[!]` blocked (reason given)
 Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
-**Current gate:** Phase 3 · Milestone 2 (menu editor) + Emerald & Gold luxe pass — built and verified **locally** (2026-12-10). Migration `0015` is **not applied live** yet. **Phase 3 · Milestone 3 (catering) in progress:** database layer done locally (migration `0016`, 15 DB tests; owner decisions: any kitchen opts in, simulated deposit % per quote, packages now). Next: kitchen dashboard pages (/app/catering), customer request + quote acceptance pages, public /catering.
+**Current gate:** Phase 3 · Milestone 3 (catering) built and verified locally (2026-12-10). Migrations `0015` and `0016` are **live** (0015 confirmed by the owner's apply attempt reporting `photo_path` already present; 0016 applied by the owner and confirmed by a read-only probe, 2026-12-10). Next: Phase 3 · Milestone 4 (pricing calculator + compliance) when the owner says so.
 
 ---
 
@@ -198,15 +198,15 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 
 ## Phase 3 — Business operations (§6, §8, §10, §11, §12)
 Milestones (planned 2026-12-09): **M1** dashboard shell + kitchen profile/operations + hours/closures ✔ (local) ·
-**M2** menu editor + photo uploads ✔ (local) · **M3** catering · **M4** pricing calculator + compliance · **M5** delivery
+**M2** menu editor + photo uploads ✔ (local) · **M3** catering ✔ · **M4** pricing calculator + compliance · **M5** delivery
 simulation, CRM/messages, ledger & simulated payouts.
 - [x] /app shell with role-aware nav (§21) + permission-denied states (M1; only built modules listed)
 - [~] Chef dashboard: overview ✔, orders (accept/reject/progress) ✔, business profile ✔ · profile/cover images (M2 uploads)
 - [~] Menu CRUD: categories, items, variants, ingredients, allergens, dietary tags, portions, preorder rules, stock, photos ✔ (M2) · costs (M4 pricing), scheduled publication, seasonal menus — not built
 - [~] Availability (hours ✔, closures ✔), temporary closure ✔, daily order limits ✔ (M1) · prep capacity per day, stock, low-stock alerts (M2)
-- [ ] Caterer dashboard: packages, inquiries, itemised quotes (per-person, extras), revisions, negotiation thread, accept/reject, bookings, deposits/balances (simulated), schedules, fulfilment
-- [ ] Catering lifecycle Inquiry→Review→Quote Sent→Negotiation→Accepted→Confirmed→In Preparation→Completed (quote ≠ booking until customer accepts)
-- [ ] Customer catering request flow (/catering/request) + quote acceptance
+- [x] Catering dashboard (any kitchen, opt-in): packages, inquiries, itemised quotes (per-person, fixed, extras, discount), revisions, negotiation thread, decline, bookings, deposits (simulated) / cash balances, preparation → completion (M3) · schedules calendar — not built
+- [x] Catering lifecycle Inquiry→Review→Quote Sent→Negotiation→Accepted→Confirmed→In Preparation→Completed (quote ≠ booking until customer accepts and the kitchen confirms) (M3, `0016`)
+- [x] Customer catering request flow (/catering, /catering/request, /app/catering-requests) + quote acceptance (M3)
 - [ ] Pricing calculator (deterministic, formulas & assumptions shown, saved calculations, never auto-changes published price)
 - [ ] Compliance: requirements per jurisdiction (source + date), records, uploads (private bucket, type/size validation), expiry, checklists, temperature/storage templates, statuses (§11), history
 - [ ] Delivery simulation: provider-independent adapter, windows, assignment, tracking states, failure/return, Leaflet + OSM map; labelled "Simulated"

@@ -9,6 +9,8 @@ const PAGES = [
   "/", "/login", "/register", "/forgot-password", "/app", "/discover", "/design-system",
   // Milestone 2 (live catalogue required)
   "/discover?q=biryani&cuisine=south-asian&diet=halal", "/chefs", "/chefs/ruma-kitchen", "/food/mutton-kacchi-biryani",
+  // Phase 3 · M3
+  "/catering",
 ];
 
 for (const path of PAGES) {

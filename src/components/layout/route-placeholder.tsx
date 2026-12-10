@@ -15,7 +15,7 @@ export async function RoutePlaceholder({ pageKey, phase }: { pageKey: string; ph
   const page = t(`pages.${pageKey}` as never);
   return (
     <>
-      <PageHero eyebrow={t("placeholder.eyebrow")} title={t("placeholder.title", { page })} subtitle={t("placeholder.body")} photo={SITE_PHOTOS["story-share"].src} />
+      <PageHero eyebrow={t("placeholder.eyebrow")} title={t("placeholder.title", { page })} subtitle={t("placeholder.body")} photo={SITE_PHOTOS["story-share"].src} credit={SITE_PHOTOS["story-share"]} />
       <section className="bg-background py-16">
         <Container className="max-w-2xl text-center">
           <Construction aria-hidden className="mx-auto size-10 text-brand" />

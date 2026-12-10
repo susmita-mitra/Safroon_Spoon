@@ -19,6 +19,9 @@ import { formatClock, formatDuration, isoWeekdayIn, localized, weekdayName, week
 import { emptyFilters } from "@/features/marketplace/search-params";
 import { getFacets, getKitchen, searchDishes, type DishSummary } from "@/server/catalog/queries";
 import { getKitchenReviews } from "@/server/orders/queries";
+import { getCateringProfile } from "@/server/catering/queries";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
@@ -47,7 +50,9 @@ export default async function KitchenPage({ params }: PageProps<"/chefs/[slug]">
   }
   const intl = INTL_LOCALE[isLocale(locale) ? locale : "en"];
   const banner = kitchenBannerFor(kitchen.slug, kitchen.isSample);
-  const [facets, reviews] = await Promise.all([getFacets(), getKitchenReviews(kitchen.slug, kitchen.id)]);
+  const [facets, reviews, catering, tcat] = await Promise.all([
+    getFacets(), getKitchenReviews(kitchen.slug, kitchen.id), getCateringProfile(kitchen.id), getTranslations("catering.public"),
+  ]);
   const tr = await getTranslations("orders.review");
   const name = (f: { nameEn: string; nameBn: string }) => localized(locale, f.nameEn, f.nameBn);
   const cuisineNames = Object.fromEntries((facets?.cuisines ?? []).map((c) => [c.key, name(c)]));
@@ -162,6 +167,18 @@ export default async function KitchenPage({ params }: PageProps<"/chefs/[slug]">
         </section>
 
         <aside className="space-y-8 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          {catering?.acceptsCatering ? (
+            <section aria-labelledby="catering-h" className="grain relative overflow-hidden rounded-3xl bg-ink p-6 text-cream shadow-lift">
+              <p className="text-xs font-bold tracking-[0.28em] text-gold uppercase">{tcat("eyebrow")}</p>
+              <h2 id="catering-h" className="mt-2 font-display text-xl text-cream">{tcat("kitchenCardTitle")}</h2>
+              <p className="mt-2 text-sm text-cream-muted">
+                {tcat("guests", { min: catering.minGuests, max: catering.maxGuests })} · {tcat("lead", { days: catering.leadDays })}
+              </p>
+              <Button asChild size="lg" className="mt-4 rounded-full bg-gold px-6 text-ink hover:bg-gold-soft">
+                <Link href={`/catering/request?kitchen=${kitchen.slug}`}>{tcat("request")}</Link>
+              </Button>
+            </section>
+          ) : null}
           {kitchen.description || kitchen.story ? (
             <section aria-labelledby="about-h" className="rounded-3xl bg-card p-6 shadow-soft ring-1 ring-border">
               <h2 id="about-h" className="font-display text-xl text-primary">{t("kitchen.about")}</h2>

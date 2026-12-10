@@ -4,6 +4,26 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Phase 3 · Milestone 3 — event catering (2026-12-10, local; migration live)
+Owner decisions: any kitchen may opt in; the kitchen sets a deposit % per quote and online deposits are **simulated**;
+packages built now.
+- **Migration `0016_catering.sql`** (applied by the owner 2026-12-10, confirmed by a read-only probe): catering profiles
+  (opt-in), packages, inquiries with one lifecycle status, versioned itemised quotes + lines, negotiation messages,
+  payments (simulated online / cash), bookings. All maths in SQL on integer minor units; every write is an audited
+  SECURITY DEFINER function; explicit GRANTs; anon cannot read requests or call the functions. Home chefs gain the
+  `catering.*` permissions (roles matrix + parity test now read every migration's grants).
+- **Kitchen** `/app/catering`: opt-in settings (guest range, notice, event types, note), open requests / bookings /
+  history; `/app/catering/packages` (create, edit, publish, delete); `/app/catering/[id]`: event facts, lifecycle rail,
+  quote builder with live integer preview (per-person × guests, fixed, extras, discount, deposit %, validity), revisions
+  with history, messages, decline, confirm booking, cash payments capped at the balance, preparation → completed.
+- **Customer** `/catering` (luxe hero, how it works, kitchens and packages), `/catering/request` (sign-in, limits from
+  the kitchen in its own time zone), `/app/catering-requests` + detail: quote, accept with simulated or cash deposit,
+  messages, cancel before acceptance, payments summary. Kitchen pages show a "Catering for your event" card when opted in.
+- `PageHero` now credits its photo (Unsplash / Pexels) on every page that uses one.
+- Tests: 15 DB tests (lifecycle, maths, tenancy, RLS, audit) · unit 315 · E2E `catering.spec.ts` + `/catering` in the axe
+  suite (fixed: package/step cards were not `<li>` inside the reveal list).
+- Verified: verify ✔ · DB 159 ✔ · build ✔ · E2E catering + a11y 51/51 ✔, public 122 passed / 7 skipped before the list fix.
+
 ### Emerald & Gold luxe — premium pass on the remaining pages (2026-12-10, local)
 Owner choice: "Emerald & Gold luxe".
 - **Tokens**: `ink` (#0b1410), `gold` (#c9a45c), `gold-soft` (#e5cf9f); utilities `grain` (fine film-grain

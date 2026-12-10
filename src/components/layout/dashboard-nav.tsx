@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { BookOpen, CalendarClock, ChefHat, Heart, LayoutDashboard, MapPin, Receipt, Store } from "lucide-react";
+import { BookOpen, CalendarClock, ChefHat, HandPlatter, Heart, LayoutDashboard, MapPin, PartyPopper, Receipt, Store } from "lucide-react";
 import type { DashboardNavItem } from "@/config/dashboard-nav";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +16,8 @@ const ICONS = {
   kitchen: Store,
   availability: CalendarClock,
   menu: BookOpen,
+  catering: HandPlatter,
+  cateringRequests: PartyPopper,
 } as const;
 
 /** Longest matching href wins, so /app/kitchen/orders doesn't also light up /app/kitchen. */

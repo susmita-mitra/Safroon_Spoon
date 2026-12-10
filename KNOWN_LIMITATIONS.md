@@ -4,16 +4,30 @@ Honest list of what is missing, simulated, or constrained. Updated at every phas
 Last updated: 2026-12-09 (Phase 2 · Milestone 5 + landing redesign, local only).
 
 ## Product scope (current state)
-- Built: brand, cinematic homepage (with DB-driven cuisines and labelled sample chefs), auth (register/login/reset/onboarding), roles & tenancy schema, audit log, catalogue/availability schema (`0006`–`0009`), `/discover`, `/chefs`, `/chefs/[slug]`, `/food/[slug]`.
-- **Not built yet:** cart, checkout, orders, preorders, reviews, dashboards (`/app/*`), catering, pricing, compliance,
-  AI, admin (`/admin/*`), demos, competition docs routes.
-  - Public nav/footer targets that are not built (`/catering`, `/catering/request`, `/how-it-works`,
-    `/become-a-chef`, `/pricing`, `/about`, `/contact`) show an honest "being built" placeholder.
-  - `/app/*` sub-routes, `/admin/*`, `/demo-user`, `/demo-admin` and the governance routes (`/prompt`, `/docs`,
-    `/presentation`, `/pitchdeck`, `/architecture`, `/data`, `/security`, `/audit`) do not exist yet and return 404.
-    Nothing links to them (`APP_NAV` in `src/config/site.ts` is defined but not rendered). CLAUDE.md's note that the
-    spec is "served at `/prompt`" describes the plan, not the current build.
-  - `/app` is an entry page only (real roles and businesses for signed-in users), not a workspace.
+- Built (2026-12-10): brand + premium marketing site, auth, roles & tenancy, audit log, catalogue, `/discover`,
+  `/chefs`, kitchen and dish pages, saved items, addresses (map pin), cart, checkout (cash + **simulated** online),
+  orders, verified reviews, refunds, reorder; kitchen dashboard (overview, orders, profile, hours & closures, menu
+  editor with photo uploads); **event catering** (`/catering`, `/catering/request`, `/app/catering*`,
+  `/app/catering-requests*` — migration `0016`, live since 2026-12-10).
+- **Not built yet:** pricing calculator, compliance, delivery simulation, CRM/messages, ledger & payouts, AI agents,
+  admin (`/admin/*`), automation, demos, governance routes.
+  - Public nav/footer targets still not built (`/how-it-works`, `/become-a-chef`, `/pricing`, `/about`, `/contact`)
+    show an honest "being built" placeholder.
+  - `/admin/*`, `/demo-user`, `/demo-admin` and the governance routes (`/prompt`, `/docs`, `/presentation`,
+    `/pitchdeck`, `/architecture`, `/data`, `/security`, `/audit`) do not exist yet and return 404. Nothing links to them.
+- **Catering (Phase 3 · M3) limits:**
+  - No kitchen has opted in on the live project yet, so `/catering` shows its empty state until a kitchen turns
+    catering on (`/app/catering`). The sample fixture has no catering data.
+  - No e-mail/SMS notifications: both sides see new requests, quotes and messages only in their dashboard.
+  - Cancelling after a quote is accepted is not supported in the app (message the kitchen); a declined or cancelled
+    request never has a deposit, because deposits are only taken on acceptance.
+  - Quote expiry is checked when the customer accepts; there is no background job that marks quotes expired.
+  - Catering dashboard forms need JavaScript (they submit without React's automatic form reset, so a validation
+    error never wipes what was typed).
+  - Authenticated catering flows are covered by the PGlite DB tests (`tests/db/catering.test.ts`) and type/lint
+    checks; the live E2E covers only the public page and sign-in gates (no test accounts in CI yet).
+  - `listMyKitchens` lists only `home_chef` businesses, so a separate `caterer`-kind business would not appear in the
+    dashboard (none exist; onboarding creates home-chef kitchens).
 - Homepage chef cards are **labelled sample profiles**; the reviews area is an empty state (no fake testimonials).
 - **Dish photos are stock stand-ins** for the 25 sample dishes only (Unsplash / Pexels, credited). 21 of 25 show a
   similar dish rather than the exact one (most Bangladeshi dishes have no free photo) and say so on the dish page.
@@ -66,7 +80,7 @@ Last updated: 2026-12-09 (Phase 2 · Milestone 5 + landing redesign, local only)
 - ADR-003: locale is cookie-based, not in the URL → no per-locale URLs / hreflang for SEO.
 
 ## Simulated by design (will remain labelled)
-- Payments (bKash / Nagad / generic provider are adapter interfaces only), payouts, courier
+- Payments (bKash / Nagad / generic provider are adapter interfaces only), catering deposits paid "online", payouts, courier
   tracking, external social publishing, outbound email/SMS — until real credentials and tests exist.
 
 ## Known issues
