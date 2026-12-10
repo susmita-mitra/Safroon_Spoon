@@ -28,7 +28,7 @@ export const PERMISSIONS = [
   "marketing.use",
   "analytics.view_own",
   "compliance.manage_own",
-  // Caterer-specific
+  // Catering (every kitchen may opt in — migration 0016)
   "catering.packages.manage_own",
   "catering.quotes.manage_own",
   "catering.bookings.manage_own",
@@ -72,6 +72,12 @@ const VENDOR_COMMON: readonly Permission[] = [
   "compliance.manage_own",
 ];
 
+const CATERING: readonly Permission[] = [
+  "catering.packages.manage_own",
+  "catering.quotes.manage_own",
+  "catering.bookings.manage_own",
+];
+
 const PLATFORM_ADMIN: readonly Permission[] = [
   "marketplace.browse",
   "privacy.manage_own",
@@ -85,13 +91,9 @@ const PLATFORM_ADMIN: readonly Permission[] = [
 
 export const ROLE_PERMISSIONS: Record<Role, ReadonlySet<Permission>> = {
   customer: new Set(CUSTOMER),
-  home_chef: new Set(VENDOR_COMMON),
-  caterer: new Set<Permission>([
-    ...VENDOR_COMMON,
-    "catering.packages.manage_own",
-    "catering.quotes.manage_own",
-    "catering.bookings.manage_own",
-  ]),
+  // Owner decision 2026-12-10: any kitchen may take catering requests (opt-in per kitchen).
+  home_chef: new Set<Permission>([...VENDOR_COMMON, ...CATERING]),
+  caterer: new Set<Permission>([...VENDOR_COMMON, ...CATERING]),
   platform_admin: new Set(PLATFORM_ADMIN),
   super_admin: new Set<Permission>([
     ...PLATFORM_ADMIN,
