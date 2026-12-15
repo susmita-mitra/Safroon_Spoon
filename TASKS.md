@@ -2,7 +2,7 @@
 
 Status: `[x]` done & verified · `[~]` in progress / partial · `[ ]` not started · `[!]` blocked (reason given)
 Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
-**Current gate:** Phase 3 · Milestone 4 (pricing calculator + compliance) built and verified locally (2026-12-15). Migrations `0015`–`0018` are **live** (0017 + 0018 applied by the owner 2026-12-15; read-only probe confirmed the 6 requirements are public, private tables and functions refuse anon). Next: Phase 3 · Milestone 5 (delivery simulation, CRM/messages, ledger) when the owner says so.
+**Current gate:** Phase 3 · Milestone 5 (delivery, messages/CRM, ledger) built and verified locally (2026-12-15) — Phase 3 complete locally. Migrations `0015`–`0018` are **live**; `0019_delivery`, `0020_conversations`, `0021_ledger` are **not applied yet** (owner applies `supabase/combined/apply.sql`). Next: Phase 4 (AI layer) only when the owner says so.
 
 ---
 
@@ -198,7 +198,7 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 
 ## Phase 3 — Business operations (§6, §8, §10, §11, §12)
 Milestones (planned 2026-12-09): **M1** dashboard shell + kitchen profile/operations + hours/closures ✔ (local) ·
-**M2** menu editor + photo uploads ✔ (local) · **M3** catering ✔ · **M4** pricing calculator + compliance ✔ (local) · **M5** delivery
+**M2** menu editor + photo uploads ✔ (local) · **M3** catering ✔ · **M4** pricing calculator + compliance ✔ · **M5** delivery ✔ (local)
 simulation, CRM/messages, ledger & simulated payouts.
 - [x] /app shell with role-aware nav (§21) + permission-denied states (M1; only built modules listed)
 - [~] Chef dashboard: overview ✔, orders (accept/reject/progress) ✔, business profile ✔ · profile/cover images (M2 uploads)
@@ -209,9 +209,9 @@ simulation, CRM/messages, ledger & simulated payouts.
 - [x] Customer catering request flow (/catering, /catering/request, /app/catering-requests) + quote acceptance (M3)
 - [x] Pricing calculator (deterministic, formulas & assumptions shown, saved calculations, never auto-changes published price — apply is a confirmed kitchen action with a stale guard) (M4, `0017`, `/app/pricing`)
 - [~] Compliance: researched BD requirements (source + date + confidence), records, uploads (private bucket, magic-byte type + 5 MB size validation), derived expiry + alerts, daily hygiene checklist, temperature log with kitchen-set ranges, statuses (§11), history, minimal reviewer page `/app/admin/compliance` ✔ (M4, `0018`) · document templates, reminders/notifications, other countries — not built
-- [ ] Delivery simulation: provider-independent adapter, windows, assignment, tracking states, failure/return, Leaflet + OSM map; labelled "Simulated"
-- [ ] Customers/CRM view (own customers only), conversations & messages (authorised parties only)
-- [ ] Vendor ledger, commissions (configurable), simulated payouts
+- [x] Delivery: kitchen self-delivery or **simulated courier** (labelled), windows, assignment, tracking states, failure → retry / return, two-pin Leaflet + OSM map (M5, `0019`) · real courier adapters, delivery zones — not built
+- [x] Customers/CRM view (own customers only, names only), conversations per order + one general inquiry per kitchen, rate limits, unread badges (M5, `0020`) · e-mail/push notifications — Phase 5
+- [x] Vendor ledger (trigger-written, once per order), 10% commission on the food subtotal (super-admin configurable, never retroactive), refunds reverse it, **simulated** payouts, platform revenue report (M5, `0021`)
 - [ ] Tests: role isolation (chef A vs chef B, caterer vs chef), lifecycles, pricing maths, upload validation
 
 ## Phase 4 — AI ecosystem (§13, §14, §19 AI security)

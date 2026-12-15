@@ -4,6 +4,27 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Phase 3 · Milestone 5 — delivery, messages & CRM, ledger (2026-12-15, local; migrations NOT yet applied)
+Owner decisions: kitchen self-delivery + simulated courier; per-order messages + one general inquiry thread per
+kitchen; two-pin map; commission 10% of the food subtotal.
+- **`0019_delivery`**: private `kitchen_delivery_settings` (window length, optional kitchen pin), `delivery_records` /
+  `delivery_events`; `assign_delivery` (self or simulated courier, retry after failure), `advance_delivery`
+  (picked up → on the way → delivered / failed → returned), `delivery_tracking`. The order follows the delivery
+  (picked up ⇒ out for delivery, delivered ⇒ completed, returned ⇒ cancelled with void / simulated refund);
+  `update_order_status` now refuses those moves for delivery orders. In-flight orders were back-filled.
+  UI: delivery section on the order page (timeline, Simulated label, OSM pins), `/app/kitchen/delivery`.
+- **`0020_conversations`**: party-only conversations and messages, server-decided side, rate limits (5 new general
+  threads/day, 20 messages/hour/thread), names-only list/detail, `kitchen_customers` CRM, unread counts.
+  UI: `/app/messages`, `/app/messages/[id]`, `/app/messages/new?kitchen=`, `/app/kitchen/messages`,
+  `/app/kitchen/customers`, message buttons on orders, "Ask the kitchen" on real kitchen pages, nav badges.
+- **`0021_ledger`**: `commission_rules` (10% from 2026-12-15), `vendor_ledger_entries` written by triggers on order
+  completion and refund approval (unique per order × kind), `kitchen_ledger_summary`, `request_simulated_payout`
+  (owner, stale guard), `platform_revenue`, `set_commission_rate` (super admin, never retroactive).
+  UI: `/app/kitchen/earnings`, `/app/admin/revenue`.
+- Tests: DB delivery (7), conversations (6), ledger (7); unit delivery moves + updated order rules; E2E gates.
+- Verified: verify ✔ (362 unit) · DB 194 ✔ · build ✔ · E2E business-tools + catering + customers 96/96 ✔;
+  `/discover` specs pass with `--workers=1` (parallel runs against the live DB time out — noted).
+
 ### Phase 3 · Milestone 4 — pricing calculator + compliance centre (2026-12-15; migrations applied by the owner 2026-12-15, probe-confirmed)
 Owner decisions: researched Bangladesh list, maintained by admins; minimal review page now; suggested prices reach a
 dish only through a button + confirmation.

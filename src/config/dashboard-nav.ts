@@ -9,7 +9,7 @@ export interface DashboardNavItem {
   key: string;
   href: string;
   requires: Permission | null;
-  icon: "overview" | "orders" | "saved" | "addresses" | "kitchenOrders" | "kitchen" | "availability" | "menu" | "catering" | "cateringRequests" | "pricing" | "compliance" | "review" | "delivery" | "messages" | "customers";
+  icon: "overview" | "orders" | "saved" | "addresses" | "kitchenOrders" | "kitchen" | "availability" | "menu" | "catering" | "cateringRequests" | "pricing" | "compliance" | "review" | "delivery" | "messages" | "customers" | "earnings" | "revenue";
 }
 
 export const DASHBOARD_NAV: readonly { group: "account" | "kitchen" | "admin"; items: readonly DashboardNavItem[] }[] = [
@@ -31,6 +31,7 @@ export const DASHBOARD_NAV: readonly { group: "account" | "kitchen" | "admin"; i
       { key: "delivery", href: "/app/kitchen/delivery", requires: "orders.fulfil_own", icon: "delivery" },
       { key: "kitchenMessages", href: "/app/kitchen/messages", requires: "customers.view_own", icon: "messages" },
       { key: "customers", href: "/app/kitchen/customers", requires: "customers.view_own", icon: "customers" },
+      { key: "earnings", href: "/app/kitchen/earnings", requires: "analytics.view_own", icon: "earnings" },
       { key: "menu", href: "/app/menu", requires: "menu.manage_own", icon: "menu" },
       { key: "catering", href: "/app/catering", requires: "catering.quotes.manage_own", icon: "catering" },
       { key: "pricing", href: "/app/pricing", requires: "pricing.use", icon: "pricing" },
@@ -41,6 +42,9 @@ export const DASHBOARD_NAV: readonly { group: "account" | "kitchen" | "admin"; i
   },
   {
     group: "admin",
-    items: [{ key: "complianceReview", href: "/app/admin/compliance", requires: "admin.documents.review", icon: "review" }],
+    items: [
+      { key: "complianceReview", href: "/app/admin/compliance", requires: "admin.documents.review", icon: "review" },
+      { key: "revenue", href: "/app/admin/revenue", requires: "admin.reports.view", icon: "revenue" },
+    ],
   },
 ];

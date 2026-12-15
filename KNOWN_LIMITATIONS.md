@@ -21,7 +21,18 @@ Last updated: 2026-12-09 (Phase 2 · Milestone 5 + landing redesign, local only)
     read time, no background job. Documents are limited to PDF/JPG/PNG/WebP up to 5 MB.
   - The reviewer page lives at `/app/admin/compliance` inside the dashboard (the wider `/admin/*` area is not built).
   - Signed-in pricing/compliance flows are covered by DB tests and type checks; E2E covers only gates (no test accounts).
-- **Not built yet:** delivery simulation, CRM/messages, ledger & payouts, AI agents,
+- **Delivery, messages/CRM, ledger (Phase 3 · M5, `0019`–`0021`) are built locally but NOT live until applied.** Limits:
+  - Delivery: no real courier integration — the "simulated courier" is advanced by the kitchen and labelled; no live
+    GPS (the map shows the kitchen pin and the customer's saved pin only); flat delivery fee, no zones yet.
+  - The kitchen pin is shown to customers of that kitchen's delivery orders (a home address for home chefs) — kitchens
+    can leave it empty.
+  - Messages: no e-mail/SMS/push notifications (nav badges only); no attachments; no moderation/reporting tools yet;
+    the 20/hour limit is per sender per thread.
+  - CRM shows display names and order totals only; no customer notes, tags or preferences yet.
+  - Ledger: orders completed before 2026-12-15 are not back-filled; commission is charged on cash orders as an amount
+    the kitchen owes (no settlement flow); payouts are simulated and pay the whole balance of one currency; no tax/VAT.
+  - Authenticated M5 flows are covered by DB tests and type checks; E2E covers sign-in gates only.
+- **Not built yet:** AI agents,
   admin (`/admin/*`), automation, demos, governance routes.
   - Public nav/footer targets still not built (`/how-it-works`, `/become-a-chef`, `/pricing`, `/about`, `/contact`)
     show an honest "being built" placeholder.

@@ -926,7 +926,9 @@
       "messages": "Messages",
       "kitchenMessages": "Customer messages",
       "customers": "Customers",
-      "unread": "{count} unread"
+      "unread": "{count} unread",
+      "earnings": "Earnings",
+      "revenue": "Platform revenue"
     },
     "kitchen": {
       "title": "Kitchen settings",
@@ -1875,6 +1877,77 @@
       "not_found": "That conversation wasn't found.",
       "rate_limited": "You're sending messages too quickly. Please wait a while and try again.",
       "own_kitchen": "You can't message your own kitchen."
+    }
+  },
+  "ledger": {
+    "title": "Earnings",
+    "simulated": "Simulated",
+    "intro": "Your sales, the platform commission ({rate} of the food subtotal — delivery charges stay with you), refunds and payouts.",
+    "simulatedNote": "Payouts are simulated: requesting one records it in this ledger, but no money is transferred. Online payments are also simulated until a real provider is connected.",
+    "unavailable": "Earnings are unavailable right now. Please try again shortly.",
+    "empty": "No earnings yet. Entries appear when an order is completed.",
+    "balance": "Balance · {currency}",
+    "owed": "Owed to you by KhaiKhai",
+    "owes": "You owe this commission (cash orders)",
+    "sum": {
+      "sales": "Sales",
+      "commission": "Commission",
+      "cash": "Cash you collected",
+      "refunds": "Refunds",
+      "payouts": "Payouts"
+    },
+    "requestPayout": "Request payout (simulated)",
+    "confirmTitle": "Confirm payout",
+    "confirmText": "Record a simulated payout of {amount}? No money will move.",
+    "confirm": "Yes, record payout",
+    "cancel": "Cancel",
+    "payoutDone": "Simulated payout recorded.",
+    "entries": "Ledger",
+    "col": {
+      "when": "When",
+      "what": "Entry",
+      "order": "Order",
+      "amount": "Amount"
+    },
+    "kind": {
+      "sale": "Sale",
+      "cash_collected": "Cash collected by you",
+      "commission": "Platform commission",
+      "refund": "Refund",
+      "commission_reversal": "Commission returned",
+      "payout": "Payout"
+    },
+    "admin": {
+      "title": "Platform revenue",
+      "forbidden": "Your account can't view platform reports.",
+      "intro": "Commission earned from completed orders, net of refunds. Current rate: {rate} of the food subtotal.",
+      "byMonth": "By month",
+      "empty": "No completed orders yet.",
+      "note": "Reason (optional)",
+      "col": {
+        "month": "Month",
+        "orders": "Orders",
+        "gross": "Gross sales",
+        "commission": "Commission",
+        "payouts": "Simulated payouts"
+      },
+      "rules": "Commission rate",
+      "from": "from {date}",
+      "superOnly": "Only super admins can change the rate.",
+      "newRate": "New rate (%)",
+      "save": "Apply from now",
+      "saved": "New rate applies to orders completed from now on.",
+      "hint": "Never retroactive: orders already completed keep the rate they were charged."
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "notConfigured": "The database isn't connected yet.",
+      "signInRequired": "Please sign in again.",
+      "forbidden": "Your account can't do that.",
+      "invalid": "Please check the value (0–50%).",
+      "not_found": "Not found.",
+      "stale": "Your balance changed — reload and try again.",
+      "nothing_to_pay": "There is nothing to pay out."
     }
   }
 }

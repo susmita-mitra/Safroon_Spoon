@@ -105,3 +105,27 @@ Owner decisions: any kitchen opts in (home chefs gain `catering.*` permissions);
 | `compliance_document_path(record)` | Audited lookup for members/reviewers; the app turns it into a 60 s signed URL. Bucket `compliance-docs` is private (5 MB, PDF/images; member insert/delete, member or reviewer read). |
 | `temperature_units` / `temperature_logs` | Kitchen-set safe ranges; each log stores the range and `in_range` at log time. `save_temperature_unit`, `log_temperature`. |
 | `hygiene_checks` | One checklist per kitchen-local day (fixed item keys, CHECK-enforced). `save_hygiene_check`. |
+
+## Delivery (0019 · Phase 3 Milestone 5) — not applied yet
+| Object | Purpose / rules |
+|---|---|
+| `kitchen_delivery_settings` | Window length (10–240 min) + optional kitchen pin. Members only (`chef_businesses` is public, so the pin lives here). `save_delivery_settings` (`business.manage_own`). |
+| `delivery_records` / `delivery_events` | One record per delivery order: mode `self` / `simulated_courier` (`is_simulated` generated), status `assigned → picked_up → on_the_way → delivered`, `failed → assigned (retry) / returned`, window, attempts; events = timeline. Party read via orders RLS. |
+| `assign_delivery` / `advance_delivery` | `orders.fulfil_own` + membership; audited. Picked up needs the order to be preparing; the order status follows (out for delivery / completed / cancelled with void or simulated refund). |
+| `delivery_tracking(order)` | Record, events, kitchen pin and drop-off pin — for the order's customer or kitchen members only. |
+| `update_order_status` (replaced) | Same rules as 0011, but delivery orders cannot be moved to `out_for_delivery` / `completed` directly (`use_delivery`). |
+
+## Conversations + CRM (0020 · Phase 3 Milestone 5) — not applied yet
+| Object | Purpose / rules |
+|---|---|
+| `conversations` | `order` (one per order) or `general` (one per customer × kitchen); read/unread timestamps per side. Party-only RLS. |
+| `conversation_messages` | Text only (1–2000 chars), side decided by the server. |
+| `open_order_conversation`, `start_general_conversation`, `send_message`, `mark_conversation_read` | Customer (`orders.view_own`) or kitchen member (`customers.view_own`); limits: 5 new general threads / 24 h, 20 messages / hour / sender / thread; not to your own kitchen. |
+| `list_conversations`, `conversation_detail`, `kitchen_customers`, `my_unread_messages` | Reads that expose display names only — never e-mail or phone. |
+
+## Ledger (0021 · Phase 3 Milestone 5) — not applied yet
+| Object | Purpose / rules |
+|---|---|
+| `commission_rules` | Rate (bp) from a date; 10% from 2026-12-15. `set_commission_rate` (`admin.settings.manage`, never in the past). |
+| `vendor_ledger_entries` | Signed entries (what the platform owes the kitchen): sale, cash_collected, commission, refund, commission_reversal, payout (always simulated). Unique per order × kind. Written by triggers on `orders` (completed) and `refund_requests` (approved). Members + `admin.reports.view` read. |
+| `kitchen_ledger_summary`, `request_simulated_payout`, `platform_revenue` | Per-currency totals; owner-only simulated payout of the whole balance (stale guard, advisory lock, audited); monthly commission report. |
