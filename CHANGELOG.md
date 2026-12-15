@@ -4,7 +4,7 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
-### Phase 3 · Milestone 5 — delivery, messages & CRM, ledger (2026-12-15, local; migrations NOT yet applied)
+### Phase 3 · Milestone 5 — delivery, messages & CRM, ledger (2026-12-15; migrations applied by the owner 2026-12-15, probe-confirmed)
 Owner decisions: kitchen self-delivery + simulated courier; per-order messages + one general inquiry thread per
 kitchen; two-pin map; commission 10% of the food subtotal.
 - **`0019_delivery`**: private `kitchen_delivery_settings` (window length, optional kitchen pin), `delivery_records` /

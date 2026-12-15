@@ -2,7 +2,7 @@
 
 Status: `[x]` done & verified · `[~]` in progress / partial · `[ ]` not started · `[!]` blocked (reason given)
 Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
-**Current gate:** Phase 3 · Milestone 5 (delivery, messages/CRM, ledger) built and verified locally (2026-12-15) — Phase 3 complete locally. Migrations `0015`–`0018` are **live**; `0019_delivery`, `0020_conversations`, `0021_ledger` are **not applied yet** (owner applies `supabase/combined/apply.sql`). Next: Phase 4 (AI layer) only when the owner says so.
+**Current gate:** Phase 3 · Milestone 5 (delivery, messages/CRM, ledger) built and verified (2026-12-15) — Phase 3 complete. Migrations `0015`–`0021` are **live** (0019–0021 applied by the owner 2026-12-15; read-only probe confirmed all new tables and RPCs exist and refuse anonymous access). Next: Phase 4 (AI layer) only when the owner says so.
 
 ---
 
@@ -198,7 +198,7 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 
 ## Phase 3 — Business operations (§6, §8, §10, §11, §12)
 Milestones (planned 2026-12-09): **M1** dashboard shell + kitchen profile/operations + hours/closures ✔ (local) ·
-**M2** menu editor + photo uploads ✔ (local) · **M3** catering ✔ · **M4** pricing calculator + compliance ✔ · **M5** delivery ✔ (local)
+**M2** menu editor + photo uploads ✔ (local) · **M3** catering ✔ · **M4** pricing calculator + compliance ✔ · **M5** delivery ✔
 simulation, CRM/messages, ledger & simulated payouts.
 - [x] /app shell with role-aware nav (§21) + permission-denied states (M1; only built modules listed)
 - [~] Chef dashboard: overview ✔, orders (accept/reject/progress) ✔, business profile ✔ · profile/cover images (M2 uploads)

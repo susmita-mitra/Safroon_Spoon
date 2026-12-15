@@ -106,7 +106,7 @@ Owner decisions: any kitchen opts in (home chefs gain `catering.*` permissions);
 | `temperature_units` / `temperature_logs` | Kitchen-set safe ranges; each log stores the range and `in_range` at log time. `save_temperature_unit`, `log_temperature`. |
 | `hygiene_checks` | One checklist per kitchen-local day (fixed item keys, CHECK-enforced). `save_hygiene_check`. |
 
-## Delivery (0019 · Phase 3 Milestone 5) — not applied yet
+## Delivery (0019 · Phase 3 Milestone 5) — live since 2026-12-15
 | Object | Purpose / rules |
 |---|---|
 | `kitchen_delivery_settings` | Window length (10–240 min) + optional kitchen pin. Members only (`chef_businesses` is public, so the pin lives here). `save_delivery_settings` (`business.manage_own`). |
@@ -115,7 +115,7 @@ Owner decisions: any kitchen opts in (home chefs gain `catering.*` permissions);
 | `delivery_tracking(order)` | Record, events, kitchen pin and drop-off pin — for the order's customer or kitchen members only. |
 | `update_order_status` (replaced) | Same rules as 0011, but delivery orders cannot be moved to `out_for_delivery` / `completed` directly (`use_delivery`). |
 
-## Conversations + CRM (0020 · Phase 3 Milestone 5) — not applied yet
+## Conversations + CRM (0020 · Phase 3 Milestone 5) — live since 2026-12-15
 | Object | Purpose / rules |
 |---|---|
 | `conversations` | `order` (one per order) or `general` (one per customer × kitchen); read/unread timestamps per side. Party-only RLS. |
@@ -123,7 +123,7 @@ Owner decisions: any kitchen opts in (home chefs gain `catering.*` permissions);
 | `open_order_conversation`, `start_general_conversation`, `send_message`, `mark_conversation_read` | Customer (`orders.view_own`) or kitchen member (`customers.view_own`); limits: 5 new general threads / 24 h, 20 messages / hour / sender / thread; not to your own kitchen. |
 | `list_conversations`, `conversation_detail`, `kitchen_customers`, `my_unread_messages` | Reads that expose display names only — never e-mail or phone. |
 
-## Ledger (0021 · Phase 3 Milestone 5) — not applied yet
+## Ledger (0021 · Phase 3 Milestone 5) — live since 2026-12-15
 | Object | Purpose / rules |
 |---|---|
 | `commission_rules` | Rate (bp) from a date; 10% from 2026-12-15. `set_commission_rate` (`admin.settings.manage`, never in the past). |
