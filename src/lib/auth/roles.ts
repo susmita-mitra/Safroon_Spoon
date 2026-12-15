@@ -39,6 +39,7 @@ export const PERMISSIONS = [
   "admin.disputes.manage",
   "admin.reports.view",
   "admin.audit.view",
+  "admin.content.manage",
   // Super admin
   "admin.settings.manage",
   "admin.roles.manage",
@@ -87,6 +88,7 @@ const PLATFORM_ADMIN: readonly Permission[] = [
   "admin.disputes.manage",
   "admin.reports.view",
   "admin.audit.view",
+  "admin.content.manage",
 ];
 
 export const ROLE_PERMISSIONS: Record<Role, ReadonlySet<Permission>> = {

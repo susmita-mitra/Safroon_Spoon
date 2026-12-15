@@ -11,6 +11,7 @@ import { getSession } from "@/lib/auth/session";
 import { can } from "@/lib/auth/roles";
 import { getCartCount } from "@/server/orders/queries";
 import { getUnreadCounts } from "@/server/messages/queries";
+import { getUnreadNotificationCount } from "@/server/admin/queries";
 
 /**
  * Dashboard shell for /app/*: calm and fast — no smooth scrolling, no GSAP, no 3D
@@ -18,8 +19,8 @@ import { getUnreadCounts } from "@/server/messages/queries";
  * visitors get the plain entry page (no sidebar). Every page re-checks access itself.
  */
 export default async function AppLayout({ children }: LayoutProps<"/">) {
-  const [t, tn, session, cartCount, unread] = await Promise.all([getTranslations("dashboard"), getTranslations("nav"), getSession(), getCartCount(), getUnreadCounts()]);
-  const badges = { messages: unread.customer, kitchenMessages: unread.kitchen };
+  const [t, tn, session, cartCount, unread, unreadNotifications] = await Promise.all([getTranslations("dashboard"), getTranslations("nav"), getSession(), getCartCount(), getUnreadCounts(), getUnreadNotificationCount()]);
+  const badges = { messages: unread.customer, kitchenMessages: unread.kitchen, notifications: unreadNotifications };
   const groups = session
     ? DASHBOARD_NAV.map((g) => ({ group: g.group, items: g.items.filter((i) => i.requires === null || can(session.roles, i.requires)) })).filter((g) => g.items.length)
     : [];

@@ -946,7 +946,8 @@
       "adminKitchens": "Kitchen moderation",
       "adminDisputes": "Disputes",
       "adminUsers": "Users & roles",
-      "adminAudit": "Audit log"
+      "adminAudit": "Audit log",
+      "adminContent": "Site content (CMS)"
     },
     "kitchen": {
       "title": "Kitchen settings",
@@ -2378,7 +2379,8 @@
       "users": "Users & roles",
       "audit": "Audit log",
       "compliance": "Compliance review",
-      "revenue": "Platform revenue"
+      "revenue": "Platform revenue",
+      "content": "Site content (CMS)"
     },
     "overview": {
       "users": "People",
@@ -2498,6 +2500,35 @@
       "invalid_transition": "That change is not possible from the current status.",
       "note_required": "Please add a note for the kitchen.",
       "cancel": "Cancel"
+    },
+    "content": {
+      "title": "Site content",
+      "intro": "Change any text on the site — in English and Bengali — without touching code. Changes appear within about 30 seconds. Leave a box as it is to keep the default text; “Back to default” removes your edit.",
+      "search": "Search text or key",
+      "searchHint": "e.g. pricing, delivery, ১০%",
+      "section": "Section",
+      "allSections": "All sections",
+      "onlyEdited": "Only edited",
+      "go": "Show",
+      "count": "{count} texts · {edited} edited",
+      "placeholderNote": "Words in curly braces like {name} or {count} are filled in automatically — keep them exactly as they are.",
+      "edited": "Edited",
+      "save": "Save",
+      "reset": "Back to default",
+      "saved": "Saved — live within 30 seconds.",
+      "pagination": "Pages",
+      "prev": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}",
+      "errors": {
+        "generic": "Something went wrong. Please try again.",
+        "notConfigured": "The service is not configured yet.",
+        "signInRequired": "Please sign in again.",
+        "forbidden": "You do not have permission to edit site content.",
+        "invalid": "Please check the text (up to 5000 characters).",
+        "unknownKey": "This text no longer exists in the app.",
+        "placeholders": "Keep the same {words in braces} as the original text."
+      }
     }
   },
   "notifications": {
@@ -2538,19 +2569,19 @@
       "title": "Home cooking, from a kitchen near you",
       "intro": "KhaiKhai connects people who love home food with the home chefs and caterers who cook it.",
       "s1": {
-        "heading": "1. Find a kitchen",
+        "heading": "Find a kitchen",
         "body": "Browse dishes and kitchens by cuisine, area and diet. Every kitchen shows its menu, prices, hours and reviews from verified orders."
       },
       "s2": {
-        "heading": "2. Order for a time that suits the kitchen",
+        "heading": "Order for a time that suits the kitchen",
         "body": "Pick pickup or delivery (where the kitchen offers it) and a time slot the kitchen can actually cook for. Kitchens set their own daily limits and closures."
       },
       "s3": {
-        "heading": "3. Pay and follow your order",
+        "heading": "Pay and follow your order",
         "body": "Pay in cash, or use the online payment option — online payments are simulated in this version, so no real money moves. You can follow every status change and message the kitchen."
       },
       "s4": {
-        "heading": "4. Review, reorder or ask for a refund",
+        "heading": "Review, reorder or ask for a refund",
         "body": "After a completed order you can leave a review, reorder in one tap, or request a refund within 48 hours. If a kitchen declines, you can ask KhaiKhai to review it."
       },
       "s5": {
@@ -2675,5 +2706,10 @@
       "disabled": "The demo is not available right now.",
       "failed": "Demo sign-in failed. The demo accounts may not be set up yet."
     }
+  },
+  "prompt": {
+    "eyebrow": "For reviewers",
+    "title": "Master build prompt",
+    "intro": "The full product brief this platform was built from, shown word for word."
   }
 }

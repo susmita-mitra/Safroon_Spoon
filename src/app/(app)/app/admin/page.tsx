@@ -49,7 +49,7 @@ export default async function AdminPage() {
         <p role="status" className="text-foreground/75">{t("unavailable")}</p>
       )}
       <nav aria-label={t("sections")} className="mt-8 flex flex-wrap gap-x-5 gap-y-2">
-        {(["kitchens", "disputes", "users", "audit", "compliance", "revenue"] as const).map((s) => (
+        {(["kitchens", "disputes", "users", "content", "audit", "compliance", "revenue"] as const).map((s) => (
           <Link key={s} href={`/app/admin/${s}`} className="text-sm font-semibold text-primary underline underline-offset-4">{t(`nav.${s}`)}</Link>
         ))}
       </nav>

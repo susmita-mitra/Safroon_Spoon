@@ -2,7 +2,7 @@
 
 Status: `[x]` done & verified · `[~]` in progress / partial · `[ ]` not started · `[!]` blocked (reason given)
 Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
-**Current gate:** Phases 4–6 built in one pass at the owner's request (2026-12-15/16: "finish everything, refine later"; "keep it simple"). Migrations `0015`–`0022` are **live**; `0023`–`0027` are **live** (owner applied; read-only probe 2026-12-16). Phase 7 (deploy) needs the owner's Cloudflare credentials. See the owner checklist in KNOWN_LIMITATIONS.md.
+**Current gate:** Phases 4–6 built in one pass at the owner's request (2026-12-15/16: "finish everything, refine later"; "keep it simple"). Migrations `0015`–`0022` are **live**; `0023`–`0027` are **live** (owner applied; read-only probe 2026-12-16); `0028_cms` is **not applied yet** (`npm run db:combine -- --from 20261216000028`). Phase 7 (deploy) needs the owner's Cloudflare credentials. See the owner checklist in KNOWN_LIMITATIONS.md.
 
 ---
 
@@ -45,7 +45,7 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 - [x] Logo files: `public/brand/logo-full.svg`, `logo-full-on-forest.svg`, `logo-mark*.svg`
 - [x] Social: `opengraph-image` (1200×630), `social-avatar.svg`, `social-banner.svg`
 - [x] Original illustration system: generative `PlateArt`, illustrated `HeroPoster`
-- [~] Iconography: lucide used consistently; rules not yet written up on /design-system
+- [x] Iconography: lucide used consistently; rules on /design-system (2026-12-16)
 - [!] Food photography — **blocked**: needs licensed images (official Unsplash API key or owner-supplied photos). Unofficial scraping was refused. Layouts use original illustration + 3D meanwhile.
 
 ### P1-LAYOUT Responsive layout & navigation (§21)
@@ -156,7 +156,7 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 - [x] Migration `20261209000011_orders.sql`: flat delivery fee, carts, orders, items, status history, payment records (simulated online), `place_order` (atomic, idempotent, full re-validation), lifecycle + cancel functions, real capacity counting
 - [x] UI: add to cart, header cart badge, /cart, /checkout, /app/orders, /app/orders/[number], /app/kitchen/orders (simple; Phase 3 replaces)
 - [x] Tests: 13 DB tests, status unit tests, signed-out E2E · verify ✔ (255) · build ✔ · E2E 203 passed / 10 skipped / 0 failed
-- [ ] **Owner:** apply `0011` (`npm run db:combine -- --from 20261209000011`) — needs approval
+- [x] `0011` applied by the owner (live)
 - [ ] Signed-in browser test of the full ordering flow (needs `0011` live + test accounts)
 
 ### Visual upgrade (owner-approved 2026-12-09, committed `a3d1cd6`)
@@ -174,13 +174,13 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 - [ ] Signed-in E2E for saving and addresses (needs live test users + `0010` live → approval)
 
 - [x] **Phase 3 prerequisite:** membership-checked SECURITY DEFINER read for owners' capacity + closure reasons — `kitchen_settings()` (0014)
-- [ ] **Phase 5 prerequisite:** permission-checked admin function for owner information
+- [x] Admin pages read through permission-checked SQL / RLS (Phase 5, `0027`)
 - [~] "Popular" dishes: needs real order data (Milestone 4); page shows an honest note instead
 - [~] Verified reviews ✔ (0013) · rating filter on /discover — not built · distance filter (maps, Phase 3) · dish photo uploads (Phase 3)
 
 ### Phase 2 scope overview (Milestones 1–5)
 - [x] Migrations (M1–M2): cuisines/categories, menu_items, variants, ingredients, allergens (+ joins), availability, preorder_rules, inventory, daily_capacity (`0006`–`0009`)
-- [ ] Migrations (M3–M5): customer_addresses, favorites, carts, cart_items, orders, order_items, order_status_history, payment_records, delivery_zones, coupons, discounts, coupon_redemptions, idempotency_keys, reviews
+- [x] Migrations: customer_addresses, favorites, carts, cart_items, orders, order_items, order_status_history, payment_records, reviews (live) · delivery_zones, coupons, discounts — not built (flat delivery fee per kitchen)
 - [x] Public pages (M2): /discover, /chefs, /chefs/[slug], /food/[slug]
 - [x] Public pages: /catering (public), /how-it-works, /become-a-chef, /pricing, /about, /contact (Phase 6)
 - [~] Search (FTS + trigram): food ✔ (names + descriptions), cuisine ✔, chef ✔, location (kitchen city in the /chefs directory only), dietary & category as filters ✔
@@ -192,7 +192,7 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 - [~] Cart (variants, instructions, one vendor per checkout), totals, flat delivery charge per kitchen ✔ (M4) · delivery zones, coupons, structured customisation — not built
 - [x] Checkout: auth, address, pickup/delivery, scheduled fulfilment slot, **simulated payment** label (M4)
 - [x] `place_order` transactional function: inventory, capacity, availability, lead time, min qty, cutoff, idempotency (M4)
-- [~] Order lifecycle incl. cancelled/rejected, status history & timeline, refund requests ✔ (M4–M5) · notifications — Phase 5
+- [x] Order lifecycle incl. cancelled/rejected, status history & timeline, refund requests + disputes, in-app notifications (Phase 5)
 - [x] Order history, reorder, cancellation rules, refund request (M4 + M5)
 - [ ] Tests: search/filter, cart, checkout, duplicate-submit, validations, RLS on orders
 
@@ -239,13 +239,17 @@ Built 2026-12-16 (`0027`), kept simple at the owner's request.
 - [ ] Per-admin orders / catering browser, platform settings editor beyond commission, analytics charts + CSV export (revenue table exists) — refinement candidates
 - [x] Tests: `tests/db/governance-ops.test.ts` (moderation, disputes, notification privacy, automation permission + idempotent reminders, overview gating)
 
+## CMS (owner request 2026-12-16)
+- [x] `/app/admin/content`: every site text (en + bn) editable without code; search, section filter, "only edited", back to default; placeholders protected; live within ~30 s; audited (`0028 content_overrides`, `admin.content.manage` → platform_admin + super_admin; super_admin additionally roles, settings, commission)
+- [ ] Images / photos are still chosen in code (`src/content/site-photos.ts`) — refinement candidate
+
 ## Phase 6 — Demo & documentation (§22–24)
 - [x] Synthetic marketplace seed (`npm run db:seed`, existing) + demo accounts (`npm run db:demo`: demo customer + demo chef managing the sample kitchen) — owner runs both
 - [x] One-click demo `/demo` (customer / chef) when `DEMO_PASSWORD` is set · no demo caterer / admin (an admin account would see real data — docs/DEMO.md)
 - [x] Demo reset: `npm run db:demo -- --reset` (demo accounts' own activity only)
 - [x] Public pages with real content: /how-it-works, /become-a-chef, /pricing, /about, /contact (+ axe)
 - [~] /prompt (verbatim) ✔ · /docs, /presentation, /pitchdeck, /architecture, /data, /security, /audit public routes not built (docs live in the repo) — refinement candidates
-- [ ] Automated check: competition routes public, no secrets/PII in responses
+- [x] `tests/e2e/public-safety.spec.ts`: public routes answer 200 and contain no secret patterns · `/prompt` serves docs/MASTER_PROMPT.md verbatim (drift test)
 
 ## Phase 7 — QA & deployment (§27–30)
 - [x] Full typecheck, lint, unit + DB (427 passed, 2 opt-in skipped), Playwright desktop/mobile/reduced-motion (329 passed, 10 live-only skipped) — 2026-12-16
@@ -253,5 +257,5 @@ Built 2026-12-16 (`0027`), kept simple at the owner's request.
 - [ ] Performance: bundle analysis, image optimisation, 3D load, CWV measurements recorded
 - [~] RLS/permission DB tests per migration, secret scan (clean), `npm audit` production 0 vulnerabilities (4 moderate dev-only need breaking upgrades), headers incl. HSTS · CSP not set
 - [~] `open-next.config.ts` + `wrangler.jsonc` added; `npm run cf:build` succeeds on Windows (2026-12-16) · secrets + deploy need the owner's Cloudflare account and approval
-- [ ] GitHub repo + CI workflow
+- [x] GitHub repo (origin) + `.github/workflows/ci.yml` (verify + build on push / PR)
 - [ ] Final truthful handoff report (§30)

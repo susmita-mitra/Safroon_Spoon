@@ -4,6 +4,14 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### CMS + completion pass (2026-12-16, local; migration 0028 NOT yet applied)
+- **CMS** `/app/admin/content` (`0028 content_overrides`, permission `admin.content.manage` for platform + super admins):
+  edit any site text in English and Bengali without code; merged over the bundled messages per request (30 s cache);
+  placeholder check; back to default; audited.
+- Info pages redesigned as numbered cards with scroll reveal; unread-notification badge in the sidebar.
+- `/prompt` now actually exists (verbatim master prompt, drift-tested); `/design-system` iconography rules.
+- `.github/workflows/ci.yml` (verify + build); `tests/e2e/public-safety.spec.ts` (public 200 + no secret patterns).
+
 ### Phases 4 (M3, M4), 5 and 6 — one pass, kept simple (2026-12-15/16, local; migrations 0023–0027 live since 2026-12-16)
 Owner: "finish all remaining parts at once, refine later" and "don't build anything complicated".
 - **Marketing Studio** `/app/marketing` (`0025 marketing_drafts`): channel / language / tone → draft by the Marketing

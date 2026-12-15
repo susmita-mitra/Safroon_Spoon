@@ -32,6 +32,12 @@ Remove it with `select cron.unschedule('khaikhai-automation');`. The jobs are sa
 Roles are changed on `/app/admin/users` by a super admin (audited). The very first super admin has to be set in the
 SQL Editor: `insert into public.user_roles (user_id, role) values ('<user uuid>', 'super_admin');`
 
+## 4b. Editing site text (CMS)
+`/app/admin/content` (platform admin or super admin): search any text, edit English and Bengali, Save. It is live within
+about 30 seconds — no code change or deploy. "Back to default" removes the edit. Keep words in {braces} unchanged.
+Who can do what: **super admin** = everything (roles, commission/settings, housekeeping, content, moderation);
+**platform admin** = content, kitchen moderation, disputes, compliance review, users (view), reports, audit log.
+
 ## 5. MCP (connecting other AI tools)
 Users create a personal access token on `/app/ai-assistant/connect` and point their MCP client at
 `https://<your-site>/api/mcp` with `Authorization: Bearer kk_mcp_…`. Tools are read-only. Revoke a token on the same page.

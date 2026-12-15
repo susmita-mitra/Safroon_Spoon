@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 /** Admin + notification reads. All go through the signed-in user's RLS client / permission-checked SQL. */
@@ -133,3 +134,11 @@ export async function listNotifications(): Promise<NotificationRow[] | undefined
   if (error) return undefined;
   return (data ?? []).map((n) => ({ id: n.id, kind: n.kind as NotificationRow["kind"], params: n.params as NotificationRow["params"], link: n.link, readAt: n.read_at, createdAt: n.created_at }));
 }
+
+/** Unread in-app notifications for the sidebar badge (RLS: own rows). 0 on any error. */
+export const getUnreadNotificationCount = cache(async (): Promise<number> => {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return 0;
+  const { count, error } = await supabase.from("notifications").select("id", { count: "exact", head: true }).is("read_at", null);
+  return error ? 0 : (count ?? 0);
+});

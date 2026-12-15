@@ -105,6 +105,15 @@ export default function DesignSystemPage() {
         </div>
       </Section>
 
+      <Section title="Iconography">
+        <ul className="max-w-prose list-disc space-y-1 ps-5 text-lg">
+          <li>One icon set: lucide-react, stroke icons only, 16 px in buttons and 20 px in cards.</li>
+          <li>Icons next to text are decorative (aria-hidden); an icon-only control always has an accessible name.</li>
+          <li>Icons sit before their label; colour comes from the text colour or the brand token, never a new hex.</li>
+          <li>Loading states swap the icon for a spinning Loader2 and mark the button aria-busy.</li>
+        </ul>
+      </Section>
+
       <Section title="Money formatting">
         <ul className="space-y-1 font-mono text-sm">
           <li>{formatMoney(money(125050, "BDT"), "en-GB")} · BDT, en-GB</li>

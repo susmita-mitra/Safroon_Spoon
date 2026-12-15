@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/motion/reveal";
 import { SITE_PHOTOS } from "@/content/site-photos";
 import { Container } from "./container";
 import { PageHero } from "./page-hero";
@@ -27,15 +28,18 @@ export async function InfoPage({
     <>
       <PageHero eyebrow={t("eyebrow")} title={t("title")} subtitle={t("intro")} photo={p.src} credit={p} />
       <section className="bg-background py-16">
-        <Container className="max-w-3xl">
-          <div className="space-y-10">
+        <Container className="max-w-5xl">
+          <ol className="grid gap-5 md:grid-cols-2">
             {Array.from({ length: sectionCount }, (_, i) => (
-              <div key={i}>
-                <h2 className="font-display text-2xl text-primary">{t(`s${i + 1}.heading`)}</h2>
-                <p className="mt-3 text-lg leading-relaxed whitespace-pre-line text-foreground/80">{t(`s${i + 1}.body`)}</p>
-              </div>
+              <Reveal as="li" key={i} className={sectionCount % 2 && i === sectionCount - 1 ? "md:col-span-2" : undefined}>
+                <article className="h-full rounded-3xl bg-card p-7 shadow-soft ring-1 ring-border transition-shadow duration-300 hover:shadow-lift">
+                  <span aria-hidden className="font-display text-4xl text-brand">{String(i + 1).padStart(2, "0")}</span>
+                  <h2 className="mt-3 font-display text-2xl text-primary">{t(`s${i + 1}.heading`)}</h2>
+                  <p className="mt-3 text-lg leading-relaxed whitespace-pre-line text-foreground/80">{t(`s${i + 1}.body`)}</p>
+                </article>
+              </Reveal>
             ))}
-          </div>
+          </ol>
           {ctas.length ? (
             <div className="mt-12 flex flex-wrap gap-3">
               {ctas.map((c) => (

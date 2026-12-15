@@ -174,3 +174,9 @@ Owner decisions: any kitchen opts in (home chefs gain `catering.*` permissions);
 | `notifications` | In-app only: kind, params (jsonb), internal link, read_at. Own read / delete; only `read_at` is updatable. Written by triggers (new order → kitchen members; status change → customer unless they made it; refund requested → kitchen; refund decided → customer) and functions (kitchen status, document expiry). |
 | `run_automation()` | `admin.settings.manage` or service role / pg_cron: expire AI approvals, delete chats idle 180 days, remind kitchens of approved documents expiring within 30 days (once per 30 days), delete read notifications older than 90 days. Audited as `system.automation_run`. |
 | `admin_overview()` | `admin.reports.view`: platform counts for `/app/admin`. |
+
+## CMS text overrides (0028 · owner request 2026-12-16) — not applied yet
+| Object | Purpose / rules |
+|---|---|
+| `content_overrides` | Edited site text per message key (e.g. `info.pricing.s2.body`): `en`, `bn` (null = default), editor, time. Public read (it is site text); no direct writes. The app merges it over messages/{en,bn}.json on every request (30 s cache). |
+| `save_content_override(key, en, bn)` | `admin.content.manage` (platform_admin, super_admin). Both empty = delete (back to default). Audited, denials too. The app checks the key exists and {placeholders} match first. |
