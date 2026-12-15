@@ -226,7 +226,7 @@ Owner decisions (2026-12-15): order Core → agents → Studio → MCP; MCP auth
 - [ ] MCP server (`@modelcontextprotocol/sdk`) exposing allowlisted tools with same auth
 - [ ] AI Marketing Studio (bn/en, tone/audience, edit/regenerate/copy/export/save/history; no external publishing)
 - [x] /app/ai-assistant UI with citations, provider label, quota display, private chats + delete (M1), consent card, settings, pending-approvals link (M2)
-- [x] Tests: routing, structured output, permissions, missing key, rate limit, timeout, invalid model output, fallback, chat + memory isolation, approval gating (35 unit, 20 DB, 2 opt-in live Gemini)
+- [x] Tests: routing, structured output, permissions, missing key, rate limit, timeout, invalid model output, fallback, chat + memory isolation, approval gating (29 unit, 20 DB, 2 opt-in live Gemini)
 - [x] LangChain.js not used (ADR-005 confirmed by the owner 2026-12-15)
 
 ## Phase 5 — Governance & automation (§4 admin, §9, §15, §19)

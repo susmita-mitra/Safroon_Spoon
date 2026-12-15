@@ -17,7 +17,7 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 - **UI**: `/app/ai-assistant/approvals` (pending with two-step approve, reject with note, decided history); assistant
   shows "AI approvals (n waiting)" to pricing users.
 - Prompt rule: never mention data field names (a live answer had echoed "statusLabel").
-- Tests: unit 35 (all agents routed + deterministic, proposal only on apply intent), DB 5 (approval gating, apply,
+- Tests: unit 29 in src/ai (all agents routed + deterministic, proposal only on apply intent), DB 5 (approval gating, apply,
   stale, expiry, isolation), live Gemini 2/2 (Bengali marketing caption used only the real dishes). Verify ✔ (411).
 
 ### Phase 4 · Milestone 2 part A — consent, memory, kitchen knowledge (2026-12-15, local; migration NOT yet applied)
