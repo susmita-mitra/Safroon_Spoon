@@ -59,3 +59,7 @@ next-env.d.ts
 
 # generated combined migration for the SQL editor
 /supabase/combined/
+
+# Third-party Claude Code skills/agents — installed locally only (see .claude/skills/THIRD_PARTY.md)
+.claude/skills/
+.claude/agents/
