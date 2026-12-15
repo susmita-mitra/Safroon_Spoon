@@ -4,6 +4,29 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Phase 3 · Milestone 4 — pricing calculator + compliance centre (2026-12-15, local; migrations NOT yet applied)
+Owner decisions: researched Bangladesh list, maintained by admins; minimal review page now; suggested prices reach a
+dish only through a button + confirmation.
+- **Migration `0017_pricing.sql`**: `pricing_calculations` (member-read RLS, explicit grants); `private.pricing_compute`
+  mirrors `src/lib/pricing.ts` exactly (half-up integer maths on minor units; capped inputs keep everything exact);
+  `save_pricing_calculation`, `delete_pricing_calculation`, `apply_pricing_suggestion` (needs `menu.manage_own` too,
+  stale guard on the confirmed amount, audit with old/new price). Saving never changes a published price.
+- **`/app/pricing`**: ingredients × unit cost, other batch costs, portions, desired margin → live preview, formulas and
+  assumptions shown, comparison with the linked dish's current price, saved calculations, two-step apply.
+- **Migration `0018_compliance.sql`**: `compliance_requirements` (6 researched BD entries, each with an official https
+  source, the date checked and a confidence level; reviewer-editable), `compliance_records` (kitchens submit; only
+  `admin.documents.review` can approve), `compliance_status_history`, `temperature_units` / `temperature_logs`,
+  `hygiene_checks`; private `compliance-docs` bucket; audited document-path lookup → 60 s signed URL route.
+  Deliberately not listed (sources unconfirmed or conflicting): VAT threshold figures, medical certificates, BSTI for
+  cooked meals, fire/environmental clearance for home kitchens, any home-business exemption.
+- **`/app/compliance`** (kitchens): verify-with-authority banner, alerts (missing, expired, expiring ≤ 30 days, changes
+  requested), per-requirement submit with document upload, history, temperature log, today's hygiene checklist.
+  **`/app/admin/compliance`** (reviewers): queue, decisions with required notes, requirement list editor.
+- Tests: DB `pricing.test.ts` (SQL == TS on 200 random inputs, tenancy, apply/stale/audit) + `compliance.test.ts` (10);
+  unit: pricing maths, compliance dates/alerts, document sniffing; E2E `business-tools.spec.ts` (gates, document 404).
+- eslint now ignores the locally installed `.claude/` skills.
+- Verified: verify ✔ (342 unit) · DB 175 ✔ · build ✔ · E2E business-tools 12/12 + catering 18/18 ✔.
+
 ### Phase 3 · Milestone 3 — event catering (2026-12-10, local; migration live)
 Owner decisions: any kitchen may opt in; the kitchen sets a deposit % per quote and online deposits are **simulated**;
 packages built now.

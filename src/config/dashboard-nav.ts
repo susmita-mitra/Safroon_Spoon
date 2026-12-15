@@ -9,10 +9,10 @@ export interface DashboardNavItem {
   key: string;
   href: string;
   requires: Permission | null;
-  icon: "overview" | "orders" | "saved" | "addresses" | "kitchenOrders" | "kitchen" | "availability" | "menu" | "catering" | "cateringRequests" | "pricing";
+  icon: "overview" | "orders" | "saved" | "addresses" | "kitchenOrders" | "kitchen" | "availability" | "menu" | "catering" | "cateringRequests" | "pricing" | "compliance" | "review";
 }
 
-export const DASHBOARD_NAV: readonly { group: "account" | "kitchen"; items: readonly DashboardNavItem[] }[] = [
+export const DASHBOARD_NAV: readonly { group: "account" | "kitchen" | "admin"; items: readonly DashboardNavItem[] }[] = [
   {
     group: "account",
     items: [
@@ -30,8 +30,13 @@ export const DASHBOARD_NAV: readonly { group: "account" | "kitchen"; items: read
       { key: "menu", href: "/app/menu", requires: "menu.manage_own", icon: "menu" },
       { key: "catering", href: "/app/catering", requires: "catering.quotes.manage_own", icon: "catering" },
       { key: "pricing", href: "/app/pricing", requires: "pricing.use", icon: "pricing" },
+      { key: "compliance", href: "/app/compliance", requires: "compliance.manage_own", icon: "compliance" },
       { key: "kitchen", href: "/app/kitchen", requires: "business.manage_own", icon: "kitchen" },
       { key: "availability", href: "/app/availability", requires: "availability.manage_own", icon: "availability" },
     ],
+  },
+  {
+    group: "admin",
+    items: [{ key: "complianceReview", href: "/app/admin/compliance", requires: "admin.documents.review", icon: "review" }],
   },
 ];

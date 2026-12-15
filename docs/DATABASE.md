@@ -87,3 +87,21 @@ Owner decisions: any kitchen opts in (home chefs gain `catering.*` permissions);
 | `catering_payments` | Deposit/balance rows: `simulated_online` (written by `accept_catering_quote`, `is_simulated` CHECK) or `cash` (recorded by the kitchen via `record_catering_payment`, capped at the balance). |
 | `catering_bookings` | Written only by `confirm_catering_booking` after the customer accepted — a quote is never a booking by itself. |
 | `advance_catering_booking` / `cancel_catering_inquiry` / `decline_catering_inquiry` / `mark_catering_inquiry_reviewing` / `post_catering_message` | Lifecycle moves; all audited (`catering.*` actions), denials return `{ok:false}`. |
+
+## Pricing calculator (0017 · Phase 3 Milestone 4) — not applied yet
+| Object | Purpose / rules |
+|---|---|
+| `pricing_calculations` | Saved workings per kitchen: normalised `inputs` jsonb + computed result columns (integer minor units, kitchen currency), optional linked dish/variant, `applied_at`/`applied_price_minor`. Members read; no direct writes. |
+| `private.pricing_compute(jsonb)` | Validates and computes (half-up): lines, ingredients, total, per portion, suggested = per portion ÷ (1 − margin), profit, margin bp. Mirrors `src/lib/pricing.ts` (cross-checked by tests). |
+| `save_pricing_calculation` / `delete_pricing_calculation` | `pricing.use` + membership; linked dish must be the kitchen's own. Audited. |
+| `apply_pricing_suggestion(calc, variant, expected)` | Only explicit apply path. Needs `menu.manage_own`; `expected` must equal the saved suggestion (`stale` otherwise); same currency; audit records old/new price. |
+
+## Compliance centre (0018 · Phase 3 Milestone 4) — not applied yet
+| Object | Purpose / rules |
+|---|---|
+| `compliance_requirements` | Researched guidance (title/description en+bn, applies_to, needs_document, https source, checked date, confidence). Anyone reads active entries; reviewers see all and edit via `save_compliance_requirement`. |
+| `compliance_records` | One per kitchen × requirement; statuses `not_started, information_required, submitted, under_review, approved, needs_attention` (`expired` derived from `expires_on`). Members + reviewers read. Kitchens write via `submit_compliance_record` (document path must be in their own folder); reviewers via `review_compliance_record` (fixed transitions, note required for problems). |
+| `compliance_status_history` | Every status change with side (kitchen/reviewer), note, actor. |
+| `compliance_document_path(record)` | Audited lookup for members/reviewers; the app turns it into a 60 s signed URL. Bucket `compliance-docs` is private (5 MB, PDF/images; member insert/delete, member or reviewer read). |
+| `temperature_units` / `temperature_logs` | Kitchen-set safe ranges; each log stores the range and `in_range` at log time. `save_temperature_unit`, `log_temperature`. |
+| `hygiene_checks` | One checklist per kitchen-local day (fixed item keys, CHECK-enforced). `save_hygiene_check`. |

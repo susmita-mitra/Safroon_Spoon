@@ -9,7 +9,19 @@ Last updated: 2026-12-09 (Phase 2 · Milestone 5 + landing redesign, local only)
   orders, verified reviews, refunds, reorder; kitchen dashboard (overview, orders, profile, hours & closures, menu
   editor with photo uploads); **event catering** (`/catering`, `/catering/request`, `/app/catering*`,
   `/app/catering-requests*` — migration `0016`, live since 2026-12-10).
-- **Not built yet:** pricing calculator, compliance, delivery simulation, CRM/messages, ledger & payouts, AI agents,
+- **Pricing + compliance (Phase 3 · M4, migrations `0017`, `0018`) are built locally but NOT live until the owner applies
+  them.** Until then `/app/pricing` and `/app/compliance` show "unavailable". Limits:
+  - Pricing: one currency per kitchen; no platform fee/VAT in the formula (stated on the page); ingredient prices are
+    typed per calculation (no shared ingredient library yet); quantities ≤ 10,000 units, amounts ≤ 1e9 minor units.
+  - Compliance list covers Bangladesh only, researched 2026-12-15. The BFSA 2026 regulation's own text could not be
+    read (legacy-font PDF), so its dates, fee and 3-year validity rest on news reports (marked medium confidence).
+    Home-kitchen coverage/exemptions are unconfirmed. Everything is shown as guidance to verify with the authority.
+  - "Approved" means a KhaiKhai reviewer saw a matching document — not that the authority approved anything.
+  - No document templates, expiry reminders or notifications (alerts show only on the page); expiry is derived at
+    read time, no background job. Documents are limited to PDF/JPG/PNG/WebP up to 5 MB.
+  - The reviewer page lives at `/app/admin/compliance` inside the dashboard (the wider `/admin/*` area is not built).
+  - Signed-in pricing/compliance flows are covered by DB tests and type checks; E2E covers only gates (no test accounts).
+- **Not built yet:** delivery simulation, CRM/messages, ledger & payouts, AI agents,
   admin (`/admin/*`), automation, demos, governance routes.
   - Public nav/footer targets still not built (`/how-it-works`, `/become-a-chef`, `/pricing`, `/about`, `/contact`)
     show an honest "being built" placeholder.

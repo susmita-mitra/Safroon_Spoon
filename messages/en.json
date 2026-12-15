@@ -904,7 +904,8 @@
       "label": "Dashboard",
       "groups": {
         "account": "Your account",
-        "kitchen": "Your kitchen"
+        "kitchen": "Your kitchen",
+        "admin": "Platform"
       },
       "overview": "Overview",
       "orders": "Your orders",
@@ -916,7 +917,9 @@
       "menu": "Menu",
       "catering": "Catering",
       "cateringRequests": "Catering requests",
-      "pricing": "Pricing"
+      "pricing": "Pricing",
+      "compliance": "Compliance",
+      "complianceReview": "Compliance review"
     },
     "kitchen": {
       "title": "Kitchen settings",
@@ -1571,6 +1574,169 @@
       "margin": "Enter a percentage from 0 to 90.",
       "servings": "Enter a whole number from 1 to 10,000.",
       "tooLarge": "That value is too large."
+    }
+  },
+  "compliance": {
+    "title": "Compliance",
+    "intro": "Keep your licences, registrations and food-safety records in one place. Upload documents privately, see what is missing or expiring, and log temperatures and daily hygiene checks.",
+    "disclaimer": "This is guidance researched from official sources, not legal advice. Rules change and may differ for your area or business type — always confirm with the issuing authority before relying on it. Only a KhaiKhai reviewer can mark a record approved; that confirms we have seen your document, not that the authority has.",
+    "unavailable": "Compliance tools are unavailable right now. Please try again shortly.",
+    "requirements": "Requirements",
+    "source": "Source:",
+    "newTab": "(opens in a new tab)",
+    "checkedOn": "checked {date}",
+    "confidence": {
+      "high": "high confidence",
+      "medium": "medium confidence — verify"
+    },
+    "appliesTo": {
+      "packaged": "packaged food only",
+      "catering": "catering only"
+    },
+    "alerts": {
+      "title": "Alerts",
+      "none": "Nothing needs your attention right now.",
+      "missing": "{name}: no document submitted yet.",
+      "expired": "{name}: expired — submit the renewed document.",
+      "expiring": "{name}: expires in {days} days.",
+      "action": "{name}: the reviewer asked for changes."
+    },
+    "status": {
+      "not_started": "Not started",
+      "information_required": "Information required",
+      "submitted": "Submitted",
+      "under_review": "Under review",
+      "approved": "Approved",
+      "needs_attention": "Needs attention",
+      "expired": "Expired"
+    },
+    "record": {
+      "reference": "Reference / licence no.",
+      "issuedOn": "Issued on",
+      "expiresOn": "Expires on",
+      "document": "Document (PDF or photo, up to 5 MB)",
+      "documentOptional": "Document (optional — PDF or photo, up to 5 MB)",
+      "documentHint": "Stored privately. Only you and KhaiKhai reviewers can open it.",
+      "documentReplaceHint": "Leave empty to keep the current document, or choose a file to replace it.",
+      "note": "Note for the reviewer",
+      "noteHint": "For this item, describe how you meet it (for example, where you keep supplier receipts).",
+      "submit": "Submit for review",
+      "submitted": "Submitted. A reviewer will check it.",
+      "locked": "A reviewer is checking this right now. You can update it after their decision.",
+      "documentLabel": "Document",
+      "view": "View document",
+      "reviewNote": "Reviewer's note",
+      "update": "Update and resubmit",
+      "start": "Add details"
+    },
+    "history": {
+      "title": "History",
+      "kitchen": "You",
+      "reviewer": "Reviewer"
+    },
+    "temperature": {
+      "title": "Temperature log",
+      "intro": "Set a safe range for each fridge, freezer or hot-holding unit, then log readings. Readings outside the range are flagged.",
+      "unitLabel": "{name} ({min} to {max} °C)",
+      "addUnitTitle": "Add a fridge, freezer or hot-holding unit",
+      "unitName": "Name",
+      "unitPlaceholder": "e.g. Main fridge",
+      "min": "Lowest safe °C",
+      "max": "Highest safe °C",
+      "addUnit": "Add unit",
+      "unitSaved": "Unit added.",
+      "unit": "Unit",
+      "reading": "Reading (°C)",
+      "note": "Note (optional)",
+      "log": "Log reading",
+      "logged": "Reading logged — within range.",
+      "outOfRange": "Logged — this reading is OUTSIDE the safe range. Check the unit and move food if needed.",
+      "recent": "Recent readings",
+      "when": "When",
+      "result": "Result",
+      "ok": "In range",
+      "out": "Out of range ({min}–{max} °C)",
+      "empty": "No readings yet."
+    },
+    "checklist": {
+      "title": "Today's hygiene checklist",
+      "intro": "For {date} (your kitchen's local date). Tick what you have done; save as often as you like.",
+      "items": {
+        "handwash": "Hands washed; soap and clean towels available",
+        "surfaces": "Work surfaces and utensils cleaned and sanitised",
+        "fridge": "Fridge and freezer temperatures checked",
+        "separate": "Raw and cooked food stored apart",
+        "pests": "No signs of pests",
+        "waste": "Waste covered and removed",
+        "health": "Nobody cooking is unwell"
+      },
+      "note": "Note (optional)",
+      "save": "Save checklist",
+      "saved": "Checklist saved."
+    },
+    "review": {
+      "formLabel": "Review {name}",
+      "decision": "Decision",
+      "note": "Note to the kitchen",
+      "noteHint": "Required for \"Needs attention\" and \"Information required\".",
+      "saved": "Decision saved.",
+      "submit": "Save decision"
+    },
+    "admin": {
+      "title": "Compliance review",
+      "forbidden": "Your account can't review compliance documents.",
+      "intro": "Check what kitchens submitted against their documents. Approving means you saw a matching document — every decision is audited.",
+      "queue": "Awaiting review ({count})",
+      "queueEmpty": "Nothing waiting for review.",
+      "decided": "Recently decided",
+      "kitchenNote": "Kitchen's note",
+      "requirements": "Requirement list",
+      "requirementsIntro": "Each entry must cite an official https source and the date you checked it. Turn an entry off rather than deleting it.",
+      "inactive": "off",
+      "newRequirement": "Add a requirement",
+      "code": "Code",
+      "codeHint": "Lowercase letters, digits and _ — cannot change later.",
+      "appliesTo": "Applies to",
+      "applies": {
+        "all": "All kitchens",
+        "packaged": "Packaged food",
+        "catering": "Catering"
+      },
+      "sortOrder": "Order",
+      "titleEn": "Title (English)",
+      "titleBn": "Title (Bangla)",
+      "descriptionEn": "Description (English)",
+      "descriptionBn": "Description (Bangla)",
+      "sourceTitle": "Source title",
+      "sourceUrl": "Source URL (https)",
+      "checkedOn": "Checked on",
+      "confidence": "Confidence",
+      "conf": {
+        "high": "High",
+        "medium": "Medium"
+      },
+      "needsDocument": "Needs a document",
+      "active": "Shown to kitchens",
+      "saved": "Saved.",
+      "save": "Save",
+      "create": "Create"
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "notConfigured": "The database isn't connected yet.",
+      "signInRequired": "Please sign in again.",
+      "forbidden": "Your account can't do that.",
+      "invalid": "Some values are invalid. Check dates and lengths.",
+      "not_found": "That item wasn't found.",
+      "bad_state": "This can't be changed right now — reload the page.",
+      "document_required": "Please attach the document.",
+      "details_required": "Add a reference, a note or a document.",
+      "already_expired": "That expiry date has passed — submit the renewed document.",
+      "note_required": "Please add a note for the kitchen.",
+      "duplicate": "That name or code already exists.",
+      "fileType": "Only PDF, JPG, PNG or WebP files.",
+      "fileSize": "The file is larger than 5 MB.",
+      "fileUpload": "The file couldn't be uploaded. Please try again."
     }
   }
 }
