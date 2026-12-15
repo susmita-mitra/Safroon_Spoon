@@ -6,7 +6,7 @@ import type { Permission, Role } from "@/lib/auth/roles";
  * imports so the pure parts (routing, guardrails, orchestration) are unit-testable.
  */
 
-export const AGENT_IDS = ["support", "menu", "pricing"] as const;
+export const AGENT_IDS = ["support", "menu", "pricing", "catering", "compliance", "marketing", "operations"] as const;
 export type AgentId = (typeof AGENT_IDS)[number];
 export type AgentChoice = AgentId | "auto";
 

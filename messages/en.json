@@ -1968,12 +1968,20 @@
       "auto": "Let KhaiKhai AI decide",
       "support": "Customer support",
       "menu": "Menu intelligence",
-      "pricing": "Pricing"
+      "pricing": "Pricing",
+      "catering": "Catering",
+      "compliance": "Compliance guidance",
+      "marketing": "Marketing",
+      "operations": "Operations"
     },
     "agentHelp": {
       "support": "Your orders, deliveries, refunds and how the app works.",
       "menu": "Menu quality checks and draft dish descriptions for your kitchen.",
-      "pricing": "Costs, margins and price suggestions from your saved costings."
+      "pricing": "Costs, margins and price suggestions from your saved costings.",
+      "catering": "Open catering requests, guest counts, package estimates and quote advice.",
+      "compliance": "What your Compliance centre still needs: missing, expiring or flagged items.",
+      "marketing": "Bengali and English captions and promotional copy from your real dishes.",
+      "operations": "This week’s orders against capacity, pending decisions and today’s prep list."
     },
     "canHelp": "What I can help with",
     "pastChats": "Your chats",
@@ -2015,7 +2023,11 @@
     "citations": {
       "menu": "Menu",
       "pricing": "Pricing calculator",
-      "knowledge": "Kitchen knowledge"
+      "knowledge": "Kitchen knowledge",
+      "catering": "Catering",
+      "compliance": "Compliance centre",
+      "kitchenOrders": "Kitchen orders",
+      "approvals": "AI approvals"
     },
     "answers": {
       "unavailable": "I couldn’t read your records just now. Please try again in a moment.",
@@ -2061,7 +2073,56 @@
         "belowCost": "Priced below cost!",
         "lowMargin": "Thin margin.",
         "atTarget": "For a {target} margin: {price}.",
-        "applyNote": "These are suggestions. To change a price, use Apply on the Pricing page."
+        "applyNote": "These are suggestions. To change a price, use Apply on the Pricing page.",
+        "proposal": {
+          "created": "I prepared a price change for your approval: {costing} — {from} → {to}. Nothing has changed yet; approve or reject it on the AI approvals page.",
+          "duplicate": "A price change for {costing} is already waiting for your approval on the AI approvals page. Nothing has changed yet.",
+          "no_change": "The dish linked to {costing} already has the suggested price, so there is nothing to approve.",
+          "not_found": "I couldn’t prepare that price change. Check the costing and its dish on the Pricing page.",
+          "no_target": "The costing {costing} is not linked to a dish size yet. Link it on the Pricing page, then ask me again.",
+          "no_match": "Tell me which saved costing to use, by its exact name, and I’ll prepare the price change for your approval."
+        }
+      },
+      "catering": {
+        "off": "Your kitchen is not taking catering requests. You can turn catering on from the Catering page.",
+        "noRequests": "You have no open catering requests right now.",
+        "intro": "Open catering requests ({count}):",
+        "line": "{event} on {date} — {guests} guests — {status}.",
+        "tooSoon": "Shorter than your lead time.",
+        "outsideRange": "Outside your guest range.",
+        "estimate": "Package estimates: {list}.",
+        "noPackages": "Tip: add catering packages so customers (and I) can price events quickly.",
+        "quoteNote": "Estimates are price per person × guests. You build and send the quote yourself on the request page."
+      },
+      "compliance": {
+        "allGood": "Nothing in your Compliance centre needs action right now.",
+        "intro": "{count} items in your Compliance centre need attention:",
+        "alert": {
+          "missing": "document not added yet",
+          "expired": "expired — renew it",
+          "expiring": "expires in {days} days",
+          "action": "a reviewer asked for changes"
+        },
+        "hygiene": "Today’s hygiene checklist is not done yet.",
+        "disclaimer": "This is guidance only — KhaiKhai’s review is not approval by any authority. When unsure, check with the issuing office."
+      },
+      "marketing": {
+        "noDishes": "Publish a few dishes first, then I can write promotional copy from them.",
+        "caption": "Draft: Home-cooked with love at {kitchen}, {city}! Try {dishes} — order fresh on KhaiKhai. #HomeCooked #KhaiKhai",
+        "note": "This is a draft for you to edit and post yourself — KhaiKhai does not publish anything."
+      },
+      "operations": {
+        "paused": "Your kitchen is currently not accepting orders (paused or closed).",
+        "awaiting": "{count} orders are waiting for you to accept or decline:",
+        "overLimit": "{date}: {count} orders — over your limit of {limit}.",
+        "atLimit": "{date}: {count} orders — at your limit of {limit}.",
+        "closedDay": "{date}: {count} orders fall on a day you marked closed.",
+        "prep": {
+          "today": "Prep for today ({date}):",
+          "tomorrow": "Prep for tomorrow ({date}):"
+        },
+        "calm": "{count} orders in the next 7 days and no capacity problems.",
+        "empty": "No orders in the next 7 days yet."
       }
     },
     "settingsLink": "AI privacy and memory settings",
@@ -2138,6 +2199,54 @@
         "catering": "Catering",
         "allergens": "Allergens",
         "other": "Other"
+      }
+    },
+    "approvalsLink": "AI approvals ({count} waiting)",
+    "approvals": {
+      "title": "AI approvals",
+      "backToAssistant": "Back to the assistant",
+      "intro": "The assistant can only PREPARE a price change. Nothing changes until someone on your kitchen team approves it here; approving applies the costing’s suggested price, exactly as the Apply button on the Pricing page does, and is recorded in the audit log.",
+      "unavailable": "Approvals are unavailable right now.",
+      "pending": "Waiting for a decision ({count})",
+      "nonePending": "Nothing is waiting for approval.",
+      "requested": "prepared {when}",
+      "expires": "expires {when}",
+      "change": "{from} → {to}",
+      "note": "Note (optional)",
+      "approve": "Approve…",
+      "reject": "Reject",
+      "confirmTitle": "Confirm price change",
+      "confirmText": "Change the price of {summary} from {from} to {to}?",
+      "confirmApprove": "Yes, change the price",
+      "back": "Back",
+      "cannotDecide": "Only team members who can edit the menu can decide.",
+      "history": "Decided",
+      "noteLine": "Note: {note}",
+      "status": {
+        "pending": "Waiting",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "failed": "Not applied",
+        "expired": "Expired"
+      },
+      "failure": {
+        "stale": "Not applied: the dish price or the costing changed after the request was prepared.",
+        "other": "Not applied: the change could not be made."
+      },
+      "done": {
+        "approved": "Approved — the new price is live.",
+        "rejected": "Rejected — nothing changed."
+      },
+      "errors": {
+        "generic": "Something went wrong. Please try again.",
+        "notConfigured": "This server is not set up for that.",
+        "signInRequired": "Please sign in again.",
+        "forbidden": "Your account cannot decide on price changes.",
+        "invalid": "Please check the note (up to 500 characters).",
+        "not_found": "This request no longer exists.",
+        "already_decided": "Someone already decided on this request.",
+        "expired": "This request has expired. Ask the assistant again if you still want it.",
+        "stale": "Not applied: the dish price or the costing changed since the request was prepared."
       }
     }
   }

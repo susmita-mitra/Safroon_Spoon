@@ -146,3 +146,10 @@ Owner decisions: any kitchen opts in (home chefs gain `catering.*` permissions);
 | `business_knowledge` | Kitchen notes for the assistant: kind, title, body, `is_public`, generated tsvector. Public notes of active kitchens readable by anyone; private by members. `save_business_knowledge` / `delete_business_knowledge` (`business.manage_own` + membership, ≤ 100). |
 | `search_business_knowledge(biz, query, limit)` | SECURITY INVOKER FTS within one kitchen (RLS decides visibility). |
 | `ai_record_exchange` (replaced) | As 0022 + deletes the caller's chats idle ≥ 180 days. |
+
+## AI approval queue (0024 · Phase 4 Milestone 2 part C) — not applied yet
+| Object | Purpose / rules |
+|---|---|
+| `ai_approval_requests` | AI-prepared actions; only `apply_price` (owner decision). Calc, variant, currency, from → to price, summary, status pending / approved / rejected / failed / expired, decider, note, 7-day expiry. One pending per variant. Members read. |
+| `create_ai_price_approval(calc, variant)` | Members with `pricing.use` + `menu.manage_own`; same kitchen + currency; never changes a price. |
+| `decide_ai_approval(id, approve, note)` | Same permissions; approve → `apply_pricing_suggestion` as the caller (audited) unless stale (dish price or costing changed) or expired; never raises. |

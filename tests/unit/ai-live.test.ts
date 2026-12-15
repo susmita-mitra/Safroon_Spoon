@@ -44,4 +44,23 @@ describe.skipIf(!live || !fileEnv.GEMINI_API_KEY)("live Gemini", () => {
     expect(out.answer).toMatch(/[ঀ-৿]/);
     expect(out.answer).toMatch(/প্রস্তুত/);
   }, 30000);
+
+  it("marketing agent writes a Bengali caption from real dishes only", async () => {
+    const provider = createGeminiProvider(fileEnv.GEMINI_API_KEY, fileEnv.GEMINI_MODEL || "gemini-3.5-flash-lite");
+    const tools = {
+      marketing_context: { ...fixedTool("marketing_context", { kitchen: "রুমার রান্নাঘর", tagline: null, city: "ঢাকা", cuisines: ["bengali"], dishes: [{ name: "মুরগির ভুনা", price: "৳৩৫০", dietary: [] }, { name: "সবজি খিচুড়ি", price: "৳২২০", dietary: ["নিরামিষ"] }] }), requires: ["marketing.use"] as const, needsKitchen: true },
+      kitchen_knowledge: { ...fixedTool("kitchen_knowledge", { kitchen: "রুমার রান্নাঘর", entries: [] }), needsKitchen: true },
+    } as unknown as Record<string, ToolDefinition>;
+    const out = await runAssistant(
+      { userId: "u", roles: ["home_chef"], locale: "bn", kitchen: { id: "k", name: "রুমার রান্নাঘর", memberRole: "owner" } },
+      { message: "আমার কিচেনের জন্য একটা ফেসবুক পোস্টের ক্যাপশন লিখে দাও", choice: "auto", history: [] },
+      { provider, agents: AGENTS, tools, timeoutMs: 20000, takeQuota: async () => ({ ok: true }), env: async () => env },
+    );
+    expect(out.kind).toBe("answer");
+    if (out.kind !== "answer") return;
+    console.log(`[live] agent=${out.agent} provider=${out.provider} status=${out.run.status} reason=${out.run.fallback_reason} ms=${out.run.latency_ms}\n${out.answer}`);
+    expect(out.agent).toBe("marketing");
+    expect(out.provider).toBe("gemini");
+    expect(out.answer).toMatch(/ভুনা|খিচুড়ি/);
+  }, 30000);
 });

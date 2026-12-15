@@ -48,6 +48,13 @@ Last updated: 2026-12-09 (Phase 2 · Milestone 5 + landing redesign, local only)
   - Retention deletes a user's idle chats only when that user next uses the assistant (no scheduled job until Phase 5).
   - Kitchen notes are not moderated; the form warns against personal data but cannot detect it reliably.
   - Knowledge search is word-based FTS ('simple'): no stemming, no synonyms, no embeddings.
+- **AI agents M2-B/C (`0024`) are built locally but NOT live until applied.** Limits:
+  - The new kitchen tools (catering, compliance, marketing, operations, price proposals) query Supabase through the
+    RLS client; they are unit-tested with fake tools only — not yet exercised against the live database.
+  - Agents plan tools with rules (no model-chosen tool calls); one agent answers per question (no multi-agent handoff).
+  - Only price changes can be proposed; menu text, quotes and availability changes stay manual (owner decision).
+  - A price proposal needs a costing already linked to a dish size; the costing is matched by its exact name.
+  - Gemini latency on the free tier varied from 1.5 s to 9 s in live checks.
 - **Not built yet:**
   admin (`/admin/*`), automation, demos, governance routes.
   - Public nav/footer targets still not built (`/how-it-works`, `/become-a-chef`, `/pricing`, `/about`, `/contact`)

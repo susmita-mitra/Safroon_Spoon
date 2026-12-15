@@ -8,11 +8,13 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
   addAiMemoryAction,
+  decideApprovalAction,
   deleteAiMemoryAction,
   deleteKnowledgeAction,
   saveKnowledgeAction,
   setAiConsentAction,
   type AiSettingsState,
+  type ApprovalState,
 } from "../actions";
 
 const INIT: AiSettingsState = { error: null };
@@ -21,7 +23,8 @@ const control = "h-11 w-full rounded-xl border border-input bg-card px-3 text-ba
 function keep(action: (fd: FormData) => void, after?: () => void) {
   return (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const fd = new FormData(e.currentTarget);
+    // Include the clicked button (approve vs reject carry their decision as name/value).
+    const fd = new FormData(e.currentTarget, (e.nativeEvent as SubmitEvent).submitter);
     startTransition(() => action(fd));
     after?.();
   };
@@ -183,6 +186,44 @@ export function DeleteKnowledgeButton({ id, title }: { id: string; title: string
         </Button>
       )}
       <Status state={state} />
+    </form>
+  );
+}
+
+/** Approve (two-step) or reject an AI-prepared price change. */
+export function ApprovalDecision({ id, from, to, summary }: { id: string; from: string; to: string; summary: string }) {
+  const t = useTranslations("ai.approvals");
+  const te = useTranslations("ai.approvals.errors");
+  const [state, action, pending] = useActionState(decideApprovalAction, { error: null } as ApprovalState);
+  const [confirming, setConfirming] = useState(false);
+  const uid = useId();
+  return (
+    <form onSubmit={keep(action, () => setConfirming(false))} className="space-y-2">
+      <input type="hidden" name="id" value={id} />
+      <label htmlFor={`${uid}-n`} className="text-sm font-semibold">{t("note")}</label>
+      <Input id={`${uid}-n`} name="note" maxLength={500} className="h-10 rounded-xl" />
+      {confirming ? (
+        <div role="group" aria-label={t("confirmTitle")} className="space-y-2 rounded-2xl bg-secondary/60 p-3">
+          <p className="text-sm font-semibold">{t("confirmText", { summary, from, to })}</p>
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit" name="decision" value="approve" size="sm" disabled={pending} aria-busy={pending} className="rounded-full">
+              {pending ? <Loader2 aria-hidden className="size-4 animate-spin" /> : <Check aria-hidden className="size-4" />}{t("confirmApprove")}
+            </Button>
+            <Button type="button" size="sm" variant="outline" onClick={() => setConfirming(false)} className="rounded-full">{t("back")}</Button>
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" size="sm" onClick={() => setConfirming(true)} className="rounded-full">
+            <Check aria-hidden className="size-4" />{t("approve")}
+          </Button>
+          <Button type="submit" name="decision" value="reject" size="sm" variant="outline" disabled={pending} className="rounded-full">
+            <X aria-hidden className="size-4" />{t("reject")}
+          </Button>
+        </div>
+      )}
+      {state.error ? <p role="alert" className="text-sm font-medium text-destructive">{te(state.error)}</p> : null}
+      <p role="status" className={state.done ? "text-sm font-medium text-success" : "sr-only"}>{state.done ? t(`done.${state.done}`) : ""}</p>
     </form>
   );
 }

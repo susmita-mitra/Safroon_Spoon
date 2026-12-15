@@ -1,7 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import type { DishDetailsData, MenuIssue, MenuReviewData } from "@/ai/agents/menu";
-import type { PricingOverviewData } from "@/ai/agents/pricing";
+import type { PriceProposalData, PricingOverviewData } from "@/ai/agents/pricing";
 import type { HelpData, OrderLookupData, RecentOrdersData } from "@/ai/agents/support";
 import { searchHelp } from "@/ai/knowledge/help";
 import type { AiEnv, ToolDefinition } from "@/ai/types";
@@ -10,6 +10,7 @@ import { computePricing, marginAt } from "@/lib/pricing";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getEditorItem, getMenuReference, listEditorMenu } from "@/server/menu/queries";
 import { getOrder, listMyOrders } from "@/server/orders/queries";
+import { KITCHEN_TOOLS } from "./kitchen-tools";
 import { listCalculations, listPriceableVariants } from "@/server/pricing/queries";
 
 /**
@@ -190,6 +191,43 @@ const dishDetails: ToolDefinition<z.ZodObject<{ query: z.ZodString }>> = {
   },
 };
 
+/**
+ * Prepares (never applies) a price change for human approval (0024). Matches the costing
+ * named in the question; it must already be linked to a dish size. The request then waits
+ * on /app/ai-assistant/approvals for a member with pricing.use + menu.manage_own.
+ */
+const proposePriceChange: ToolDefinition<z.ZodObject<{ query: z.ZodString }>> = {
+  name: "propose_price_change",
+  requires: ["pricing.use", "menu.manage_own"],
+  needsKitchen: true,
+  input: z.object({ query: z.string().min(1).max(300) }),
+  async run(ctx, { query }, env) {
+    const calcs = await listCalculations(ctx.kitchen!.id);
+    if (!calcs) return unavailable();
+    const q = norm(query);
+    const calc = calcs.filter((c) => q.includes(norm(c.name))).sort((a, b) => b.name.length - a.name.length)[0];
+    const approvals = { label: env.t("ai.citations.approvals"), href: "/app/ai-assistant/approvals" };
+    if (!calc) return { data: { status: "no_match" } satisfies PriceProposalData, citations: [{ label: env.t("ai.citations.pricing"), href: "/app/pricing" }] };
+    if (!calc.variantId) return { data: { status: "no_target", costing: calc.name } satisfies PriceProposalData, citations: [{ label: env.t("ai.citations.pricing"), href: "/app/pricing" }] };
+    const supabase = await createSupabaseServerClient();
+    if (!supabase) return unavailable();
+    const { data, error } = await supabase.rpc("create_ai_price_approval", { p_calc_id: calc.id, p_variant_id: calc.variantId });
+    if (error) return unavailable();
+    const r = data as { ok: boolean; error?: string; duplicate?: boolean; from_price_minor?: number; to_price_minor?: number; currency?: string };
+    if (!r.ok) {
+      const status: PriceProposalData["status"] = r.error === "no_change" ? "no_change" : "not_found";
+      return { data: { status, costing: calc.name } satisfies PriceProposalData, citations: [] };
+    }
+    const out: PriceProposalData = {
+      status: r.duplicate ? "duplicate" : "created",
+      costing: calc.name,
+      from: r.from_price_minor === undefined ? undefined : fmtMoney(Number(r.from_price_minor), String(r.currency).trim(), env),
+      to: r.to_price_minor === undefined ? undefined : fmtMoney(Number(r.to_price_minor), String(r.currency).trim(), env),
+    };
+    return { data: out, citations: [approvals] };
+  },
+};
+
 const kitchenKnowledge: ToolDefinition<z.ZodObject<{ query: z.ZodString }>> = {
   name: "kitchen_knowledge",
   requires: [],
@@ -242,5 +280,5 @@ const pricingOverview: ToolDefinition<z.ZodObject<{ targetMarginBp: z.ZodOptiona
 };
 
 export const TOOLS: Record<string, ToolDefinition> = Object.fromEntries(
-  [orderLookup, recentOrders, helpSearch, menuReview, dishDetails, pricingOverview, kitchenKnowledge].map((t) => [t.name, t as unknown as ToolDefinition]),
+  [...([orderLookup, recentOrders, helpSearch, menuReview, dishDetails, pricingOverview, proposePriceChange, kitchenKnowledge] as unknown as ToolDefinition[]), ...KITCHEN_TOOLS].map((t) => [t.name, t]),
 );

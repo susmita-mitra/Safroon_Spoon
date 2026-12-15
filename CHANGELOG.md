@@ -4,6 +4,22 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Phase 4 · Milestone 2 parts B + C — all seven agents, approval queue (2026-12-15, local; migrations NOT yet applied)
+- **Agents** (deterministic fallbacks, tool-made citations): Catering (open requests, lead-time / guest-range flags,
+  package estimates = price per person × guests in code), Compliance Guidance (statuses, missing / expired / expiring /
+  flagged items, today's hygiene checklist — never document names, numbers or notes; never approves), Marketing
+  (bn/en drafts from the kitchen's real published dishes; nothing is posted), Operations (7-day orders vs daily
+  capacity and closures, orders awaiting a decision, prep list for today and tomorrow). Rule + model routing for all 7.
+- **`0024_ai_approvals`**: `ai_approval_requests` (member read), `create_ai_price_approval` (prepares only; one
+  pending per dish size; `no_change` when already priced), `decide_ai_approval` (approve = the audited
+  `apply_pricing_suggestion` as the caller, refused as `stale` if the dish price or costing changed; reject; 7-day
+  expiry; never raises). The Pricing agent prepares a request when asked to apply/change a price.
+- **UI**: `/app/ai-assistant/approvals` (pending with two-step approve, reject with note, decided history); assistant
+  shows "AI approvals (n waiting)" to pricing users.
+- Prompt rule: never mention data field names (a live answer had echoed "statusLabel").
+- Tests: unit 35 (all agents routed + deterministic, proposal only on apply intent), DB 5 (approval gating, apply,
+  stale, expiry, isolation), live Gemini 2/2 (Bengali marketing caption used only the real dishes). Verify ✔ (411).
+
 ### Phase 4 · Milestone 2 part A — consent, memory, kitchen knowledge (2026-12-15, local; migration NOT yet applied)
 Owner decisions: Gemini is **opt-in per user** (undecided = built-in rules only); only price changes will use the
 approval queue (part C).

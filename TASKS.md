@@ -2,7 +2,7 @@
 
 Status: `[x]` done & verified · `[~]` in progress / partial · `[ ]` not started · `[!]` blocked (reason given)
 Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
-**Current gate:** Phase 4 · Milestone 1 (AI core: provider, orchestrator, tool registry, guardrails, Support/Menu/Pricing agents, `/app/ai-assistant`) built and verified locally (2026-12-15). Migrations `0015`–`0022` are **live** (0022 applied by the owner 2026-12-15, probe-confirmed). M2 owner decisions (2026-12-15): Gemini use is **opt-in per user**; only **price changes** go through the AI approval queue. Next: M2 (Catering, Compliance Guidance, Marketing, Operations agents + approval queue + memory/consent), then M3 Marketing Studio, M4 MCP (personal access tokens).
+**Current gate:** Phase 4 · Milestone 2 (consent + memory + kitchen knowledge, all 7 agents, price-change approval queue) built and verified locally (2026-12-15). Migrations `0015`–`0022` are **live**; `0023_ai_memory` and `0024_ai_approvals` are **not applied yet** (owner applies `supabase/combined/apply.sql`). Owner decisions (2026-12-15): Gemini opt-in per user; only price changes use the approval queue. Next: M3 Marketing Studio, then M4 MCP (personal access tokens).
 
 ---
 
@@ -218,15 +218,15 @@ simulation, CRM/messages, ledger & simulated payouts.
 Owner decisions (2026-12-15): order Core → agents → Studio → MCP; MCP auth = personal access tokens; no LangChain (ADR-005); Gemini key supplied (model `gemini-3.5-flash-lite`).
 - [x] Provider layer: Gemini (`@google/genai` 3.9, JSON mode + schema, hard timeout) + deterministic fallback per agent; per-user + platform daily quotas (`ai_usage_counters`, `0022`), usage notice (M1)
 - [x] Orchestrator: rules → model intent routing (clamped to allowed agents), deterministic tool plans, Zod I/O, run logging without content (`ai_agent_runs`), timeout / invalid / unsafe-output fallbacks (M1) · multi-agent handoffs — M2
-- [~] Agents: Customer Support ✔ · Menu Intelligence ✔ · Pricing ✔ (M1) · Catering · Compliance Guidance · Marketing · Operations (M2)
+- [x] Agents: Customer Support · Menu Intelligence · Pricing (M1) · Catering · Compliance Guidance · Marketing · Operations (M2-B) — all with deterministic fallbacks
 - [x] Tool registry: allowlisted per agent, Zod-validated, permission-checked at call time, tenant-scoped via the verified kitchen, RLS client only (M1; 6 read tools)
-- [ ] Human approval queue (`ai_approval_requests`) for consequential actions
+- [x] Human approval queue (`ai_approval_requests`, `0024`): the assistant prepares price changes only (owner decision); a member with pricing + menu rights approves on `/app/ai-assistant/approvals`; approval runs the audited, stale-guarded apply; 7-day expiry (M2-C)
 - [x] Knowledge & memory: `business_knowledge` (kitchen notes, public/private, tenant-scoped FTS incl. Bengali), conversation memory (chat history), user preference memory (user-typed, consent-gated), opt-in Gemini consent, inspection + deletion, 180-day chat retention (M2-A, `0023`) · operational memory = live records via tools
-- [~] Prompt-injection defences (data quoting, untrusted-content rules, action-claim filter, tool-made citations), PII redaction (e-mail/phone, Bengali digits) (M1) · compliance data stays out of tools until the M2 agent
+- [x] Prompt-injection defences (data quoting, untrusted-content rules, action-claim filter, tool-made citations), PII redaction (e-mail/phone, Bengali digits); the Compliance agent sees statuses/expiries only — never document names, numbers or notes
 - [ ] MCP server (`@modelcontextprotocol/sdk`) exposing allowlisted tools with same auth
 - [ ] AI Marketing Studio (bn/en, tone/audience, edit/regenerate/copy/export/save/history; no external publishing)
-- [~] /app/ai-assistant UI with citations, provider label, quota display, private chats + delete (M1) · pending approvals (M2)
-- [~] Tests: routing, structured output, permissions, missing key, rate limit, timeout, invalid model output, fallback, chat isolation (M1: 22 unit + 7 DB + opt-in live Gemini) · memory isolation, approval gating (M2)
+- [x] /app/ai-assistant UI with citations, provider label, quota display, private chats + delete (M1), consent card, settings, pending-approvals link (M2)
+- [x] Tests: routing, structured output, permissions, missing key, rate limit, timeout, invalid model output, fallback, chat + memory isolation, approval gating (35 unit, 20 DB, 2 opt-in live Gemini)
 - [x] LangChain.js not used (ADR-005 confirmed by the owner 2026-12-15)
 
 ## Phase 5 — Governance & automation (§4 admin, §9, §15, §19)

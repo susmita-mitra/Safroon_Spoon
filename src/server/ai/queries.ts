@@ -107,3 +107,52 @@ export async function listBusinessKnowledge(businessId: string): Promise<Knowled
   if (error) return undefined;
   return (data ?? []).map((k) => ({ id: k.id, kind: k.kind as KnowledgeEntry["kind"], title: k.title, body: k.body, isPublic: k.is_public, updatedAt: k.updated_at }));
 }
+
+export interface ApprovalRequest {
+  id: string;
+  businessId: string;
+  kitchenName: string;
+  summary: string;
+  currency: string;
+  fromPriceMinor: number;
+  toPriceMinor: number;
+  status: "pending" | "approved" | "rejected" | "failed" | "expired";
+  failureReason: string | null;
+  decisionNote: string | null;
+  createdAt: string;
+  decidedAt: string | null;
+  expiresAt: string;
+}
+
+/** AI-prepared requests for every kitchen the caller belongs to (RLS). undefined = unavailable. */
+export async function listApprovalRequests(): Promise<ApprovalRequest[] | undefined> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return undefined;
+  const { data, error } = await supabase
+    .from("ai_approval_requests")
+    .select("id, business_id, summary, currency, from_price_minor, to_price_minor, status, failure_reason, decision_note, created_at, decided_at, expires_at, businesses(name)")
+    .order("created_at", { ascending: false })
+    .limit(100);
+  if (error) return undefined;
+  const now = Date.now();
+  return (data ?? []).map((r) => {
+    const b = (Array.isArray(r.businesses) ? r.businesses[0] : r.businesses) as { name: string } | null;
+    const pending = r.status === "pending";
+    return {
+      id: r.id,
+      businessId: r.business_id,
+      kitchenName: b?.name ?? "",
+      summary: r.summary,
+      currency: String(r.currency).trim(),
+      fromPriceMinor: Number(r.from_price_minor),
+      toPriceMinor: Number(r.to_price_minor),
+      // A pending request past its expiry is shown as expired (decide_ai_approval enforces it).
+      status: pending && Date.parse(r.expires_at) < now ? "expired" : (r.status as ApprovalRequest["status"]),
+      failureReason: r.failure_reason,
+      decisionNote: r.decision_note,
+      createdAt: r.created_at,
+      decidedAt: r.decided_at,
+      expiresAt: r.expires_at,
+    };
+  });
+}

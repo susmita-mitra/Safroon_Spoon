@@ -7,7 +7,8 @@ import type { Session } from "@/lib/auth/session";
 import { serverEnv } from "@/lib/env.server";
 import { cn } from "@/lib/utils";
 import { buildAiContext, isGeminiConfigured } from "@/server/ai/assistant";
-import { getAiConsent, getAiUsageToday, listAiConversations } from "@/server/ai/queries";
+import { can } from "@/lib/auth/roles";
+import { getAiConsent, getAiUsageToday, listAiConversations, listApprovalRequests } from "@/server/ai/queries";
 import { listMyKitchens } from "@/server/kitchens/queries";
 import { intlLocale } from "@/features/catering/components/catering-views";
 import { AskForm } from "./assistant-forms";
@@ -16,12 +17,13 @@ import { ConsentChoice } from "./settings-forms";
 /** Everything around a chat: what the assistant may do for THIS user, usage, past chats. */
 export async function loadAssistantFrame(session: Session) {
   const locale = (await getLocale()) === "bn" ? "bn" : "en";
-  const [ctx, kitchens, used, conversations, consent] = await Promise.all([
+  const [ctx, kitchens, used, conversations, consent, approvals] = await Promise.all([
     buildAiContext(session, locale, null),
     listMyKitchens(session.userId),
     getAiUsageToday(session.userId),
     listAiConversations(),
     getAiConsent(session.userId),
+    can(session.roles, "pricing.use") ? listApprovalRequests() : Promise.resolve(null),
   ]);
   return {
     agents: allowedAgents(ctx, AGENTS),
@@ -32,6 +34,8 @@ export async function loadAssistantFrame(session: Session) {
     gemini: isGeminiConfigured(),
     /** Gemini answers only after the user opted in (owner decision 2026-12-15). */
     consent,
+    /** null = not a pricing user; number = AI-prepared changes waiting for a human. */
+    pendingApprovals: approvals ? approvals.filter((a) => a.status === "pending").length : null,
     conversations,
   };
 }
@@ -53,7 +57,12 @@ export async function AssistantNotice({ frame }: { frame: AssistantFrame }) {
       <p className="mt-3 text-sm font-semibold" role="status">
         {frame.used === null ? t("usageUnknown") : t("usage", { used: frame.used, limit: frame.limit })}
       </p>
-      <Link href="/app/ai-assistant/settings" className="mt-2 inline-block text-sm font-semibold text-primary underline underline-offset-4">{t("settingsLink")}</Link>
+      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+        <Link href="/app/ai-assistant/settings" className="text-sm font-semibold text-primary underline underline-offset-4">{t("settingsLink")}</Link>
+        {frame.pendingApprovals !== null ? (
+          <Link href="/app/ai-assistant/approvals" className="text-sm font-semibold text-primary underline underline-offset-4">{t("approvalsLink", { count: frame.pendingApprovals })}</Link>
+        ) : null}
+      </div>
       {frame.gemini && frame.consent && frame.consent.useGemini === null ? (
         <div className="mt-4 rounded-2xl bg-secondary/60 p-4">
           <h3 className="font-bold">{t("consent.title")}</h3>

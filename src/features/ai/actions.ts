@@ -153,3 +153,41 @@ export async function deleteKnowledgeAction(_prev: AiSettingsState, formData: Fo
   if (!id.success) return { error: "invalid" };
   return rpcAs("delete_business_knowledge", { p_id: id.data });
 }
+
+// ---------------------------------------------------------------- approvals (0024)
+
+export type ApprovalErrorKey = "generic" | "notConfigured" | "signInRequired" | "forbidden" | "invalid" | "not_found" | "already_decided" | "expired" | "stale";
+export interface ApprovalState {
+  error: ApprovalErrorKey | null;
+  done?: "approved" | "rejected";
+  at?: number;
+}
+
+const decideSchema = z.object({
+  id: z.uuid(),
+  decision: z.enum(["approve", "reject"]),
+  note: z.string().trim().max(500).default(""),
+});
+
+/** A human decision on an AI-prepared price change. Approve = the audited apply_pricing_suggestion. */
+export async function decideApprovalAction(_prev: ApprovalState, formData: FormData): Promise<ApprovalState> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return { error: "notConfigured" };
+  const session = await getSession();
+  if (!session) return { error: "signInRequired" };
+  if (!can(session.roles, "pricing.use") || !can(session.roles, "menu.manage_own")) return { error: "forbidden" };
+  const parsed = decideSchema.safeParse({ id: formData.get("id"), decision: formData.get("decision"), note: formData.get("note") ?? "" });
+  if (!parsed.success) return { error: "invalid" };
+  const { data, error } = await supabase.rpc("decide_ai_approval", { p_id: parsed.data.id, p_approve: parsed.data.decision === "approve", p_note: parsed.data.note || null });
+  if (error) {
+    console.error(`[ai] decide failed: ${error.code ?? "?"}`);
+    return { error: "generic" };
+  }
+  const r = data as { ok: boolean; error?: string; status?: "approved" | "rejected" };
+  refresh();
+  if (!r.ok) {
+    const known: ApprovalErrorKey[] = ["not_found", "already_decided", "expired", "stale", "invalid", "forbidden"];
+    return { error: known.includes(r.error as ApprovalErrorKey) ? (r.error as ApprovalErrorKey) : "generic", at: Date.now() };
+  }
+  return { error: null, done: r.status, at: Date.now() };
+}

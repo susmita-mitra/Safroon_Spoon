@@ -37,6 +37,22 @@ function makeDeps(over: Partial<OrchestratorDeps> = {}) {
     menu_review: tool("menu_review", ["menu.manage_own"], true, { kitchen: "Ruma's Kitchen", itemCount: 2, publishedCount: 1, reviewed: 2, items: [{ name: "Chicken bhuna", issues: ["missing_photo"] }] }),
     dish_details: tool("dish_details", ["menu.manage_own"], true, { found: false }),
     pricing_overview: tool("pricing_overview", ["pricing.use"], true, { kitchen: "x", targetMargin: null, calculations: [] }),
+    propose_price_change: tool("propose_price_change", ["pricing.use", "menu.manage_own"], true, { status: "created", costing: "Chicken bhuna (batch)", from: "৳300", to: "৳350" }),
+    kitchen_knowledge: tool("kitchen_knowledge", [], true, { kitchen: "x", entries: [] }),
+    catering_overview: tool("catering_overview", ["catering.quotes.manage_own"], true, {
+      kitchen: "x", acceptsCatering: true, guestRange: "20–200", leadDays: 7, packages: [{ name: "Classic", pricePerPerson: "৳450", guests: "20–100" }],
+      openRequests: [{ eventType: "Wedding", eventDate: "Sat 20 Dec", daysAway: 5, guestCount: 80, status: "New request", tooSoon: true, outsideGuestRange: false, estimates: [{ pkg: "Classic", total: "৳36,000" }] }],
+    }),
+    compliance_status: tool("compliance_status", ["compliance.manage_own"], true, {
+      kitchen: "x", requirements: [], alerts: [{ title: "Trade licence", kind: "expiring", days: 12 }], hygieneDoneToday: false,
+    }),
+    marketing_context: tool("marketing_context", ["marketing.use"], true, { kitchen: "Ruma", tagline: null, city: "Dhaka", cuisines: [], dishes: [{ name: "Chicken bhuna", price: "৳350", dietary: [] }] }),
+    operations_overview: tool("operations_overview", ["orders.fulfil_own"], true, {
+      kitchen: "x", acceptingOrders: true, temporarilyClosed: false,
+      days: [{ date: "Tue 16 Dec", orders: 12, limit: 10, overLimit: true, atLimit: false, closed: false }],
+      awaitingDecision: [{ orderNumber: "KK-123456-ABCDEF", scheduledFor: "Tue 6 pm" }],
+      prep: [{ day: "today", date: "Tue 16 Dec", items: [{ name: "Chicken bhuna", quantity: 14 }] }],
+    }),
   };
   const deps: OrchestratorDeps = {
     provider: null,
@@ -102,7 +118,7 @@ describe("routing", () => {
   });
   it("allows kitchen agents only with the permission AND a verified kitchen", () => {
     expect(allowedAgents(customer, AGENTS)).toEqual(["support"]);
-    expect(allowedAgents(chef, AGENTS)).toEqual(["support", "menu", "pricing"]);
+    expect(allowedAgents(chef, AGENTS)).toEqual(["support", "menu", "pricing", "catering", "compliance", "marketing", "operations"]);
     expect(allowedAgents(chefNoKitchen, AGENTS)).toEqual(["support"]);
   });
 });
@@ -206,6 +222,28 @@ describe("agents", () => {
     expect(out.kind === "answer" && out.agent).toBe("menu");
     expect(out.kind === "answer" && out.answer).toContain("ai.answers.menu.issue.missing_photo");
   });
+  it.each([
+    ["Any new catering requests for the wedding season?", "catering", ["ai.answers.catering.estimate", "ai.answers.catering.tooSoon", "ai.answers.catering.quoteNote"]],
+    ["আমার ট্রেড লাইসেন্সের মেয়াদ কবে শেষ?", "compliance", ["ai.answers.compliance.alert.expiring", "ai.answers.compliance.hygiene", "ai.answers.compliance.disclaimer"]],
+    ["Write a facebook caption for my kitchen", "marketing", ["ai.answers.marketing.caption", "Chicken bhuna (৳350)", "ai.answers.marketing.note"]],
+    ["What do I need to prep today?", "operations", ["ai.answers.operations.awaiting", "ai.answers.operations.overLimit", "14 × Chicken bhuna"]],
+  ])("routes %s to the right kitchen agent with a deterministic answer", async (message, agent, expected) => {
+    const out = await runAssistant(chef, { message, choice: "auto", history: [] }, makeDeps());
+    expect(out.kind === "answer" && out.agent).toBe(agent);
+    for (const e of expected) expect(out.kind === "answer" && out.answer).toContain(e);
+  });
+
+  it("prepares (never applies) a price change only when asked to apply one", async () => {
+    const deps = makeDeps();
+    const spy = vi.spyOn(deps.tools.propose_price_change, "run");
+    const look = await runAssistant(chef, { message: "What margin do I make?", choice: "pricing", history: [] }, deps);
+    expect(spy).not.toHaveBeenCalled();
+    expect(look.run.tools).toEqual(["pricing_overview"]);
+    const out = await runAssistant(chef, { message: "Apply the suggested price for Chicken bhuna (batch)", choice: "pricing", history: [] }, deps);
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(out.kind === "answer" && out.answer).toContain("ai.answers.pricing.proposal.created");
+  });
+
   it("parses a target margin in English or Bengali digits", () => {
     expect(parseTargetMarginBp("price for 30% margin")).toBe(3000);
     expect(parseTargetMarginBp("৩৫ শতাংশ লাভে দাম কত?")).toBe(3500);
