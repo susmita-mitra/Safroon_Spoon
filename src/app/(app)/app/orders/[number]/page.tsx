@@ -13,6 +13,7 @@ import { RefundDecisionForm, RefundRequestForm, ReorderButton, ReplyForm, Review
 import { OrderStatusBadge } from "@/features/orders/components/order-status-badge";
 import { customerCanCancel, isSimulatedMethod, nextKitchenStatuses, progressSteps } from "@/features/orders/status";
 import { getOrder } from "@/server/orders/queries";
+import { DeliveryPanel } from "@/features/delivery/components/delivery-panel";
 import { cn } from "@/lib/utils";
 
 const NUMBER = /^KK-\d{6}-[A-Z0-9]{6}$/;
@@ -137,6 +138,9 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/ap
             </a>
           ) : null}
         </section>
+      ) : null}
+      {order.fulfilment === "delivery" ? (
+        <DeliveryPanel orderId={order.id} orderNumber={order.orderNumber} orderStatus={order.status} isKitchen={!isCustomer} intl={intl} timeZone={order.kitchen.timeZone} />
       ) : null}
       {order.customerNotes ? <p className="mt-6 text-sm text-foreground/80">{t("customerNotes", { notes: order.customerNotes })}</p> : null}
 

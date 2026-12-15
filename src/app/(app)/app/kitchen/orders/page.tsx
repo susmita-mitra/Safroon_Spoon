@@ -62,8 +62,13 @@ export default async function KitchenOrdersPage() {
             <span className="font-bold tabular-nums">{formatPrice(o.totalMinor, o.currency, intl)}</span>
           </div>
         </div>
-        <div className="mt-4">
+        <div className="mt-4 flex flex-wrap items-center gap-3">
           <KitchenStatusForm orderId={o.id} orderNumber={o.orderNumber} next={nextKitchenStatuses(o.status, o.fulfilment)} />
+          {o.fulfilment === "delivery" && ["accepted", "preparing", "out_for_delivery"].includes(o.status) ? (
+            <Link href={`/app/orders/${o.orderNumber}#delivery-h`} className="inline-flex h-8 items-center rounded-full border border-border px-3 text-sm font-semibold text-primary hover:bg-muted">
+              {t("manageDelivery")}<span className="sr-only"> {o.orderNumber}</span>
+            </Link>
+          ) : null}
         </div>
       </li>
     );

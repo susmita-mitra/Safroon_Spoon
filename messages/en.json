@@ -809,7 +809,8 @@
       "rejectReason": "Reason for the customer (optional)",
       "confirmReject": "Reject {order}",
       "back": "Back",
-      "refundRequested": "Refund requested"
+      "refundRequested": "Refund requested",
+      "manageDelivery": "Manage delivery"
     },
     "list": {
       "title": "Your orders",
@@ -851,7 +852,8 @@
       "refund_window_closed": "Refund requests close 48 hours after completion.",
       "already_requested": "A refund was already requested for this order.",
       "already_decided": "This refund request has already been decided.",
-      "nothing_available": "None of these dishes is available any more."
+      "nothing_available": "None of these dishes is available any more.",
+      "use_delivery": "Use the delivery section to send out or complete a delivery order."
     },
     "review": {
       "title": "Rate this order",
@@ -919,7 +921,8 @@
       "cateringRequests": "Catering requests",
       "pricing": "Pricing",
       "compliance": "Compliance",
-      "complianceReview": "Compliance review"
+      "complianceReview": "Compliance review",
+      "delivery": "Deliveries"
     },
     "kitchen": {
       "title": "Kitchen settings",
@@ -1737,6 +1740,75 @@
       "fileType": "Only PDF, JPG, PNG or WebP files.",
       "fileSize": "The file is larger than 5 MB.",
       "fileUpload": "The file couldn't be uploaded. Please try again."
+    }
+  },
+  "delivery": {
+    "title": "Delivery",
+    "pageTitle": "Deliveries",
+    "simulated": "Simulated",
+    "intro": "Open delivery orders and how they are getting there. Deliver them yourself or use the simulated courier to try the full tracking flow — no courier company is involved.",
+    "unavailable": "Delivery tools are unavailable right now. Please try again shortly.",
+    "active": "Open delivery orders ({count})",
+    "noActive": "No delivery orders are open.",
+    "unassigned": "Not assigned yet",
+    "mode": {
+      "self": "Kitchen delivery",
+      "simulated_courier": "Simulated courier"
+    },
+    "status": {
+      "assigned": "Assigned",
+      "picked_up": "Picked up",
+      "on_the_way": "On the way",
+      "delivered": "Delivered",
+      "failed": "Delivery failed",
+      "returned": "Returned to kitchen"
+    },
+    "window": "Delivery window {from}–{to}",
+    "attempt": "attempt {n}",
+    "progress": "Delivery progress",
+    "timeline": "Tracking history",
+    "simulatedNote": "Simulated courier: a practice flow advanced by the kitchen. No real courier is booked and no live location exists.",
+    "notAssigned": "The kitchen hasn't arranged delivery yet.",
+    "notAssignedKitchen": "Choose who delivers this order once it is accepted.",
+    "whoDelivers": "Who delivers this order?",
+    "riderName": "Rider name (optional)",
+    "courierLabel": "Label (optional)",
+    "assign": "Assign delivery",
+    "reassign": "Save assignment",
+    "changeAssignment": "Change who delivers",
+    "back": "Back",
+    "markStep": "Mark as {step}",
+    "simulateStep": "Simulate: {step}",
+    "markFailed": "Delivery failed…",
+    "failReason": "What went wrong?",
+    "confirmFailed": "Record failed delivery",
+    "map": {
+      "label": "Map with the kitchen and drop-off pins",
+      "kitchen": "Kitchen",
+      "dropoff": "Drop-off",
+      "note": "Green: kitchen · red: drop-off. Pins only — this is not live tracking.",
+      "noteOne": "Pin only — this is not live tracking."
+    },
+    "settings": {
+      "title": "Delivery settings",
+      "window": "Delivery window length",
+      "minutes": "{minutes} minutes",
+      "windowHint": "Customers see a window starting at their chosen time.",
+      "pinHint": "Optional kitchen pin. Only your team and customers with a delivery order from you can see it.",
+      "save": "Save delivery settings",
+      "saved": "Delivery settings saved."
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "notConfigured": "The database isn't connected yet.",
+      "signInRequired": "Please sign in again.",
+      "forbidden": "Your account can't do that.",
+      "invalid": "Please check the values.",
+      "not_found": "That order wasn't found.",
+      "bad_state": "That step isn't possible now — reload the page.",
+      "not_ready": "Mark the order as preparing before it is picked up.",
+      "reason_required": "Please say what went wrong.",
+      "not_delivery": "This is a pickup order."
     }
   }
 }

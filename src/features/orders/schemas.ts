@@ -34,7 +34,7 @@ export const ORDER_ERRORS = [
   "generic", "notConfigured", "signInRequired", "forbidden", "invalid", "unavailable", "other_kitchen", "own_kitchen",
   "cart_full", "cart_empty", "kitchen_unavailable", "fulfilment_unavailable", "item_unavailable", "business_closed",
   "below_min_quantity", "lead_time", "past_cutoff", "weekday_not_offered", "outside_hours", "sold_out", "capacity_full",
-  "address_required", "not_found", "too_late", "invalid_transition",
+  "address_required", "not_found", "too_late", "invalid_transition", "use_delivery",
   "not_completed", "already_reviewed", "already_replied", "refund_window_closed", "already_requested", "already_decided", "nothing_available",
 ] as const;
 export type OrderErrorKey = (typeof ORDER_ERRORS)[number];

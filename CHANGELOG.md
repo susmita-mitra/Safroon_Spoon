@@ -4,7 +4,7 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
-### Phase 3 · Milestone 4 — pricing calculator + compliance centre (2026-12-15, local; migrations NOT yet applied)
+### Phase 3 · Milestone 4 — pricing calculator + compliance centre (2026-12-15; migrations applied by the owner 2026-12-15, probe-confirmed)
 Owner decisions: researched Bangladesh list, maintained by admins; minimal review page now; suggested prices reach a
 dish only through a button + confirmation.
 - **Migration `0017_pricing.sql`**: `pricing_calculations` (member-read RLS, explicit grants); `private.pricing_compute`

@@ -88,7 +88,7 @@ Owner decisions: any kitchen opts in (home chefs gain `catering.*` permissions);
 | `catering_bookings` | Written only by `confirm_catering_booking` after the customer accepted — a quote is never a booking by itself. |
 | `advance_catering_booking` / `cancel_catering_inquiry` / `decline_catering_inquiry` / `mark_catering_inquiry_reviewing` / `post_catering_message` | Lifecycle moves; all audited (`catering.*` actions), denials return `{ok:false}`. |
 
-## Pricing calculator (0017 · Phase 3 Milestone 4) — not applied yet
+## Pricing calculator (0017 · Phase 3 Milestone 4) — live since 2026-12-15
 | Object | Purpose / rules |
 |---|---|
 | `pricing_calculations` | Saved workings per kitchen: normalised `inputs` jsonb + computed result columns (integer minor units, kitchen currency), optional linked dish/variant, `applied_at`/`applied_price_minor`. Members read; no direct writes. |
@@ -96,7 +96,7 @@ Owner decisions: any kitchen opts in (home chefs gain `catering.*` permissions);
 | `save_pricing_calculation` / `delete_pricing_calculation` | `pricing.use` + membership; linked dish must be the kitchen's own. Audited. |
 | `apply_pricing_suggestion(calc, variant, expected)` | Only explicit apply path. Needs `menu.manage_own`; `expected` must equal the saved suggestion (`stale` otherwise); same currency; audit records old/new price. |
 
-## Compliance centre (0018 · Phase 3 Milestone 4) — not applied yet
+## Compliance centre (0018 · Phase 3 Milestone 4) — live since 2026-12-15
 | Object | Purpose / rules |
 |---|---|
 | `compliance_requirements` | Researched guidance (title/description en+bn, applies_to, needs_document, https source, checked date, confidence). Anyone reads active entries; reviewers see all and edit via `save_compliance_requirement`. |

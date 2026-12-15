@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
  * Phase 3 · M4 — pricing + compliance gates. Behaviour is covered below the UI:
  * maths in src/lib/pricing.test.ts; save/apply/review/tenancy in tests/db/{pricing,compliance}.test.ts.
  */
-for (const path of ["/app/pricing", "/app/compliance", "/app/admin/compliance"]) {
+for (const path of ["/app/pricing", "/app/compliance", "/app/admin/compliance", "/app/kitchen/delivery"]) {
   test(`${path} requires sign-in and comes back`, async ({ page }) => {
     await page.goto(path);
     await expect(page).toHaveURL(new RegExp(`/login\\?next=${encodeURIComponent(path)}$`));

@@ -2,7 +2,7 @@
 
 Status: `[x]` done & verified · `[~]` in progress / partial · `[ ]` not started · `[!]` blocked (reason given)
 Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
-**Current gate:** Phase 3 · Milestone 4 (pricing calculator + compliance) built and verified locally (2026-12-15). Migrations `0015`, `0016` are **live**; `0017_pricing` and `0018_compliance` are **not applied yet** — the owner applies them via `supabase/combined/apply.sql` in the SQL Editor. Next: Phase 3 · Milestone 5 (delivery simulation, CRM/messages, ledger) when the owner says so.
+**Current gate:** Phase 3 · Milestone 4 (pricing calculator + compliance) built and verified locally (2026-12-15). Migrations `0015`–`0018` are **live** (0017 + 0018 applied by the owner 2026-12-15; read-only probe confirmed the 6 requirements are public, private tables and functions refuse anon). Next: Phase 3 · Milestone 5 (delivery simulation, CRM/messages, ledger) when the owner says so.
 
 ---
 

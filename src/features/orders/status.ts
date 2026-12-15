@@ -1,8 +1,10 @@
 import type { OrderStatus } from "@/server/orders/queries";
 
 /**
- * Kitchen-side transitions, mirroring public.update_order_status (migration 0011).
+ * Kitchen-side transitions, mirroring public.update_order_status (0011, revised in 0019).
  * UI only: the database enforces the same rules; this decides which buttons to show.
+ * Delivery orders leave and complete through the delivery workflow (advance_delivery),
+ * so they have no order-status button after "preparing".
  */
 export function nextKitchenStatuses(status: OrderStatus, fulfilment: "pickup" | "delivery"): OrderStatus[] {
   switch (status) {
@@ -11,9 +13,8 @@ export function nextKitchenStatuses(status: OrderStatus, fulfilment: "pickup" | 
     case "accepted":
       return ["preparing"];
     case "preparing":
-      return [fulfilment === "pickup" ? "ready_for_pickup" : "out_for_delivery"];
+      return fulfilment === "pickup" ? ["ready_for_pickup"] : [];
     case "ready_for_pickup":
-    case "out_for_delivery":
       return ["completed"];
     default:
       return [];
