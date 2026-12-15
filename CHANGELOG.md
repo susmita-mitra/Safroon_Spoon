@@ -4,7 +4,7 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
-### Phases 4 (M3, M4), 5 and 6 — one pass, kept simple (2026-12-15/16, local; migrations 0023–0027 NOT yet applied)
+### Phases 4 (M3, M4), 5 and 6 — one pass, kept simple (2026-12-15/16, local; migrations 0023–0027 live since 2026-12-16)
 Owner: "finish all remaining parts at once, refine later" and "don't build anything complicated".
 - **Marketing Studio** `/app/marketing` (`0025 marketing_drafts`): channel / language / tone → draft by the Marketing
   agent (Gemini if the user opted in, otherwise the template) → edit, copy, .txt download, history, delete. Never published.

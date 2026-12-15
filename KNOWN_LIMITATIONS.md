@@ -81,7 +81,7 @@ Last updated: 2026-12-09 (Phase 2 · Milestone 5 + landing redesign, local only)
   were read on each photo page on 2026-12-09; re-check before any commercial launch.
 
 ## Infrastructure blockers
-- **Owner checklist (2026-12-16):** apply `0025`–`0027` (`npm run db:combine -- --from 20261215000025`); optionally
+- **Owner checklist (2026-12-16):** ~~apply 0025–0027~~ (done 2026-12-16); optionally
   `npm run db:seed` + set `DEMO_PASSWORD` + `npm run db:demo`; enable pg_cron for daily housekeeping; rotate the
   Gemini key that was shared in chat (and the Supabase secret key if it was ever shared); choose an email provider (SMTP)
   for auth emails / notifications; Cloudflare credentials + approval for deployment. Details: docs/OPERATIONS.md.
