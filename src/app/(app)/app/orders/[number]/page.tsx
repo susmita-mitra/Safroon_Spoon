@@ -11,6 +11,7 @@ import { formatPrice, localized } from "@/features/marketplace/format";
 import { CancelOrderForm, KitchenStatusForm } from "@/features/orders/components/order-forms";
 import { RefundDecisionForm, RefundRequestForm, ReorderButton, ReplyForm, ReviewForm } from "@/features/orders/components/after-order-forms";
 import { OrderStatusBadge } from "@/features/orders/components/order-status-badge";
+import { OpForm } from "@/features/admin/components/op-form";
 import { customerCanCancel, isSimulatedMethod, nextKitchenStatuses, progressSteps } from "@/features/orders/status";
 import { getOrder } from "@/server/orders/queries";
 import { DeliveryPanel } from "@/features/delivery/components/delivery-panel";
@@ -179,6 +180,12 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/ap
           {order.refund.decisionNote ? <p className="mt-1 text-sm">{trf("noteLine", { note: order.refund.decisionNote })}</p> : null}
           {order.refund.status === "approved" && order.paymentMethod === "cash" ? <p className="mt-1 text-sm">{trf("cashNote")}</p> : null}
           {!isCustomer && order.refund.status === "requested" ? <div className="mt-4"><RefundDecisionForm orderId={order.id} /></div> : null}
+          {isCustomer && order.refund.status === "declined" ? (
+            <div className="mt-4">
+              <p className="mb-2 text-sm">{trf("escalateHelp")}</p>
+              <OpForm op="escalateRefund" fields={{ id: order.id }} label={trf("escalate")} variant="outline" noteLabel={trf("escalateReason")} noteRequired doneText={trf("escalated")} />
+            </div>
+          ) : null}
         </section>
       ) : null}
 

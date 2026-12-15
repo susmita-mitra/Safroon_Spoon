@@ -123,7 +123,7 @@ export interface OrderSummary {
   isDemo: boolean;
   createdAt: string;
   kitchen: { slug: string; name: string; timeZone: string };
-  refundStatus: "requested" | "approved" | "declined" | null;
+  refundStatus: "requested" | "approved" | "declined" | "escalated" | null;
 }
 
 export interface OrderDetail extends OrderSummary {
@@ -144,7 +144,7 @@ export interface OrderDetail extends OrderSummary {
   history: { toStatus: OrderStatus; actorRole: "customer" | "kitchen" | "system"; note: string | null; createdAt: string }[];
   payments: { method: string; kind: string; amountMinor: number; isSimulated: boolean; reference: string; createdAt: string }[];
   review: { id: string; rating: number; body: string; reply: string | null } | null;
-  refund: { status: "requested" | "approved" | "declined"; reason: string; decisionNote: string | null } | null;
+  refund: { status: "requested" | "approved" | "declined" | "escalated"; reason: string; decisionNote: string | null } | null;
   completedAt: string | null;
   /** Refund requests are accepted for 48 hours after completion (public.request_refund re-checks). */
   refundWindowOpen: boolean;
@@ -232,7 +232,7 @@ export async function getOrder(orderNumber: string): Promise<OrderDetail | null 
   type Pay = { method: string; kind: string; amount_minor: number; is_simulated: boolean; reference: string; created_at: string };
   const one = <T,>(v: unknown): T | null => (Array.isArray(v) ? ((v[0] as T) ?? null) : ((v as T) ?? null));
   const review = one<{ id: string; rating: number; body: string; reply: string | null }>(r.reviews);
-  const refund = one<{ status: "requested" | "approved" | "declined"; reason: string; decision_note: string | null }>(r.refund_requests);
+  const refund = one<{ status: "requested" | "approved" | "declined" | "escalated"; reason: string; decision_note: string | null }>(r.refund_requests);
   const history = ((r.order_status_history ?? []) as Hist[]).sort((a, z) => Number(a.id) - Number(z.id));
   return {
     ...toSummary(r),

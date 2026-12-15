@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { RoutePlaceholder } from "@/components/layout/route-placeholder";
+import { InfoPage } from "@/components/layout/info-page";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("pages");
-  return { title: t("becomeAChef") };
+  const t = await getTranslations("info.becomeAChef");
+  return { title: (await getTranslations("pages"))("becomeAChef"), description: t("intro") };
 }
 
-/** Planned for Phase 2 — see TASKS.md. */
 export default function BecomeAChefPage() {
-  return <RoutePlaceholder pageKey="becomeAChef" phase={2} />;
+  return <InfoPage page="becomeAChef" photo="chef-invite" sectionCount={5} ctas={[{ href: "/register", key: "register" }, { href: "/pricing", key: "pricing", variant: "outline" }]} />;
 }

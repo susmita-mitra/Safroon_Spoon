@@ -133,6 +133,12 @@ export default async function AppEntryPage() {
         </section>
       ) : null}
 
+      <section aria-labelledby="data-h" className="mt-10">
+        <h2 id="data-h" className="text-sm font-bold tracking-widest text-muted-foreground uppercase">{t("dataLabel")}</h2>
+        <p className="mt-3 max-w-2xl text-sm text-foreground/75">{t("dataBody")}</p>
+        <a href="/app/data-export" download className="mt-2 inline-block text-sm font-semibold text-primary underline underline-offset-4">{t("dataExport")}</a>
+      </section>
+
       <p className="mt-12 flex items-start gap-2 rounded-2xl border border-dashed border-primary/25 p-5 text-sm text-foreground/75">
         <Info aria-hidden className="mt-0.5 size-4 shrink-0" />
         {t("phaseNote")}

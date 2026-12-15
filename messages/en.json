@@ -380,7 +380,7 @@
     "businessesLabel": "Your businesses",
     "noBusinesses": "No business workspace yet. Choose “Cook and sell meals” or “Cater events” during setup to open one.",
     "status": "Status: {status}",
-    "phaseNote": "Order management, menus, catering and analytics dashboards are built in Phase 3. This page shows your real account data.",
+    "phaseNote": "This page shows your real account data. Online payments, delivery tracking and social publishing are simulated in this version.",
     "roles": {
       "customer": "Customer",
       "home_chef": "Home chef",
@@ -403,7 +403,10 @@
     "ordersLink": "Your orders",
     "ordersLinkBody": "Track orders and see past ones.",
     "kitchenOrdersLink": "Kitchen orders",
-    "kitchenOrdersLinkBody": "Accept and progress orders for your kitchen."
+    "kitchenOrdersLinkBody": "Accept and progress orders for your kitchen.",
+    "dataLabel": "Your data",
+    "dataBody": "Download a copy of your own account data (profile, addresses, orders, reviews, messages, assistant chats and settings) as a JSON file. To delete your account, contact us from the Contact page.",
+    "dataExport": "Download my data (.json)"
   },
   "market": {
     "unavailable": "The marketplace is temporarily unavailable. Please try again later.",
@@ -889,11 +892,16 @@
       "status": {
         "requested": "Waiting for the kitchen's decision.",
         "approved": "Approved.",
-        "declined": "Declined by the kitchen."
+        "declined": "Declined by the kitchen.",
+        "escalated": "Under review by KhaiKhai."
       },
       "reasonLine": "Reason: {reason}",
       "noteLine": "Kitchen's note: {note}",
-      "cashNote": "This order was paid in cash, so the kitchen returns the money directly."
+      "cashNote": "This order was paid in cash, so the kitchen returns the money directly.",
+      "escalated": "Sent to KhaiKhai for review.",
+      "escalate": "Ask KhaiKhai to review",
+      "escalateHelp": "Disagree with the kitchen's decision? Our team can review it.",
+      "escalateReason": "Why should we review it?"
     }
   },
   "dashboard": {
@@ -931,7 +939,13 @@
       "revenue": "Platform revenue",
       "aiAssistant": "AI assistant",
       "knowledge": "AI knowledge",
-      "marketing": "Marketing studio"
+      "marketing": "Marketing studio",
+      "notifications": "Notifications",
+      "adminHome": "Admin overview",
+      "adminKitchens": "Kitchen moderation",
+      "adminDisputes": "Disputes",
+      "adminUsers": "Users & roles",
+      "adminAudit": "Audit log"
     },
     "kitchen": {
       "title": "Kitchen settings",
@@ -2349,6 +2363,301 @@
       "invalid": "Please enter a name (up to 60 characters).",
       "limit": "You can have at most 5 active tokens. Revoke one first.",
       "not_found": "That token no longer exists or is already revoked."
+    }
+  },
+  "admin": {
+    "title": "Admin overview",
+    "forbidden": "This page is for platform administrators.",
+    "unavailable": "This information could not be loaded right now.",
+    "open": "Open",
+    "sections": "Admin sections",
+    "nav": {
+      "kitchens": "Kitchen moderation",
+      "disputes": "Disputes",
+      "users": "Users & roles",
+      "audit": "Audit log",
+      "compliance": "Compliance review",
+      "revenue": "Platform revenue"
+    },
+    "overview": {
+      "users": "People",
+      "kitchens_active": "Live kitchens",
+      "kitchens_pending": "Kitchens waiting for review",
+      "kitchens_suspended": "Suspended kitchens",
+      "orders_total": "Orders (all time)",
+      "orders_7d": "Orders (last 7 days)",
+      "disputes_open": "Open disputes",
+      "documents_waiting": "Documents waiting",
+      "catering_open": "Open catering requests"
+    },
+    "automation": {
+      "title": "Housekeeping",
+      "intro": "Runs these jobs once, now:",
+      "jobs": {
+        "approvals": "Expire AI price-change requests older than 7 days",
+        "chats": "Delete assistant chats idle for 180 days",
+        "documents": "Remind kitchens about approved documents expiring within 30 days (once a month)",
+        "notifications": "Delete read notifications older than 90 days"
+      },
+      "run": "Run now",
+      "done": "Done.",
+      "schedule": "To run it daily, the owner can enable pg_cron in Supabase (see docs/OPERATIONS.md).",
+      "lastRuns": "Last runs"
+    },
+    "kitchens": {
+      "title": "Kitchen moderation",
+      "intro": "Kitchens waiting for review are listed first. Approving makes a kitchen visible to customers.",
+      "status": {
+        "draft": "Draft",
+        "pending_review": "Waiting for review",
+        "active": "Live",
+        "suspended": "Suspended",
+        "closed": "Closed"
+      },
+      "kind": {
+        "home_chef": "Home chef",
+        "caterer": "Caterer"
+      },
+      "viewPublic": "View public page",
+      "approve": "Approve",
+      "approveConfirm": "Make “{name}” live?",
+      "sendBack": "Send back to the kitchen",
+      "suspend": "Suspend",
+      "suspendConfirm": "Suspend “{name}”? It disappears from the marketplace.",
+      "restore": "Restore",
+      "restoreConfirm": "Make “{name}” live again?",
+      "noteForKitchen": "Note for the kitchen (required)",
+      "done": "Saved.",
+      "empty": "No kitchens yet."
+    },
+    "disputes": {
+      "title": "Disputes",
+      "intro": "Refunds the kitchen declined and the customer asked KhaiKhai to review. Online payments are simulated; cash refunds happen outside the platform.",
+      "customerReason": "Customer's reason",
+      "kitchenNote": "Kitchen's note",
+      "escalation": "Why the customer escalated",
+      "cash": "Cash",
+      "simulated": "Simulated online payment",
+      "note": "Decision note (shared with both sides)",
+      "approve": "Approve refund",
+      "approveConfirm": "Approve this refund?",
+      "decline": "Decline",
+      "done": "Decision saved.",
+      "empty": "No open disputes."
+    },
+    "users": {
+      "title": "Users & roles",
+      "intro": "The 100 newest people (or search by display name). Role changes are recorded in the audit log.",
+      "search": "Search by display name",
+      "searchButton": "Search",
+      "demo": "Demo",
+      "joined": "Joined {date}",
+      "roles": "Roles",
+      "role": {
+        "customer": "Customer",
+        "home_chef": "Home chef",
+        "caterer": "Caterer",
+        "platform_admin": "Platform admin",
+        "super_admin": "Super admin"
+      },
+      "changeRoles": "Change roles",
+      "add": "Add {role}",
+      "addConfirm": "Give {name} the {role} role?",
+      "remove": "Remove {role}",
+      "removeConfirm": "Remove the {role} role from {name}?",
+      "done": "Saved.",
+      "empty": "Nobody found."
+    },
+    "audit": {
+      "title": "Audit log",
+      "intro": "The latest 100 entries. Each entry is chained to the previous one with a hash, so edits would be detected.",
+      "chainOk": "Integrity check passed: the chain is intact.",
+      "chainBroken": "Integrity check FAILED at entry {id}.",
+      "chainUnknown": "The integrity check could not run right now.",
+      "col": {
+        "when": "When",
+        "action": "Action",
+        "outcome": "Outcome",
+        "actor": "Actor",
+        "resource": "Resource"
+      },
+      "outcome": {
+        "success": "Success",
+        "denied": "Denied",
+        "failure": "Failure"
+      }
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "notConfigured": "The service is not configured yet.",
+      "signInRequired": "Please sign in again.",
+      "forbidden": "You do not have permission for this.",
+      "invalid": "Please check the form (a note may be required).",
+      "not_found": "This item no longer needs a decision.",
+      "invalid_transition": "That change is not possible from the current status.",
+      "note_required": "Please add a note for the kitchen.",
+      "cancel": "Cancel"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "intro": "Updates about your orders and kitchens. They appear here only — email and SMS are not sent yet.",
+    "markAll": "Mark {count} as read",
+    "new": "New",
+    "unavailable": "Notifications could not be loaded right now.",
+    "empty": "No notifications yet.",
+    "note": "Note: {note}",
+    "kinds": {
+      "order_new": "New order {order}",
+      "order_status": "Order {order}: {status}",
+      "refund_requested": "Refund requested for order {order}",
+      "refund_status": "Refund for order {order}: {status}",
+      "kitchen_status": "{kitchen}: {status}",
+      "document_expiring": "“{title}” expires on {date} — please renew it"
+    },
+    "status": {
+      "pending_confirmation": "waiting for the kitchen",
+      "accepted": "accepted",
+      "preparing": "being prepared",
+      "ready_for_pickup": "ready for pickup",
+      "out_for_delivery": "out for delivery",
+      "completed": "completed",
+      "cancelled": "cancelled",
+      "rejected": "rejected",
+      "approved": "approved",
+      "declined": "declined",
+      "active": "approved and live",
+      "draft": "sent back for changes",
+      "suspended": "suspended"
+    }
+  },
+  "info": {
+    "howItWorks": {
+      "eyebrow": "How it works",
+      "title": "Home cooking, from a kitchen near you",
+      "intro": "KhaiKhai connects people who love home food with the home chefs and caterers who cook it.",
+      "s1": {
+        "heading": "1. Find a kitchen",
+        "body": "Browse dishes and kitchens by cuisine, area and diet. Every kitchen shows its menu, prices, hours and reviews from verified orders."
+      },
+      "s2": {
+        "heading": "2. Order for a time that suits the kitchen",
+        "body": "Pick pickup or delivery (where the kitchen offers it) and a time slot the kitchen can actually cook for. Kitchens set their own daily limits and closures."
+      },
+      "s3": {
+        "heading": "3. Pay and follow your order",
+        "body": "Pay in cash, or use the online payment option — online payments are simulated in this version, so no real money moves. You can follow every status change and message the kitchen."
+      },
+      "s4": {
+        "heading": "4. Review, reorder or ask for a refund",
+        "body": "After a completed order you can leave a review, reorder in one tap, or request a refund within 48 hours. If a kitchen declines, you can ask KhaiKhai to review it."
+      },
+      "s5": {
+        "heading": "Catering",
+        "body": "Planning an event? Send a catering request with your date, guests and budget. Caterers reply with a detailed quote you can accept or discuss."
+      },
+      "cta": {
+        "discover": "Discover food",
+        "chef": "Cook with KhaiKhai"
+      }
+    },
+    "becomeAChef": {
+      "eyebrow": "For home chefs and caterers",
+      "title": "Turn your kitchen into a small business",
+      "intro": "List your dishes, take orders on your own schedule and run the business side with simple tools.",
+      "s1": {
+        "heading": "Get started",
+        "body": "Create an account, complete onboarding and set up your kitchen profile: story, area, delivery options and opening hours."
+      },
+      "s2": {
+        "heading": "Add your menu",
+        "body": "Add dishes with sizes, prices, allergens and photos. You decide your daily capacity, pre-order rules and days off."
+      },
+      "s3": {
+        "heading": "Go live after a quick review",
+        "body": "Submit your kitchen for review. The KhaiKhai team checks it and makes it visible to customers — or sends it back with a note."
+      },
+      "s4": {
+        "heading": "Tools that come with it",
+        "body": "Order board, delivery handover, customer messages, earnings, a costing calculator, catering quotes, a compliance tracker (guidance only — always confirm with the issuing authority) and an AI assistant that drafts menus, prices and posts for you to approve."
+      },
+      "s5": {
+        "heading": "What it costs",
+        "body": "KhaiKhai keeps a commission on the food subtotal of completed orders. The current rate and your exact earnings are always shown in your dashboard. See the Pricing page."
+      },
+      "cta": {
+        "register": "Create your account",
+        "pricing": "See pricing"
+      }
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "Simple and visible",
+      "intro": "No subscriptions and no hidden fees in this version.",
+      "s1": {
+        "heading": "For customers",
+        "body": "You pay the kitchen's menu price plus the kitchen's delivery fee, if you choose delivery. KhaiKhai adds no customer service fee."
+      },
+      "s2": {
+        "heading": "For kitchens",
+        "body": "A commission of 10% of the food subtotal on completed orders (current rate, effective 15 December 2026). Delivery fees are not commissioned. Your earnings page shows every order, commission and payout."
+      },
+      "s3": {
+        "heading": "Payments in this version",
+        "body": "Cash orders are settled between you and the kitchen. Online payments, payouts and refunds of online payments are simulated and clearly labelled — no real card is charged."
+      },
+      "s4": {
+        "heading": "If the rate changes",
+        "body": "A new rate only applies to orders placed after it takes effect, and the history of rates stays visible."
+      },
+      "cta": {
+        "chef": "Become a chef"
+      }
+    },
+    "about": {
+      "eyebrow": "About",
+      "title": "About KhaiKhai AI",
+      "intro": "খাইখাই — “let's eat” — is a marketplace and business toolkit for home chefs and caterers, starting in Bangladesh and open to kitchens abroad.",
+      "s1": {
+        "heading": "Why we exist",
+        "body": "Great home cooks often run their business through phone calls and chat messages. KhaiKhai gives them a proper shop window, order management and simple business tools, in Bengali and English."
+      },
+      "s2": {
+        "heading": "AI that helps, never decides alone",
+        "body": "Our assistant can explain orders, review menus, suggest prices and draft posts. It never charges, refunds, publishes or changes prices on its own — a person always approves."
+      },
+      "s3": {
+        "heading": "Honest by design",
+        "body": "Features that are not connected to real services yet — online payments, delivery tracking and social publishing — are marked “Simulated”. Sample kitchens are marked “Sample”."
+      },
+      "s4": {
+        "heading": "Your data",
+        "body": "Kitchens only see what they need to serve your order. You can download a copy of your data from your dashboard at any time."
+      },
+      "cta": {
+        "discover": "Discover food"
+      }
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Get in touch",
+      "intro": "The quickest way to get help depends on what you need.",
+      "s1": {
+        "heading": "About an order",
+        "body": "Open the order in your dashboard and message the kitchen directly. For refunds, use “Request a refund” on the order within 48 hours of completion."
+      },
+      "s2": {
+        "heading": "If you and a kitchen disagree",
+        "body": "If a kitchen declines your refund, use “Ask KhaiKhai to review” on the order. Our team reviews it and both sides see the decision."
+      },
+      "s3": {
+        "heading": "Everything else",
+        "body": "A public support email and phone line will be published before launch. Until then, signed-in users can ask the AI assistant for help with how KhaiKhai works."
+      },
+      "cta": {
+        "orders": "Go to your orders",
+        "assistant": "Open the assistant"
+      }
     }
   }
 }
