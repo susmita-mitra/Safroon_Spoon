@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers config for OpenNext. Secrets (SUPABASE_SECRET_KEY, GEMINI_API_KEY, DEMO_PASSWORD)
+  // are set with `wrangler secret put …` by the owner — never committed here.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "khaikhai-ai",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true }
+}

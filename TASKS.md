@@ -248,10 +248,10 @@ Built 2026-12-16 (`0027`), kept simple at the owner's request.
 - [ ] Automated check: competition routes public, no secrets/PII in responses
 
 ## Phase 7 — QA & deployment (§27–30)
-- [ ] Full typecheck, lint, unit, integration, Playwright (desktop/mobile/reduced-motion)
-- [ ] Accessibility audit (axe) across all routes; keyboard walkthroughs
+- [x] Full typecheck, lint, unit + DB (427 passed, 2 opt-in skipped), Playwright desktop/mobile/reduced-motion (329 passed, 10 live-only skipped) — 2026-12-16
+- [~] axe on all public pages incl. Phase 6 pages (pass) · signed-in pages and manual keyboard / screen-reader walkthroughs not done
 - [ ] Performance: bundle analysis, image optimisation, 3D load, CWV measurements recorded
-- [ ] Security verification: RLS matrix tests, headers + CSP, secret scan, dependency audit
-- [ ] OpenNext build (WSL/CI), wrangler config, secrets, `*.workers.dev` deploy (if credentials & quotas allow)
+- [~] RLS/permission DB tests per migration, secret scan (clean), `npm audit` production 0 vulnerabilities (4 moderate dev-only need breaking upgrades), headers incl. HSTS · CSP not set
+- [~] `open-next.config.ts` + `wrangler.jsonc` added; `npm run cf:build` succeeds on Windows (2026-12-16) · secrets + deploy need the owner's Cloudflare account and approval
 - [ ] GitHub repo + CI workflow
 - [ ] Final truthful handoff report (§30)
