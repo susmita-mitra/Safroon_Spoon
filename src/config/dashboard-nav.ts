@@ -9,7 +9,7 @@ export interface DashboardNavItem {
   key: string;
   href: string;
   requires: Permission | null;
-  icon: "overview" | "orders" | "saved" | "addresses" | "kitchenOrders" | "kitchen" | "availability" | "menu" | "catering" | "cateringRequests";
+  icon: "overview" | "orders" | "saved" | "addresses" | "kitchenOrders" | "kitchen" | "availability" | "menu" | "catering" | "cateringRequests" | "pricing";
 }
 
 export const DASHBOARD_NAV: readonly { group: "account" | "kitchen"; items: readonly DashboardNavItem[] }[] = [
@@ -29,6 +29,7 @@ export const DASHBOARD_NAV: readonly { group: "account" | "kitchen"; items: read
       { key: "kitchenOrders", href: "/app/kitchen/orders", requires: "orders.fulfil_own", icon: "kitchenOrders" },
       { key: "menu", href: "/app/menu", requires: "menu.manage_own", icon: "menu" },
       { key: "catering", href: "/app/catering", requires: "catering.quotes.manage_own", icon: "catering" },
+      { key: "pricing", href: "/app/pricing", requires: "pricing.use", icon: "pricing" },
       { key: "kitchen", href: "/app/kitchen", requires: "business.manage_own", icon: "kitchen" },
       { key: "availability", href: "/app/availability", requires: "availability.manage_own", icon: "availability" },
     ],
