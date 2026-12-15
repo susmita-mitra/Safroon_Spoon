@@ -2249,7 +2249,8 @@
         "expired": "This request has expired. Ask the assistant again if you still want it.",
         "stale": "Not applied: the dish price or the costing changed since the request was prepared."
       }
-    }
+    },
+    "connectLink": "Connect other AI tools (MCP)"
   },
   "marketing": {
     "title": "Marketing studio",
@@ -2305,6 +2306,49 @@
       "quota_global": "The assistant is busy today. Please try tomorrow.",
       "denied": "The marketing assistant is not available for this kitchen.",
       "not_found": "This draft no longer exists."
+    }
+  },
+  "mcp": {
+    "title": "Connect AI tools (MCP)",
+    "intro": "Let an MCP-compatible AI app (for example a desktop assistant) read your own KhaiKhai kitchens, menus and orders. Create a personal access token below and paste it into that app.",
+    "howTitle": "How to connect",
+    "endpoint": "Server address (Streamable HTTP):",
+    "header": "Send your token in this header:",
+    "readOnly": "Read-only: tools can look things up but never change, order, pay or message anything. Customer contact details are never shared. Limit: 30 calls a minute per token.",
+    "toolsTitle": "Available tools",
+    "tools": {
+      "list_my_kitchens": "kitchens you belong to",
+      "list_my_orders": "your own recent orders",
+      "list_kitchen_orders": "recent orders of your kitchen (no customer details)",
+      "list_kitchen_menu": "your kitchen's menu and prices"
+    },
+    "newToken": "New access token",
+    "tokenName": "Token name",
+    "tokenNameHint": "For example: my laptop",
+    "create": "Create token",
+    "showOnce": "Copy this token now — it will not be shown again. Treat it like a password.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "tokens": "Your tokens",
+    "empty": "No tokens yet.",
+    "unavailable": "Tokens could not be loaded right now.",
+    "createdAt": "Created {date}",
+    "lastUsed": "last used {date}",
+    "neverUsed": "never used",
+    "revokedAt": "Revoked {date}",
+    "revoke": "Revoke",
+    "revokeConfirm": "Revoke “{name}”? Apps using it will stop working.",
+    "keep": "Keep",
+    "recentCalls": "Recent tool calls",
+    "callOk": "OK",
+    "callFailed": "Refused",
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "notConfigured": "The service is not configured yet.",
+      "signInRequired": "Please sign in again.",
+      "invalid": "Please enter a name (up to 60 characters).",
+      "limit": "You can have at most 5 active tokens. Revoke one first.",
+      "not_found": "That token no longer exists or is already revoked."
     }
   }
 }

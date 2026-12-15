@@ -62,6 +62,7 @@ export async function AssistantNotice({ frame }: { frame: AssistantFrame }) {
         {frame.pendingApprovals !== null ? (
           <Link href="/app/ai-assistant/approvals" className="text-sm font-semibold text-primary underline underline-offset-4">{t("approvalsLink", { count: frame.pendingApprovals })}</Link>
         ) : null}
+        <Link href="/app/ai-assistant/connect" className="text-sm font-semibold text-primary underline underline-offset-4">{t("connectLink")}</Link>
       </div>
       {frame.gemini && frame.consent && frame.consent.useGemini === null ? (
         <div className="mt-4 rounded-2xl bg-secondary/60 p-4">
