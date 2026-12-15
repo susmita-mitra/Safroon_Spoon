@@ -5,7 +5,7 @@ Short, practical steps for running KhaiKhai AI. Nothing here runs automatically.
 ## 1. Apply database migrations
 Migrations go live only when you run them in the Supabase SQL Editor.
 
-1. `npm run db:combine -- --from 20261215000023` → writes `supabase/combined/apply.sql` (0023 … 0027).
+1. `npm run db:combine -- --from 20261215000025` → writes `supabase/combined/apply.sql` (0025 … 0027).
 2. Supabase Dashboard → SQL Editor → paste the file → Run.
 3. Tell Claude, so the docs can be marked "live" after a read-only check.
 

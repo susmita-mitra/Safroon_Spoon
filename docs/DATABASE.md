@@ -138,7 +138,7 @@ Owner decisions: any kitchen opts in (home chefs gain `catering.*` permissions);
 | `ai_usage_counters` | Requests per user per Asia/Dhaka day; own read; written only by `ai_take_quota(user_limit, global_limit)` (clamped, advisory-locked global cap). |
 | `ai_record_exchange`, `ai_log_run` | SECURITY DEFINER writers: question + answer + run atomically (ownership-checked), or a run alone for denied/quota/error. A run keeps `business_id` only if the caller is a member. |
 
-## AI consent, memory, kitchen knowledge (0023 · Phase 4 Milestone 2 part A) — not applied yet
+## AI consent, memory, kitchen knowledge (0023 · Phase 4 Milestone 2 part A) — live (probe 2026-12-16)
 | Object | Purpose / rules |
 |---|---|
 | `ai_consents` | Per user: `use_gemini` (null = not asked → built-in rules only), `use_memory`. Own read; `set_ai_consent` writes (memory off deletes `ai_memory_items`). |
@@ -147,7 +147,7 @@ Owner decisions: any kitchen opts in (home chefs gain `catering.*` permissions);
 | `search_business_knowledge(biz, query, limit)` | SECURITY INVOKER FTS within one kitchen (RLS decides visibility). |
 | `ai_record_exchange` (replaced) | As 0022 + deletes the caller's chats idle ≥ 180 days. |
 
-## AI approval queue (0024 · Phase 4 Milestone 2 part C) — not applied yet
+## AI approval queue (0024 · Phase 4 Milestone 2 part C) — live (probe 2026-12-16)
 | Object | Purpose / rules |
 |---|---|
 | `ai_approval_requests` | AI-prepared actions; only `apply_price` (owner decision). Calc, variant, currency, from → to price, summary, status pending / approved / rejected / failed / expired, decider, note, 7-day expiry. One pending per variant. Members read. |
