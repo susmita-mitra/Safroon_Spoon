@@ -4,6 +4,28 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Phases 4 (M3, M4), 5 and 6 — one pass, kept simple (2026-12-15/16, local; migrations 0023–0027 NOT yet applied)
+Owner: "finish all remaining parts at once, refine later" and "don't build anything complicated".
+- **Marketing Studio** `/app/marketing` (`0025 marketing_drafts`): channel / language / tone → draft by the Marketing
+  agent (Gemini if the user opted in, otherwise the template) → edit, copy, .txt download, history, delete. Never published.
+- **MCP server** `/api/mcp` (`0026`): personal access tokens (SHA-256 hash stored, shown once, ≤ 5, revocable),
+  minimal JSON-RPC (initialize, ping, tools/list, tools/call), 4 read-only tools inside `mcp_call` with the token
+  owner's own permissions, 30 calls/min, call log; token page `/app/ai-assistant/connect`. Uses the publishable key only.
+- **Admin** (`0027`): `/app/admin` overview + housekeeping, `/kitchens` moderation (approve / send back / suspend /
+  restore), `/disputes`, `/users` (roles via audited `assign_role`/`revoke_role`), `/audit` (+ hash-chain check).
+  One allowlisted server action runs every admin op (permission + Zod + permission-checked SQL).
+- **Disputes**: customers escalate a declined refund from the order page; an admin decides; both sides are notified.
+- **Notifications** `/app/notifications` (in-app only) from triggers on orders / refunds / kitchen status / document expiry.
+- **Automation** `run_automation()`: approval expiry, chat retention, document-expiry reminders, notification cleanup;
+  "Run now" or pg_cron (owner enables; docs/OPERATIONS.md).
+- **Data export** `/app/data-export`: the signed-in user's own data as JSON.
+- **Public pages** with real content: /how-it-works, /become-a-chef, /pricing, /about, /contact (shared `InfoPage`).
+- **Demo**: `/demo` one-click sign-in (demo customer / demo chef) when `DEMO_PASSWORD` is set; `npm run db:demo`
+  (+ `--reset`). `DEMO_RESET_TOKEN` replaced by `DEMO_PASSWORD`.
+- Docs: docs/OPERATIONS.md, docs/DEMO.md, DATABASE.md sections 0025–0027.
+- Tests: DB `marketing` (3), `mcp` (4), `governance-ops` (5); unit `mcp/protocol` (4); e2e sign-in gates for all
+  new pages, MCP 401/405, data-export 401; axe on the new public pages.
+
 ### Phase 4 · Milestone 2 parts B + C — all seven agents, approval queue (2026-12-15, local; migrations NOT yet applied)
 - **Agents** (deterministic fallbacks, tool-made citations): Catering (open requests, lead-time / guest-range flags,
   package estimates = price per person × guests in code), Compliance Guidance (statuses, missing / expired / expiring /

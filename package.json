@@ -21,7 +21,8 @@
     "db:verify-live": "node --env-file=.env.local scripts/verify-live-db.mjs",
     "e2e:live-auth": "node --env-file=.env.local scripts/e2e-live-auth.mjs",
     "db:seed": "node --env-file=.env.local scripts/seed-marketplace.mjs",
-    "db:seed:remove": "node --env-file=.env.local scripts/seed-marketplace.mjs --remove"
+    "db:seed:remove": "node --env-file=.env.local scripts/seed-marketplace.mjs --remove",
+    "db:demo": "node --env-file=.env.local scripts/seed-demo-accounts.mjs"
   },
   "dependencies": {
     "@google/genai": "^3.9.0",

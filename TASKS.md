@@ -2,7 +2,7 @@
 
 Status: `[x]` done & verified · `[~]` in progress / partial · `[ ]` not started · `[!]` blocked (reason given)
 Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
-**Current gate:** Phase 4 · Milestone 2 (consent + memory + kitchen knowledge, all 7 agents, price-change approval queue) built and verified locally (2026-12-15). Migrations `0015`–`0022` are **live**; `0023_ai_memory` and `0024_ai_approvals` are **not applied yet** (owner applies `supabase/combined/apply.sql`). Owner decisions (2026-12-15): Gemini opt-in per user; only price changes use the approval queue. Next: M3 Marketing Studio, then M4 MCP (personal access tokens).
+**Current gate:** Phases 4–6 built in one pass at the owner's request (2026-12-15/16: "finish everything, refine later"; "keep it simple"). Migrations `0015`–`0022` are **live**; `0023`–`0027` are **not applied yet** (owner applies `supabase/combined/apply.sql`, built with `npm run db:combine -- --from 20261215000023`). Phase 7 (deploy) needs the owner's Cloudflare credentials. See the owner checklist in KNOWN_LIMITATIONS.md.
 
 ---
 
@@ -182,7 +182,7 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 - [x] Migrations (M1–M2): cuisines/categories, menu_items, variants, ingredients, allergens (+ joins), availability, preorder_rules, inventory, daily_capacity (`0006`–`0009`)
 - [ ] Migrations (M3–M5): customer_addresses, favorites, carts, cart_items, orders, order_items, order_status_history, payment_records, delivery_zones, coupons, discounts, coupon_redemptions, idempotency_keys, reviews
 - [x] Public pages (M2): /discover, /chefs, /chefs/[slug], /food/[slug]
-- [ ] Public pages: /catering (public), /how-it-works, /become-a-chef, /pricing, /about, /contact (currently honest placeholders)
+- [x] Public pages: /catering (public), /how-it-works, /become-a-chef, /pricing, /about, /contact (Phase 6)
 - [~] Search (FTS + trigram): food ✔ (names + descriptions), cuisine ✔, chef ✔, location (kitchen city in the /chefs directory only), dietary & category as filters ✔
 - [~] Filters: price, availability, cuisine, dietary, allergens, prep time, fulfilment ✔ · rating (needs reviews, 0012) · distance (needs geocoding, Phase 3)
 - [~] Configurable cultural categories (`cuisines` table, homepage + /discover) ✔ · seasonal collections not built
@@ -223,29 +223,28 @@ Owner decisions (2026-12-15): order Core → agents → Studio → MCP; MCP auth
 - [x] Human approval queue (`ai_approval_requests`, `0024`): the assistant prepares price changes only (owner decision); a member with pricing + menu rights approves on `/app/ai-assistant/approvals`; approval runs the audited, stale-guarded apply; 7-day expiry (M2-C)
 - [x] Knowledge & memory: `business_knowledge` (kitchen notes, public/private, tenant-scoped FTS incl. Bengali), conversation memory (chat history), user preference memory (user-typed, consent-gated), opt-in Gemini consent, inspection + deletion, 180-day chat retention (M2-A, `0023`) · operational memory = live records via tools
 - [x] Prompt-injection defences (data quoting, untrusted-content rules, action-claim filter, tool-made citations), PII redaction (e-mail/phone, Bengali digits); the Compliance agent sees statuses/expiries only — never document names, numbers or notes
-- [ ] MCP server (`@modelcontextprotocol/sdk`) exposing allowlisted tools with same auth
-- [ ] AI Marketing Studio (bn/en, tone/audience, edit/regenerate/copy/export/save/history; no external publishing)
+- [x] MCP server `/api/mcp` (M4, `0026`): minimal JSON-RPC over Streamable HTTP (no SDK dependency), personal access tokens (hashed, ≤ 5, revocable), 4 read-only tools run inside `mcp_call` with the token owner's own permissions, 30 calls/min, call log; `/app/ai-assistant/connect`
+- [x] AI Marketing Studio `/app/marketing` (M3, `0025`): channel / language / tone, draft via the Marketing agent (Gemini if opted in, otherwise template), edit, copy, .txt download, saved history, delete; nothing is published
 - [x] /app/ai-assistant UI with citations, provider label, quota display, private chats + delete (M1), consent card, settings, pending-approvals link (M2)
 - [x] Tests: routing, structured output, permissions, missing key, rate limit, timeout, invalid model output, fallback, chat + memory isolation, approval gating (29 unit, 20 DB, 2 opt-in live Gemini)
 - [x] LangChain.js not used (ADR-005 confirmed by the owner 2026-12-15)
 
 ## Phase 5 — Governance & automation (§4 admin, §9, §15, §19)
-- [ ] /admin dashboard, /admin/users, /admin/chefs, /admin/orders, /admin/catering, /admin/compliance, /admin/reports, /admin/settings
-- [ ] User & business management, listing moderation, document review (human decision; audit), disputes, refunds workflow
-- [ ] Super-admin: platform settings (fees, commission, regions, categories), role-permission management, security review
-- [ ] Analytics (vendor & platform): sales, volume, AOV, est. gross profit, best sellers, retention, catering revenue, cancellations, menu performance, repeat purchases — date filters, Recharts, CSV export; verified vs synthetic vs estimate labels
-- [ ] Audit log views (searchable, role-restricted), hash-chain verification tool
-- [ ] Notifications (in-app) + preferences; provider-independent adapters (email/SMS stubs, not sending without config)
-- [ ] Automation runner: jobs, schedules, consent, executions, failure tracking, bounded retries, manual override, duplicate prevention (Workers Cron trigger or Supabase pg_cron)
-- [ ] User data export & deletion; session management
-- [ ] Tests: admin authorization, audit append-only, automation idempotency/retries
+Built 2026-12-16 (`0027`), kept simple at the owner's request.
+- [x] `/app/admin` overview (counts), `/app/admin/kitchens` (approve / send back / suspend / restore, notes, audited), `/app/admin/disputes`, `/app/admin/users` (search + role add/remove via the audited `assign_role`/`revoke_role`), `/app/admin/audit` (latest 100 + hash-chain check); existing `/app/admin/compliance`, `/app/admin/revenue`
+- [x] Disputes: customer escalates a declined refund → admin decides (approve = simulated / cash refund record), both sides notified
+- [x] In-app notifications `/app/notifications` (new order, order status, refund requested / decided, kitchen status, document expiry) via triggers · [ ] preferences, email / SMS (no provider configured)
+- [x] Automation `run_automation()`: approval expiry, 180-day chat retention, document-expiry reminders (once a month), notification cleanup; "Run now" for super admins; daily schedule = owner enables pg_cron (docs/OPERATIONS.md) · [ ] retries / execution table (not needed for these idempotent jobs)
+- [x] User data export `/app/data-export` (own rows only, JSON) · [ ] self-service account deletion (contact for now), session management
+- [ ] Per-admin orders / catering browser, platform settings editor beyond commission, analytics charts + CSV export (revenue table exists) — refinement candidates
+- [x] Tests: `tests/db/governance-ops.test.ts` (moderation, disputes, notification privacy, automation permission + idempotent reminders, overview gating)
 
 ## Phase 6 — Demo & documentation (§22–24)
-- [ ] Synthetic seed: chefs, caterers, cuisines, listings, variants, ingredients, customers, preorders, packages, inquiries, quotes, bookings, order history, compliance examples, AI conversations, analytics, notifications — all `is_demo`
-- [ ] One-click demo entry: Customer / Home Chef / Caterer / Admin (sandbox, no real privileges); separate sessions
-- [ ] Safe demo reset (token-protected, demo tenant only) + repeatable seeding
-- [ ] /demo-user, /demo-admin, /app public entry
-- [ ] /prompt (verbatim), /docs, /presentation, /pitchdeck (assumptions labelled, no invented stats), /architecture, /data, /security, /audit (actual evidence)
+- [x] Synthetic marketplace seed (`npm run db:seed`, existing) + demo accounts (`npm run db:demo`: demo customer + demo chef managing the sample kitchen) — owner runs both
+- [x] One-click demo `/demo` (customer / chef) when `DEMO_PASSWORD` is set · no demo caterer / admin (an admin account would see real data — docs/DEMO.md)
+- [x] Demo reset: `npm run db:demo -- --reset` (demo accounts' own activity only)
+- [x] Public pages with real content: /how-it-works, /become-a-chef, /pricing, /about, /contact (+ axe)
+- [~] /prompt (verbatim) ✔ · /docs, /presentation, /pitchdeck, /architecture, /data, /security, /audit public routes not built (docs live in the repo) — refinement candidates
 - [ ] Automated check: competition routes public, no secrets/PII in responses
 
 ## Phase 7 — QA & deployment (§27–30)

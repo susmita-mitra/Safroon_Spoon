@@ -1,0 +1,45 @@
+# Operations guide (owner)
+
+Short, practical steps for running KhaiKhai AI. Nothing here runs automatically.
+
+## 1. Apply database migrations
+Migrations go live only when you run them in the Supabase SQL Editor.
+
+1. `npm run db:combine -- --from 20261215000023` → writes `supabase/combined/apply.sql` (0023 … 0027).
+2. Supabase Dashboard → SQL Editor → paste the file → Run.
+3. Tell Claude, so the docs can be marked "live" after a read-only check.
+
+## 2. Sample data and demo accounts (optional)
+- `npm run db:seed` — fictional sample kitchens (flagged `is_demo`, labelled "Sample"). `--remove` deletes them.
+- Put `DEMO_PASSWORD=<at least 12 characters>` in `.env.local` (and in the deployed environment).
+- `npm run db:demo` — creates the demo customer and the demo chef (manages the sample kitchen "ruma-kitchen").
+- `npm run db:demo -- --reset` — clears the demo accounts' own orders, carts, chats, notifications, tokens.
+- `/demo` then offers one-click sign-in. Set `NEXT_PUBLIC_DEMO_MODE=false` to hide it.
+
+All three scripts use `SUPABASE_SECRET_KEY` from `.env.local` and write an audit entry.
+
+## 3. Daily housekeeping (automation)
+`/app/admin` → Housekeeping → **Run now** (super admin) runs `public.run_automation()` once.
+To run it every day, enable the **pg_cron** extension (Dashboard → Integrations → Cron) and run:
+
+```sql
+select cron.schedule('khaikhai-automation', '15 21 * * *', $$select public.run_automation()$$); -- 03:15 Dhaka
+```
+
+Remove it with `select cron.unschedule('khaikhai-automation');`. The jobs are safe to run twice.
+
+## 4. Making someone an admin
+Roles are changed on `/app/admin/users` by a super admin (audited). The very first super admin has to be set in the
+SQL Editor: `insert into public.user_roles (user_id, role) values ('<user uuid>', 'super_admin');`
+
+## 5. MCP (connecting other AI tools)
+Users create a personal access token on `/app/ai-assistant/connect` and point their MCP client at
+`https://<your-site>/api/mcp` with `Authorization: Bearer kk_mcp_…`. Tools are read-only. Revoke a token on the same page.
+
+## 6. Keys to rotate before launch
+- The Gemini API key that was shared in chat (Google AI Studio → create a new key → update `GEMINI_API_KEY`).
+- The Supabase secret key, if it has ever been shared (Project Settings → API).
+
+## 7. Things that are not connected yet
+Email / SMS sending, real payments and payouts, delivery tracking, social publishing. The UI labels these
+"Simulated" or says they are not available.

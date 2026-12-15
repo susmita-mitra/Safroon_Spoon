@@ -153,3 +153,24 @@ Owner decisions: any kitchen opts in (home chefs gain `catering.*` permissions);
 | `ai_approval_requests` | AI-prepared actions; only `apply_price` (owner decision). Calc, variant, currency, from → to price, summary, status pending / approved / rejected / failed / expired, decider, note, 7-day expiry. One pending per variant. Members read. |
 | `create_ai_price_approval(calc, variant)` | Members with `pricing.use` + `menu.manage_own`; same kitchen + currency; never changes a price. |
 | `decide_ai_approval(id, approve, note)` | Same permissions; approve → `apply_pricing_suggestion` as the caller (audited) unless stale (dish price or costing changed) or expired; never raises. |
+
+## Marketing Studio (0025 · Phase 4 Milestone 3) — not applied yet
+| Object | Purpose / rules |
+|---|---|
+| `marketing_drafts` | A kitchen's saved post drafts: channel (facebook / instagram / whatsapp / other), language (en / bn / both), body (≤ 4000), `created_by` defaults to the caller. One RLS policy: members of the kitchen with `marketing.use` read / write / delete. Nothing is ever published. |
+
+## MCP tokens (0026 · Phase 4 Milestone 4) — not applied yet
+| Object | Purpose / rules |
+|---|---|
+| `mcp_tokens` | Personal access tokens: name, SHA-256 hash (the plain token is shown once by the app), last 4 chars, last used, revoked. Own read; `create_mcp_token` (≤ 5 active) / `revoke_mcp_token`. |
+| `mcp_calls` | Tool name + ok flag + time per call (no arguments, no results). Own read via the token. |
+| `mcp_call(token_hash, tool, args)` | The only entry point for `/api/mcp` (granted to anon). Resolves the token's user, 30 calls/min/token, then runs one of 4 READ-ONLY tools with that user's own memberships + permissions: `list_my_kitchens`, `list_my_orders`, `list_kitchen_orders` (`orders.fulfil_own`, no customer details), `list_kitchen_menu` (`menu.manage_own`). Logs every call. |
+
+## Admin, disputes, notifications, automation (0027 · Phase 5) — not applied yet
+| Object | Purpose / rules |
+|---|---|
+| `admin_set_business_status(biz, status, note)` | `admin.listings.moderate`. pending_review → active / draft, active → suspended, suspended → active; a note is required to send back or suspend. Notifies the owner; audited (denials too). |
+| `refund_requests` (changed) | New status `escalated` + `escalated_at`, `escalation_reason`, `resolved_by_admin`. `escalate_refund(order, reason)`: the customer, only after the kitchen declined. `admin_resolve_refund(order, approve, note)`: `admin.disputes.manage`, note required; approve writes the same simulated / cash refund record as `decide_refund`. `admin_list_disputes()` for the queue. |
+| `notifications` | In-app only: kind, params (jsonb), internal link, read_at. Own read / delete; only `read_at` is updatable. Written by triggers (new order → kitchen members; status change → customer unless they made it; refund requested → kitchen; refund decided → customer) and functions (kitchen status, document expiry). |
+| `run_automation()` | `admin.settings.manage` or service role / pg_cron: expire AI approvals, delete chats idle 180 days, remind kitchens of approved documents expiring within 30 days (once per 30 days), delete read notifications older than 90 days. Audited as `system.automation_run`. |
+| `admin_overview()` | `admin.reports.view`: platform counts for `/app/admin`. |

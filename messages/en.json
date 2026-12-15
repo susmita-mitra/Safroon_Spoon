@@ -64,7 +64,8 @@
     "pricing": "Pricing",
     "contact": "Contact",
     "designSystem": "Design system",
-    "honesty": "Payments and delivery tracking are simulated until real providers are connected."
+    "honesty": "Payments and delivery tracking are simulated until real providers are connected.",
+    "demo": "Try the demo"
   },
   "home": {
     "hero": {
@@ -2658,6 +2659,21 @@
         "orders": "Go to your orders",
         "assistant": "Open the assistant"
       }
+    }
+  },
+  "demo": {
+    "eyebrow": "Try it",
+    "title": "Explore the demo",
+    "intro": "Look around KhaiKhai with a synthetic demo account — no sign-up needed.",
+    "point1": "Demo accounts and sample kitchens are fictional and marked “Sample”. Do not enter real personal details.",
+    "point2": "Payments are simulated: no real money moves and nothing is delivered.",
+    "point3": "Demo accounts are shared and their activity is reset from time to time.",
+    "asCustomer": "Try as a customer",
+    "asChef": "Try as a home chef",
+    "notEnabled": "The one-click demo is not switched on for this site yet. You can still browse the sample kitchens without signing in.",
+    "errors": {
+      "disabled": "The demo is not available right now.",
+      "failed": "Demo sign-in failed. The demo accounts may not be set up yet."
     }
   }
 }

@@ -31,7 +31,7 @@ flowchart LR
   SA --> AUTH
   ORCH -->|tools call services, never raw SQL| SVC
   ORCH -.->|redacted context, optional| GEM
-  MCP --> ORCH
+  MCP -->|"token-checked mcp_call (read-only)"| PG
 ```
 
 **Principles:** server-side authorization everywhere · RLS as the last line of defence · deterministic
@@ -188,7 +188,7 @@ Peer-dependency check performed against npm registry metadata; one conflict foun
    on Workers free tier without extra services.
 8. **Data rights**: export (JSON bundle) and deletion (anonymise orders, hard-delete PII) flows [P5].
 
-## 7. AI architecture [M1 built; M2–M4 planned]
+## 7. AI architecture [M1–M4 built]
 
 Built in M1: the orchestrator plans tools **deterministically** per agent (no model-chosen tool calls yet), runs them
 through the allowlist/permission/Zod gate, then asks Gemini only to *phrase* an answer from quoted tool data (JSON
@@ -225,7 +225,10 @@ sequenceDiagram
   PII redaction before provider calls; timeouts; daily per-user and global limits.
 - **Human approval**: consequential tool calls create `ai_approval_requests`; execution only after an
   authorised user approves in the UI.
-- **MCP**: `@modelcontextprotocol/sdk` server at `/api/mcp` exposing the same tool registry, same auth.
+- **MCP** (built 2026-12-16, kept simple): `/api/mcp` speaks minimal JSON-RPC (no SDK dependency). A personal access
+  token (hash stored) is checked inside the SQL function `mcp_call`, which runs 4 fixed read-only tools with the token
+  owner's own memberships and permissions. It does not reuse the assistant's tool registry because those tools run as
+  the signed-in user (cookie session), which an MCP client does not have; the admin client stays off-limits (rule 2).
 
 ## 8. Frontend & motion architecture
 

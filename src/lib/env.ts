@@ -27,7 +27,7 @@ const serverSchema = z.object({
   AI_DAILY_REQUEST_LIMIT: z.coerce.number().int().positive().default(200),
   AI_GLOBAL_DAILY_LIMIT: z.coerce.number().int().positive().default(1000),
   AI_REQUEST_TIMEOUT_MS: z.coerce.number().int().positive().max(60000).default(20000),
-  DEMO_RESET_TOKEN: optionalString,
+  DEMO_PASSWORD: optionalString.refine((v) => v === undefined || v.length >= 12, "DEMO_PASSWORD must be at least 12 characters"),
 });
 
 /** Must reference each NEXT_PUBLIC_ var literally so Next can inline it client-side. */

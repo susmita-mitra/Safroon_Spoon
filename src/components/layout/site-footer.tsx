@@ -11,6 +11,7 @@ const GROUPS = [
       { key: "nav.chefs", href: "/chefs" },
       { key: "nav.catering", href: "/catering" },
       { key: "nav.howItWorks", href: "/how-it-works" },
+      { key: "footer.demo", href: "/demo" },
     ],
   },
   {

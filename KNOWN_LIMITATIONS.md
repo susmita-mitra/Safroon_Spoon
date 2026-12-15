@@ -81,6 +81,17 @@ Last updated: 2026-12-09 (Phase 2 · Milestone 5 + landing redesign, local only)
   were read on each photo page on 2026-12-09; re-check before any commercial launch.
 
 ## Infrastructure blockers
+- **Owner checklist (2026-12-16):** apply `0023`–`0027` (`npm run db:combine -- --from 20261215000023`); optionally
+  `npm run db:seed` + set `DEMO_PASSWORD` + `npm run db:demo`; enable pg_cron for daily housekeeping; rotate the
+  Gemini key that was shared in chat (and the Supabase secret key if it was ever shared); choose an email provider (SMTP)
+  for auth emails / notifications; Cloudflare credentials + approval for deployment. Details: docs/OPERATIONS.md.
+- **Phase 4–6 work (0023–0027) is verified only locally** (PGlite DB tests, unit, build, sign-in-gate e2e). No signed-in
+  browser test of the marketing studio, MCP with a real client, admin pages, notifications or /demo has been run.
+- **Simple-by-request scope (owner, 2026-12-16):** no notification preferences / email / SMS; no automation execution
+  table or retries (jobs are idempotent); no self-service account deletion or session management; no admin orders /
+  catering browser, analytics charts or CSV export; no demo admin / caterer; no public /docs, /architecture,
+  /security, /presentation, /pitchdeck routes. The Pricing page states the current 10% commission in copy (update it
+  if the rate changes). MCP is read-only with 4 tools and no SSE stream.
 - Migrations are applied to the hosted project via the SQL Editor (no CLI link), using
   `npm run db:combine -- --from <version>`. `0001`–`0008` are recorded as applied and live-verified
   (`db:verify-live` 23/23, 2026-12-02, after `0008`).

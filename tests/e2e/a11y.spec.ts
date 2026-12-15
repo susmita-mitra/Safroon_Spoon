@@ -11,6 +11,8 @@ const PAGES = [
   "/discover?q=biryani&cuisine=south-asian&diet=halal", "/chefs", "/chefs/ruma-kitchen", "/food/mutton-kacchi-biryani",
   // Phase 3 · M3
   "/catering",
+  // Phase 6 public pages
+  "/how-it-works", "/become-a-chef", "/pricing", "/about", "/contact", "/demo",
 ];
 
 for (const path of PAGES) {
