@@ -177,6 +177,9 @@ Last updated: 2026-12-09 (Phase 2 · Milestone 5 + landing redesign, local only)
   uploads yet (M2). The dashboard has not been tested in a signed-in browser (needs `0014` live and a kitchen
   account); it is covered by DB tests, type checks and signed-out E2E.
 - E2E: the homepage hero test has a 60 s budget (loads the photo-heavy homepage twice).
+- E2E: the `/discover` tests in `marketplace.spec.ts` query the live database and can time out when many workers run at
+  once (2026-12-15: 5–6 failed in a full parallel run, 24/24 passed with `--workers=1`). Run them with `--workers=1`
+  until search latency is measured (Phase 7).
 - Menu editor (Phase 3 M2): `0015` not applied live yet. Photos are stored as uploaded (no server-side resizing or
   EXIF stripping — sharp is unavailable on Cloudflare Workers; revisit with Cloudflare Images in Phase 7); type is
   checked from the file bytes, size ≤ 5 MB. The Storage bucket and its policies are not exercised by the PGlite tests.

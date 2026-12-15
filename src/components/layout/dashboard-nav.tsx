@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { BookOpen, CalendarClock, ChefHat, Calculator, ClipboardCheck, ShieldCheck, HandPlatter, Heart, LayoutDashboard, MapPin, PartyPopper, Receipt, Store, Truck } from "lucide-react";
+import { BookOpen, CalendarClock, ChefHat, Calculator, ClipboardCheck, ShieldCheck, HandPlatter, Heart, LayoutDashboard, MapPin, PartyPopper, Receipt, Store, Truck, MessagesSquare, Users } from "lucide-react";
 import type { DashboardNavItem } from "@/config/dashboard-nav";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +22,8 @@ const ICONS = {
   compliance: ShieldCheck,
   review: ClipboardCheck,
   delivery: Truck,
+  messages: MessagesSquare,
+  customers: Users,
 } as const;
 
 /** Longest matching href wins, so /app/kitchen/orders doesn't also light up /app/kitchen. */
@@ -29,7 +31,7 @@ function activeHref(pathname: string, hrefs: string[]) {
   return hrefs.filter((h) => pathname === h || (h !== "/app" && pathname.startsWith(`${h}/`))).sort((a, b) => b.length - a.length)[0];
 }
 
-export function DashboardNav({ groups, layout }: { groups: { group: string; items: DashboardNavItem[] }[]; layout: "sidebar" | "bar" }) {
+export function DashboardNav({ groups, layout, badges = {} }: { groups: { group: string; items: DashboardNavItem[] }[]; layout: "sidebar" | "bar"; badges?: Record<string, number> }) {
   const t = useTranslations("dashboard.nav");
   const pathname = usePathname();
   const current = activeHref(pathname, groups.flatMap((g) => g.items.map((i) => i.href)));
@@ -49,6 +51,12 @@ export function DashboardNav({ groups, layout }: { groups: { group: string; item
         >
           <Icon aria-hidden className="size-4 shrink-0" />
           {t(item.key)}
+          {badges[item.key] ? (
+            <span className="ms-auto rounded-full bg-brand px-2 text-xs font-bold text-brand-foreground tabular-nums">
+              <span aria-hidden>{badges[item.key]}</span>
+              <span className="sr-only">{t("unread", { count: badges[item.key] })}</span>
+            </span>
+          ) : null}
         </Link>
       </li>
     );

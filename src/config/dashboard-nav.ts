@@ -9,7 +9,7 @@ export interface DashboardNavItem {
   key: string;
   href: string;
   requires: Permission | null;
-  icon: "overview" | "orders" | "saved" | "addresses" | "kitchenOrders" | "kitchen" | "availability" | "menu" | "catering" | "cateringRequests" | "pricing" | "compliance" | "review" | "delivery";
+  icon: "overview" | "orders" | "saved" | "addresses" | "kitchenOrders" | "kitchen" | "availability" | "menu" | "catering" | "cateringRequests" | "pricing" | "compliance" | "review" | "delivery" | "messages" | "customers";
 }
 
 export const DASHBOARD_NAV: readonly { group: "account" | "kitchen" | "admin"; items: readonly DashboardNavItem[] }[] = [
@@ -21,6 +21,7 @@ export const DASHBOARD_NAV: readonly { group: "account" | "kitchen" | "admin"; i
       { key: "saved", href: "/app/saved", requires: "favorites.manage", icon: "saved" },
       { key: "addresses", href: "/app/addresses", requires: "addresses.manage", icon: "addresses" },
       { key: "cateringRequests", href: "/app/catering-requests", requires: "catering.request", icon: "cateringRequests" },
+      { key: "messages", href: "/app/messages", requires: "orders.view_own", icon: "messages" },
     ],
   },
   {
@@ -28,6 +29,8 @@ export const DASHBOARD_NAV: readonly { group: "account" | "kitchen" | "admin"; i
     items: [
       { key: "kitchenOrders", href: "/app/kitchen/orders", requires: "orders.fulfil_own", icon: "kitchenOrders" },
       { key: "delivery", href: "/app/kitchen/delivery", requires: "orders.fulfil_own", icon: "delivery" },
+      { key: "kitchenMessages", href: "/app/kitchen/messages", requires: "customers.view_own", icon: "messages" },
+      { key: "customers", href: "/app/kitchen/customers", requires: "customers.view_own", icon: "customers" },
       { key: "menu", href: "/app/menu", requires: "menu.manage_own", icon: "menu" },
       { key: "catering", href: "/app/catering", requires: "catering.quotes.manage_own", icon: "catering" },
       { key: "pricing", href: "/app/pricing", requires: "pricing.use", icon: "pricing" },

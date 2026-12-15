@@ -14,6 +14,7 @@ import { OrderStatusBadge } from "@/features/orders/components/order-status-badg
 import { customerCanCancel, isSimulatedMethod, nextKitchenStatuses, progressSteps } from "@/features/orders/status";
 import { getOrder } from "@/server/orders/queries";
 import { DeliveryPanel } from "@/features/delivery/components/delivery-panel";
+import { OpenOrderConversationButton } from "@/features/messages/components/message-forms";
 import { cn } from "@/lib/utils";
 
 const NUMBER = /^KK-\d{6}-[A-Z0-9]{6}$/;
@@ -36,7 +37,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/ap
     getTranslations("orders.detail"), getTranslations("orders"), getTranslations("orders.status"), getTranslations("customers"),
     getTranslations("orders.review"), getTranslations("orders.refund"), getLocale(),
   ]);
-  const order = await getOrder(number);
+  const [order, tm] = await Promise.all([getOrder(number), getTranslations("messages")]);
   if (order === null) notFound();
   if (!order) {
     return <AccountShell title={number}><p role="status" className="text-lg text-foreground/75">{to("unavailable")}</p></AccountShell>;
@@ -181,6 +182,9 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/ap
         </section>
       ) : null}
 
+      <div className="mt-8">
+        <OpenOrderConversationButton orderId={order.id} label={tm(isCustomer ? "messageKitchen" : "messageCustomer")} />
+      </div>
       <div className="mt-10 flex flex-col gap-6">
         {isCustomer ? (
           <>

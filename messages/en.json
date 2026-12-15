@@ -922,7 +922,11 @@
       "pricing": "Pricing",
       "compliance": "Compliance",
       "complianceReview": "Compliance review",
-      "delivery": "Deliveries"
+      "delivery": "Deliveries",
+      "messages": "Messages",
+      "kitchenMessages": "Customer messages",
+      "customers": "Customers",
+      "unread": "{count} unread"
     },
     "kitchen": {
       "title": "Kitchen settings",
@@ -1809,6 +1813,68 @@
       "not_ready": "Mark the order as preparing before it is picked up.",
       "reason_required": "Please say what went wrong.",
       "not_delivery": "This is a pickup order."
+    }
+  },
+  "messages": {
+    "title": "Messages",
+    "kitchenTitle": "Customer messages",
+    "thread": "Conversation",
+    "intro": "Your conversations with kitchens — about an order or a general question.",
+    "kitchenIntro": "Conversations with your customers. You see their display name only; contact details stay private.",
+    "unavailable": "Messages are unavailable right now. Please try again shortly.",
+    "emptyCustomer": "No conversations yet. Message a kitchen from an order or from its page.",
+    "emptyKitchen": "No customer messages yet.",
+    "aboutOrder": "About order {order}",
+    "general": "General question",
+    "noMessagesYet": "No messages yet.",
+    "unread": "{count} new",
+    "with": "Conversation with {name}",
+    "you": "You",
+    "viewOrder": "View order",
+    "viewKitchen": "View kitchen",
+    "backToMessages": "Back to messages",
+    "backToKitchenMessages": "Back to customer messages",
+    "backToKitchen": "Back to the kitchen",
+    "yourMessage": "Your message",
+    "send": "Send",
+    "yourQuestion": "Your question",
+    "sendQuestion": "Send question",
+    "inquiryHint": "The kitchen replies here. Please don't share card numbers or passwords.",
+    "privacyNote": "Only you and the other side can read this conversation. Don't share card numbers or passwords.",
+    "messageKitchen": "Message the kitchen",
+    "messageCustomer": "Message the customer",
+    "askTitle": "Ask a kitchen",
+    "askKitchen": "Ask {name} a question",
+    "askHeading": "Have a question?",
+    "askBlurb": "Ask about ingredients, allergies or a special request before you order.",
+    "askCta": "Ask the kitchen",
+    "crm": {
+      "title": "Customers",
+      "intro": "Everyone who has ordered from your kitchen. Names only — customers' contact details stay private.",
+      "unavailable": "Customer list is unavailable right now.",
+      "empty": "No customers yet.",
+      "repeat": "Repeat",
+      "col": {
+        "customer": "Customer",
+        "orders": "Orders",
+        "completed": "Completed",
+        "spent": "Spent (completed)",
+        "first": "First order",
+        "last": "Last order",
+        "messages": "Messages"
+      },
+      "open": "Open",
+      "none": "—"
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "notConfigured": "The database isn't connected yet.",
+      "signInRequired": "Please sign in again.",
+      "forbidden": "Your account can't do that.",
+      "invalid": "Please write a message (up to 2,000 characters).",
+      "not_found": "That conversation wasn't found.",
+      "rate_limited": "You're sending messages too quickly. Please wait a while and try again.",
+      "own_kitchen": "You can't message your own kitchen."
     }
   }
 }

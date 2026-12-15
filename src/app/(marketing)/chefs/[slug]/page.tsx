@@ -54,6 +54,7 @@ export default async function KitchenPage({ params }: PageProps<"/chefs/[slug]">
     getFacets(), getKitchenReviews(kitchen.slug, kitchen.id), getCateringProfile(kitchen.id), getTranslations("catering.public"),
   ]);
   const tr = await getTranslations("orders.review");
+  const tm = await getTranslations("messages");
   const name = (f: { nameEn: string; nameBn: string }) => localized(locale, f.nameEn, f.nameBn);
   const cuisineNames = Object.fromEntries((facets?.cuisines ?? []).map((c) => [c.key, name(c)]));
   const palettes = Object.fromEntries((facets?.cuisines ?? []).map((c) => [c.key, c.palette ?? []]));
@@ -176,6 +177,15 @@ export default async function KitchenPage({ params }: PageProps<"/chefs/[slug]">
               </p>
               <Button asChild size="lg" className="mt-4 rounded-full bg-gold px-6 text-ink hover:bg-gold-soft">
                 <Link href={`/catering/request?kitchen=${kitchen.slug}`}>{tcat("request")}</Link>
+              </Button>
+            </section>
+          ) : null}
+          {!kitchen.isSample ? (
+            <section aria-labelledby="ask-h" className="rounded-3xl bg-card p-6 shadow-soft ring-1 ring-border">
+              <h2 id="ask-h" className="font-display text-xl text-primary">{tm("askHeading")}</h2>
+              <p className="mt-2 text-sm text-foreground/80">{tm("askBlurb")}</p>
+              <Button asChild variant="outline" className="mt-4 rounded-full">
+                <Link href={`/app/messages/new?kitchen=${kitchen.slug}`}>{tm("askCta")}</Link>
               </Button>
             </section>
           ) : null}

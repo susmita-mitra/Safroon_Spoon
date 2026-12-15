@@ -10,6 +10,7 @@ import { signOutAction } from "@/features/auth/actions";
 import { getSession } from "@/lib/auth/session";
 import { can } from "@/lib/auth/roles";
 import { getCartCount } from "@/server/orders/queries";
+import { getUnreadCounts } from "@/server/messages/queries";
 
 /**
  * Dashboard shell for /app/*: calm and fast — no smooth scrolling, no GSAP, no 3D
@@ -17,7 +18,8 @@ import { getCartCount } from "@/server/orders/queries";
  * visitors get the plain entry page (no sidebar). Every page re-checks access itself.
  */
 export default async function AppLayout({ children }: LayoutProps<"/">) {
-  const [t, tn, session, cartCount] = await Promise.all([getTranslations("dashboard"), getTranslations("nav"), getSession(), getCartCount()]);
+  const [t, tn, session, cartCount, unread] = await Promise.all([getTranslations("dashboard"), getTranslations("nav"), getSession(), getCartCount(), getUnreadCounts()]);
+  const badges = { messages: unread.customer, kitchenMessages: unread.kitchen };
   const groups = session
     ? DASHBOARD_NAV.map((g) => ({ group: g.group, items: g.items.filter((i) => i.requires === null || can(session.roles, i.requires)) })).filter((g) => g.items.length)
     : [];
@@ -62,13 +64,13 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
             ) : null}
           </div>
         </div>
-        {groups.length ? <DashboardNav groups={groups} layout="bar" /> : null}
+        {groups.length ? <DashboardNav groups={groups} layout="bar" badges={badges} /> : null}
       </header>
       <div className="mx-auto flex w-full max-w-7xl flex-1 gap-8 px-4 sm:px-6 lg:px-8">
         {groups.length ? (
           <aside className="hidden w-60 shrink-0 py-8 lg:block">
             <div className="sticky top-24">
-              <DashboardNav groups={groups} layout="sidebar" />
+              <DashboardNav groups={groups} layout="sidebar" badges={badges} />
             </div>
           </aside>
         ) : null}
