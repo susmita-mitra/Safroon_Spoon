@@ -4,6 +4,26 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Phase 4 · Milestone 1 — AI core (2026-12-15, local; migration NOT yet applied)
+Owner decisions: build order Core → agents → Studio → MCP; MCP auth by personal access tokens (M4); no LangChain;
+Gemini key supplied by the owner (stored only in the git-ignored `.env.local`). `GEMINI_MODEL` default is now
+`gemini-3.5-flash-lite` — checked with ListModels on 2026-12-15 (`gemini-flash-latest` / 2.5 ids are closed to new keys).
+- **`0022_ai_core`**: private `ai_conversations` / `ai_messages` (own rows only — not even admins), `ai_agent_runs`
+  (metadata only: agent, route, provider, model, status, fallback reason, tool names, latency, tokens; user + admin
+  read), `ai_usage_counters` + `ai_take_quota` (per-user and platform daily caps, Asia/Dhaka day, advisory lock),
+  `ai_record_exchange` / `ai_log_run` (ownership-checked; a run names a kitchen only for its members).
+- **`src/ai`**: pure orchestrator (quota → allowed agents → rules/model routing → allowlisted, permission- and
+  Zod-checked tools → Gemini JSON answer or deterministic fallback), guardrails (PII redaction incl. Bengali digits,
+  quoted untrusted data, action-claim filter, internal-only citations built by tools), Gemini provider with hard timeout,
+  help articles (en + bn). Agents: Customer Support (own orders, delivery/refund status, help, escalation to the
+  kitchen), Menu Intelligence (menu quality review, draft descriptions — never saved), Pricing (saved costings, current
+  margins, price at a target margin — all maths in `src/lib/pricing.ts`).
+- **UI**: `/app/ai-assistant` and `/app/ai-assistant/[id]` — notice, daily usage, agent picker, kitchen picker,
+  sources, "Gemini" vs "built-in rules" label, private chat history with delete. Nav entry for every signed-in user.
+- Tests: 22 unit (routing, permissions, no key, quota, timeout, provider error, invalid output, unsafe output,
+  allowlist, citation filtering, language), 7 DB (isolation, quota, run log), opt-in live Gemini test (passed: grounded
+  answer, injected instruction ignored, 1.5 s). Verify ✔ (391) · build ✔ · E2E business-tools 39/39 ✔.
+
 ### Phase 3 · Milestone 5 — delivery, messages & CRM, ledger (2026-12-15; migrations applied by the owner 2026-12-15, probe-confirmed)
 Owner decisions: kitchen self-delivery + simulated courier; per-order messages + one general inquiry thread per
 kitchen; two-pin map; commission 10% of the food subtotal.

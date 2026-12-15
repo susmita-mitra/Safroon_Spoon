@@ -2,7 +2,7 @@
 
 Status: `[x]` done & verified · `[~]` in progress / partial · `[ ]` not started · `[!]` blocked (reason given)
 Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
-**Current gate:** Phase 3 · Milestone 5 (delivery, messages/CRM, ledger) built and verified (2026-12-15) — Phase 3 complete. Migrations `0015`–`0021` are **live** (0019–0021 applied by the owner 2026-12-15; read-only probe confirmed all new tables and RPCs exist and refuse anonymous access). Next: Phase 4 (AI layer) only when the owner says so.
+**Current gate:** Phase 4 · Milestone 1 (AI core: provider, orchestrator, tool registry, guardrails, Support/Menu/Pricing agents, `/app/ai-assistant`) built and verified locally (2026-12-15). Migrations `0015`–`0021` are **live**; `0022_ai_core` is **not applied yet** (owner applies `supabase/combined/apply.sql`). Next: M2 (Catering, Compliance Guidance, Marketing, Operations agents + approval queue + memory/consent), then M3 Marketing Studio, M4 MCP (personal access tokens).
 
 ---
 
@@ -215,18 +215,19 @@ simulation, CRM/messages, ledger & simulated payouts.
 - [ ] Tests: role isolation (chef A vs chef B, caterer vs chef), lifecycles, pricing maths, upload validation
 
 ## Phase 4 — AI ecosystem (§13, §14, §19 AI security)
-- [ ] Provider layer: Gemini (`@google/genai`) + deterministic provider; timeouts, quotas (`ai_usage_counters`), usage notice
-- [ ] Orchestrator: intent classification, routing, controlled handoffs, Zod I/O, run logging (`ai_agent_runs`), failure handling
-- [ ] Agents: Menu Intelligence · Pricing · Catering · Customer Support · Compliance Guidance · Marketing · Operations
-- [ ] Tool registry: allowlisted, schema-validated, permission-checked, tenant-scoped
+Owner decisions (2026-12-15): order Core → agents → Studio → MCP; MCP auth = personal access tokens; no LangChain (ADR-005); Gemini key supplied (model `gemini-3.5-flash-lite`).
+- [x] Provider layer: Gemini (`@google/genai` 3.9, JSON mode + schema, hard timeout) + deterministic fallback per agent; per-user + platform daily quotas (`ai_usage_counters`, `0022`), usage notice (M1)
+- [x] Orchestrator: rules → model intent routing (clamped to allowed agents), deterministic tool plans, Zod I/O, run logging without content (`ai_agent_runs`), timeout / invalid / unsafe-output fallbacks (M1) · multi-agent handoffs — M2
+- [~] Agents: Customer Support ✔ · Menu Intelligence ✔ · Pricing ✔ (M1) · Catering · Compliance Guidance · Marketing · Operations (M2)
+- [x] Tool registry: allowlisted per agent, Zod-validated, permission-checked at call time, tenant-scoped via the verified kitchen, RLS client only (M1; 6 read tools)
 - [ ] Human approval queue (`ai_approval_requests`) for consequential actions
 - [ ] Knowledge & memory: business_knowledge, conversation/tenant/operational/preference memory, consent, inspection, deletion, retention, tenant-isolated retrieval (FTS baseline)
-- [ ] Prompt-injection defences, PII redaction, no compliance documents to Gemini
+- [~] Prompt-injection defences (data quoting, untrusted-content rules, action-claim filter, tool-made citations), PII redaction (e-mail/phone, Bengali digits) (M1) · compliance data stays out of tools until the M2 agent
 - [ ] MCP server (`@modelcontextprotocol/sdk`) exposing allowlisted tools with same auth
 - [ ] AI Marketing Studio (bn/en, tone/audience, edit/regenerate/copy/export/save/history; no external publishing)
-- [ ] /app/ai-assistant UI with citations, pending approvals, quota display
-- [ ] Tests: routing, structured output, permissions, missing key, rate limit, timeout, invalid model output, fallback, memory isolation, approval gating
-- [ ] Decide LangChain.js usage (ADR-005) — only if justified
+- [~] /app/ai-assistant UI with citations, provider label, quota display, private chats + delete (M1) · pending approvals (M2)
+- [~] Tests: routing, structured output, permissions, missing key, rate limit, timeout, invalid model output, fallback, chat isolation (M1: 22 unit + 7 DB + opt-in live Gemini) · memory isolation, approval gating (M2)
+- [x] LangChain.js not used (ADR-005 confirmed by the owner 2026-12-15)
 
 ## Phase 5 — Governance & automation (§4 admin, §9, §15, §19)
 - [ ] /admin dashboard, /admin/users, /admin/chefs, /admin/orders, /admin/catering, /admin/compliance, /admin/reports, /admin/settings

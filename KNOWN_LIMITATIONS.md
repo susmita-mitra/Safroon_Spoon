@@ -32,7 +32,19 @@ Last updated: 2026-12-09 (Phase 2 · Milestone 5 + landing redesign, local only)
   - Ledger: orders completed before 2026-12-15 are not back-filled; commission is charged on cash orders as an amount
     the kitchen owes (no settlement flow); payouts are simulated and pay the whole balance of one currency; no tax/VAT.
   - Authenticated M5 flows are covered by DB tests and type checks; E2E covers sign-in gates only.
-- **Not built yet:** AI agents,
+- **AI assistant (Phase 4 · M1, `0022`) is built locally but NOT live until applied.** Limits:
+  - Three of seven agents (Support, Menu Intelligence, Pricing); Catering, Compliance Guidance, Marketing, Operations,
+    the approval queue, memory/consent, Marketing Studio and MCP follow in M2–M4.
+  - Read + draft only — no tool changes data, so no approval flow is exercised yet.
+  - Help retrieval is keyword search over 10 built-in articles; no tenant knowledge base or FTS yet.
+  - PII redaction is pattern-based (e-mail, phone-like numbers); names typed by the user are not removed.
+  - A user can write arbitrary "assistant" text into their OWN chat via `ai_record_exchange` (affects only them).
+  - Quota counts requests, not tokens; limits come from env (`AI_DAILY_REQUEST_LIMIT`, `AI_GLOBAL_DAILY_LIMIT`).
+  - On the unpaid Gemini tier, Google's API terms let it use submitted content to improve its products (re-check the
+    current terms) — the notice says Gemini is used;
+    a consent toggle arrives with memory/consent in M2. The owner-supplied key was shared in chat: rotate it before launch.
+  - Signed-in assistant flows are covered by unit + DB tests and one live Gemini call; E2E covers sign-in gates only.
+- **Not built yet:**
   admin (`/admin/*`), automation, demos, governance routes.
   - Public nav/footer targets still not built (`/how-it-works`, `/become-a-chef`, `/pricing`, `/about`, `/contact`)
     show an honest "being built" placeholder.
@@ -210,5 +222,4 @@ Last updated: 2026-12-09 (Phase 2 · Milestone 5 + landing redesign, local only)
 - No Lighthouse / Core Web Vitals measurements yet.
 - Free-tier limits (Supabase, Gemini, Cloudflare Workers) have not been re-verified; must be checked
   against provider docs immediately before deployment.
-- `GEMINI_MODEL` default (`gemini-flash-latest`) must be confirmed against current Google AI Studio
-  model list in Phase 4.
+- `GEMINI_MODEL` default `gemini-3.5-flash-lite` confirmed with ListModels on 2026-12-15; re-check before deployment.

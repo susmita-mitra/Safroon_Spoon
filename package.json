@@ -24,6 +24,7 @@
     "db:seed:remove": "node --env-file=.env.local scripts/seed-marketplace.mjs --remove"
   },
   "dependencies": {
+    "@google/genai": "^3.9.0",
     "@gsap/react": "^2.1.2",
     "@hookform/resolvers": "^7.0.10",
     "@react-three/drei": "^10.7.9",

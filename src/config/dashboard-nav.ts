@@ -9,7 +9,7 @@ export interface DashboardNavItem {
   key: string;
   href: string;
   requires: Permission | null;
-  icon: "overview" | "orders" | "saved" | "addresses" | "kitchenOrders" | "kitchen" | "availability" | "menu" | "catering" | "cateringRequests" | "pricing" | "compliance" | "review" | "delivery" | "messages" | "customers" | "earnings" | "revenue";
+  icon: "overview" | "orders" | "saved" | "addresses" | "kitchenOrders" | "kitchen" | "availability" | "menu" | "catering" | "cateringRequests" | "pricing" | "compliance" | "review" | "delivery" | "messages" | "customers" | "earnings" | "revenue" | "ai";
 }
 
 export const DASHBOARD_NAV: readonly { group: "account" | "kitchen" | "admin"; items: readonly DashboardNavItem[] }[] = [
@@ -22,6 +22,7 @@ export const DASHBOARD_NAV: readonly { group: "account" | "kitchen" | "admin"; i
       { key: "addresses", href: "/app/addresses", requires: "addresses.manage", icon: "addresses" },
       { key: "cateringRequests", href: "/app/catering-requests", requires: "catering.request", icon: "cateringRequests" },
       { key: "messages", href: "/app/messages", requires: "orders.view_own", icon: "messages" },
+      { key: "aiAssistant", href: "/app/ai-assistant", requires: null, icon: "ai" },
     ],
   },
   {

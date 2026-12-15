@@ -46,7 +46,7 @@ notifications, AI · honest labelling of simulated/synthetic/estimated data.
 | ADR-002 | **No `proxy.ts`** (Next 16's renamed middleware) | In Next 16 proxy always runs on Node; OpenNext logs "Node.js middleware support is experimental in cloudflare, and not officially maintained". Auth is enforced in layouts, Server Actions, Route Handlers and RLS — required anyway. | OpenNext stabilises Node middleware |
 | ADR-003 | Cookie-based locale (`KHAIKHAI_LOCALE`), no `/bn` URL prefix | Prefix routing needs proxy (ADR-002) and would change required route paths. Accept-Language fallback. | SEO needs per-locale URLs |
 | ADR-004 | Money as integer minor units + ISO-4217 code | Exact arithmetic; multi-currency safety; mirrors DB `bigint` + `char(3)`. | — |
-| ADR-005 | Custom TypeScript orchestrator; LangChain.js only if a concrete chain/tool need appears | Routing, permissions, approvals and audit must stay in our code; avoid abstraction cost. | Phase 4 review |
+| ADR-005 | Custom TypeScript orchestrator; LangChain.js only if a concrete chain/tool need appears | Routing, permissions, approvals and audit must stay in our code; avoid abstraction cost. | Confirmed by the owner 2026-12-15 (Phase 4) |
 | ADR-006 | PostgreSQL full-text + trigram retrieval as RAG baseline; pgvector optional | Free tier friendly, no embedding cost, tenant filters stay in SQL/RLS. | Retrieval quality insufficient |
 | ADR-007 | Demo = isolated synthetic tenant(s) flagged `is_demo`, anonymous sign-in per visitor, admin demo is a read-mostly sandbox with no real privileges | Public judge access without exposing real data or privileged mutations. | — |
 | ADR-008 | One vendor per checkout | Simplifies fulfilment and transaction boundaries (spec §7). | Multi-vendor carts requested |
@@ -188,7 +188,12 @@ Peer-dependency check performed against npm registry metadata; one conflict foun
    on Workers free tier without extra services.
 8. **Data rights**: export (JSON bundle) and deletion (anonymise orders, hard-delete PII) flows [P5].
 
-## 7. AI architecture [planned P4]
+## 7. AI architecture [M1 built; M2–M4 planned]
+
+Built in M1: the orchestrator plans tools **deterministically** per agent (no model-chosen tool calls yet), runs them
+through the allowlist/permission/Zod gate, then asks Gemini only to *phrase* an answer from quoted tool data (JSON
+schema output). Citations come from tools, never from the model. Every agent has a template answer from the same
+data, used with no key, on timeout, provider error, invalid output or an answer claiming an action.
 
 ```mermaid
 sequenceDiagram

@@ -129,3 +129,11 @@ Owner decisions: any kitchen opts in (home chefs gain `catering.*` permissions);
 | `commission_rules` | Rate (bp) from a date; 10% from 2026-12-15. `set_commission_rate` (`admin.settings.manage`, never in the past). |
 | `vendor_ledger_entries` | Signed entries (what the platform owes the kitchen): sale, cash_collected, commission, refund, commission_reversal, payout (always simulated). Unique per order × kind. Written by triggers on `orders` (completed) and `refund_requests` (approved). Members + `admin.reports.view` read. |
 | `kitchen_ledger_summary`, `request_simulated_payout`, `platform_revenue` | Per-currency totals; owner-only simulated payout of the whole balance (stale guard, advisory lock, audited); monthly commission report. |
+
+## AI core (0022 · Phase 4 Milestone 1) — not applied yet
+| Object | Purpose / rules |
+|---|---|
+| `ai_conversations` / `ai_messages` | A user's chats with the assistant. Own rows only (select + delete conversation); no admin read. Messages: role, content (≤ 8000), agent, provider, citations (internal links). |
+| `ai_agent_runs` | One row per request — agent, route, provider, model, status, fallback reason, tool names, latency, tokens. **No content.** User + `admin.reports.view` read. |
+| `ai_usage_counters` | Requests per user per Asia/Dhaka day; own read; written only by `ai_take_quota(user_limit, global_limit)` (clamped, advisory-locked global cap). |
+| `ai_record_exchange`, `ai_log_run` | SECURITY DEFINER writers: question + answer + run atomically (ownership-checked), or a run alone for denied/quota/error. A run keeps `business_id` only if the caller is a member. |

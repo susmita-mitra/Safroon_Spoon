@@ -23,9 +23,10 @@ const publicSchema = z.object({
 const serverSchema = z.object({
   SUPABASE_SECRET_KEY: optionalString,
   GEMINI_API_KEY: optionalString,
-  GEMINI_MODEL: z.string().default("gemini-flash-latest"),
+  GEMINI_MODEL: z.string().trim().min(1).default("gemini-3.5-flash-lite"),
   AI_DAILY_REQUEST_LIMIT: z.coerce.number().int().positive().default(200),
-  AI_REQUEST_TIMEOUT_MS: z.coerce.number().int().positive().default(20000),
+  AI_GLOBAL_DAILY_LIMIT: z.coerce.number().int().positive().default(1000),
+  AI_REQUEST_TIMEOUT_MS: z.coerce.number().int().positive().max(60000).default(20000),
   DEMO_RESET_TOKEN: optionalString,
 });
 

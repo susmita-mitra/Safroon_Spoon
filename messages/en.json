@@ -928,7 +928,8 @@
       "customers": "Customers",
       "unread": "{count} unread",
       "earnings": "Earnings",
-      "revenue": "Platform revenue"
+      "revenue": "Platform revenue",
+      "aiAssistant": "AI assistant"
     },
     "kitchen": {
       "title": "Kitchen settings",
@@ -1948,6 +1949,116 @@
       "not_found": "Not found.",
       "stale": "Your balance changed — reload and try again.",
       "nothing_to_pay": "There is nothing to pay out."
+    }
+  },
+  "ai": {
+    "title": "KhaiKhai AI assistant",
+    "assistantName": "KhaiKhai AI",
+    "you": "You",
+    "thread": "Conversation",
+    "question": "Your question",
+    "placeholder": "For example: Where is my order? · Which dishes need a photo? · What should I charge for a 30% margin?",
+    "hint": "Up to 2,000 characters. Don’t include phone numbers, addresses or payment details.",
+    "agentLabel": "Ask",
+    "kitchenLabel": "Kitchen",
+    "ask": "Ask",
+    "thinking": "Thinking…",
+    "agents": {
+      "auto": "Let KhaiKhai AI decide",
+      "support": "Customer support",
+      "menu": "Menu intelligence",
+      "pricing": "Pricing"
+    },
+    "agentHelp": {
+      "support": "Your orders, deliveries, refunds and how the app works.",
+      "menu": "Menu quality checks and draft dish descriptions for your kitchen.",
+      "pricing": "Costs, margins and price suggestions from your saved costings."
+    },
+    "canHelp": "What I can help with",
+    "pastChats": "Your chats",
+    "newChat": "New chat",
+    "noChats": "No chats yet.",
+    "unavailable": "The assistant is unavailable right now. Please try again later.",
+    "backToAssistant": "Back to the assistant",
+    "sources": "Sources",
+    "provider": {
+      "gemini": "Answered with Google Gemini, using only the records listed above.",
+      "deterministic": "Answered by KhaiKhai’s built-in rules (no AI model used)."
+    },
+    "notice": {
+      "title": "How this assistant works",
+      "readOnly": "It only reads and drafts — it never orders, cancels, refunds, charges, sends or changes anything.",
+      "gemini": "Questions are answered with Google Gemini. E-mail addresses and phone numbers are removed before anything is sent, and only the records needed for the answer are shared.",
+      "offline": "No AI model is connected, so answers come from KhaiKhai’s built-in rules and your own records.",
+      "private": "Your chats are visible only to you. You can delete any chat.",
+      "mistakes": "It can be wrong. Check important details on the linked pages."
+    },
+    "usage": "Questions used today: {used} of {limit}",
+    "usageUnknown": "Today’s usage is unavailable.",
+    "deleteChat": "Delete this chat",
+    "deleteTitle": "Delete chat",
+    "deleteConfirm": "Delete this chat and all its messages? This cannot be undone.",
+    "delete": "Delete",
+    "keep": "Keep it",
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "notConfigured": "The assistant is not set up on this server.",
+      "signInRequired": "Please sign in again.",
+      "invalid": "Please write a question (up to 2,000 characters).",
+      "quota": "You have reached today’s question limit. It resets at midnight (Bangladesh time).",
+      "quota_global": "The assistant has reached today’s limit for everyone. Please try again tomorrow.",
+      "denied": "That assistant is not available for your account.",
+      "not_found": "This chat no longer exists."
+    },
+    "citations": {
+      "menu": "Menu",
+      "pricing": "Pricing calculator"
+    },
+    "answers": {
+      "unavailable": "I couldn’t read your records just now. Please try again in a moment.",
+      "support": {
+        "orderNotFound": "I couldn’t find order {order} on your account. Check the number on your Orders page.",
+        "orderStatus": "Order {order} from {kitchen} is: {status}. It is scheduled for {when}.",
+        "deliveryStatus": "Delivery: {status}.",
+        "refund": {
+          "requested": "Your refund request is waiting for the kitchen’s decision.",
+          "approved": "Your refund request was approved.",
+          "declined": "Your refund request was declined by the kitchen."
+        },
+        "noOrders": "You have no orders yet.",
+        "recentIntro": "Your latest orders:",
+        "fallback": "I can help with your orders, deliveries, refunds, payments and how KhaiKhai works. Try asking about one of those.",
+        "escalate": "Need a person? Open the order and message the kitchen — they decide on anything about your food."
+      },
+      "menu": {
+        "dishNotFound": "I couldn’t find that dish in your menu. Use the dish’s exact name as it appears in your menu.",
+        "draft": "Draft: Home-made {name}, cooked fresh to order. Serves {serves}.",
+        "draftWithIngredients": "Draft: Home-made {name}, cooked fresh with {ingredients}. Serves {serves}.",
+        "draftAllergens": "Contains: {allergens}.",
+        "draftNote": "This is only a draft — edit it and paste it into the dish editor yourself if you like it.",
+        "empty": "Your menu has no dishes yet. Add your first dish from the Menu page.",
+        "allGood": "All {count} dishes I checked have a description, Bengali name, photo and labels. Nice work!",
+        "reviewIntro": "Your menu has {count} dishes ({published} published). {flagged} could be improved:",
+        "issue": {
+          "missing_description": "no description",
+          "missing_bn_name": "no Bengali name",
+          "missing_photo": "no photo",
+          "no_allergens_listed": "no allergens listed (confirm if none)",
+          "no_dietary_tags": "no dietary labels",
+          "no_available_variant": "no size available to order",
+          "unpublished": "not published"
+        }
+      },
+      "pricing": {
+        "none": "You have no saved costings yet. Create one on the Pricing page and I can explain your margins.",
+        "intro": "Your saved costings ({count}):",
+        "line": "{name}: cost {cost} per portion, suggested price {price} ({margin} margin).",
+        "current": "Current price {price} earns {margin}.",
+        "belowCost": "Priced below cost!",
+        "lowMargin": "Thin margin.",
+        "atTarget": "For a {target} margin: {price}.",
+        "applyNote": "These are suggestions. To change a price, use Apply on the Pricing page."
+      }
     }
   }
 }
