@@ -930,7 +930,8 @@
       "earnings": "Earnings",
       "revenue": "Platform revenue",
       "aiAssistant": "AI assistant",
-      "knowledge": "AI knowledge"
+      "knowledge": "AI knowledge",
+      "marketing": "Marketing studio"
     },
     "kitchen": {
       "title": "Kitchen settings",
@@ -2248,6 +2249,62 @@
         "expired": "This request has expired. Ask the assistant again if you still want it.",
         "stale": "Not applied: the dish price or the costing changed since the request was prepared."
       }
+    }
+  },
+  "marketing": {
+    "title": "Marketing studio",
+    "intro": "Let the assistant draft a post about your real dishes, then edit it, copy it or download it as a text file.",
+    "notPublished": "Drafts only — KhaiKhai never posts anything for you. Copy the text and post it yourself.",
+    "newDraft": "New draft",
+    "fields": {
+      "channel": "Where will you post?",
+      "language": "Language",
+      "tone": "Tone",
+      "notes": "Anything to mention? (optional)"
+    },
+    "notesHint": "For example: free delivery this Friday",
+    "channels": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "whatsapp": "WhatsApp",
+      "other": "Other"
+    },
+    "languages": {
+      "bn": "Bengali",
+      "en": "English",
+      "both": "Bengali + English"
+    },
+    "tones": {
+      "warm": "Warm",
+      "festive": "Festive",
+      "short": "Short",
+      "premium": "Premium"
+    },
+    "generate": "Write a draft",
+    "generated": "Draft added below.",
+    "history": "Saved drafts ({count})",
+    "empty": "No drafts yet. Write your first one above.",
+    "unavailable": "Drafts could not be loaded right now.",
+    "draftText": "Draft text",
+    "save": "Save changes",
+    "saved": "Saved.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "download": "Download .txt",
+    "delete": "Delete",
+    "keep": "Keep",
+    "deleteTitle": "Delete this draft",
+    "deleteConfirm": "Delete this draft?",
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "notConfigured": "The service is not configured yet.",
+      "signInRequired": "Please sign in again.",
+      "forbidden": "You do not have access to this.",
+      "invalid": "Please check the form.",
+      "quota": "You have reached today's assistant limit.",
+      "quota_global": "The assistant is busy today. Please try tomorrow.",
+      "denied": "The marketing assistant is not available for this kitchen.",
+      "not_found": "This draft no longer exists."
     }
   }
 }

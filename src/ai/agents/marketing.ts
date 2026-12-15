@@ -4,7 +4,7 @@ import { okData } from "./util";
 /**
  * Marketing agent (spec §14 #6): Bengali / English captions and promotional copy from the
  * kitchen's own published dishes. Drafts only — nothing is posted anywhere (no social
- * integration exists; the Marketing Studio with history arrives in M3).
+ * integration exists). Saved drafts live in the Marketing Studio (/app/marketing).
  */
 
 export interface MarketingContextData {
