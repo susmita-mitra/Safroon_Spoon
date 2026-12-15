@@ -15,6 +15,9 @@ export default defineConfig({
     environment: "node",
     include: ["src/**/*.test.{ts,tsx}", "tests/unit/**/*.test.{ts,tsx}", "tests/db/**/*.test.ts"],
     testTimeout: 30_000,
+    // Each tests/db file boots its own in-memory Postgres (PGlite) and replays every migration;
+    // unbounded parallelism exhausted memory on the 7 GB dev machine (workers crashed, 2026-12-15).
+    maxWorkers: 4,
     setupFiles: ["./tests/setup.ts"],
     coverage: { provider: "v8", include: ["src/lib/**", "src/server/**", "src/ai/**"] },
   },

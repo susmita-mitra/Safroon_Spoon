@@ -9,6 +9,7 @@ import { serverEnv } from "@/lib/env.server";
 import { INTL_LOCALE } from "@/i18n/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { listMyKitchens } from "@/server/kitchens/queries";
+import { getAiConsent, listAiMemory } from "./queries";
 import { TOOLS } from "./tools";
 
 /**
@@ -59,9 +60,15 @@ export async function askAssistant(ctx: AiContext, input: { message: string; cho
     history = (data ?? []).reverse().map((m) => ({ role: m.role as HistoryTurn["role"], content: m.content as string }));
   }
 
+  // Owner decision 2026-12-15: Gemini is opt-in per user; memory is used only with its own consent.
   const key = serverEnv.GEMINI_API_KEY;
+  const consent = await getAiConsent(ctx.userId);
+  const useGemini = Boolean(key) && consent?.useGemini === true;
+  const memory = useGemini && consent?.useMemory ? ((await listAiMemory()) ?? []).map((m) => m.content) : [];
   const outcome = await runAssistant(ctx, { message: input.message, choice: input.choice, history }, {
-    provider: key ? createGeminiProvider(key, serverEnv.GEMINI_MODEL) : null,
+    provider: useGemini ? createGeminiProvider(key!, serverEnv.GEMINI_MODEL) : null,
+    noProviderReason: key ? "no_consent" : "no_key",
+    memory,
     agents: AGENTS,
     tools: TOOLS,
     timeoutMs: serverEnv.AI_REQUEST_TIMEOUT_MS,

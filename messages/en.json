@@ -929,7 +929,8 @@
       "unread": "{count} unread",
       "earnings": "Earnings",
       "revenue": "Platform revenue",
-      "aiAssistant": "AI assistant"
+      "aiAssistant": "AI assistant",
+      "knowledge": "AI knowledge"
     },
     "kitchen": {
       "title": "Kitchen settings",
@@ -1991,7 +1992,8 @@
       "gemini": "Questions are answered with Google Gemini. E-mail addresses and phone numbers are removed before anything is sent, and only the records needed for the answer are shared.",
       "offline": "No AI model is connected, so answers come from KhaiKhai’s built-in rules and your own records.",
       "private": "Your chats are visible only to you. You can delete any chat.",
-      "mistakes": "It can be wrong. Check important details on the linked pages."
+      "mistakes": "It can be wrong. Check important details on the linked pages.",
+      "geminiOff": "You have not allowed Google Gemini, so answers come from KhaiKhai’s built-in rules and your own records."
     },
     "usage": "Questions used today: {used} of {limit}",
     "usageUnknown": "Today’s usage is unavailable.",
@@ -2012,7 +2014,8 @@
     },
     "citations": {
       "menu": "Menu",
-      "pricing": "Pricing calculator"
+      "pricing": "Pricing calculator",
+      "knowledge": "Kitchen knowledge"
     },
     "answers": {
       "unavailable": "I couldn’t read your records just now. Please try again in a moment.",
@@ -2028,7 +2031,8 @@
         "noOrders": "You have no orders yet.",
         "recentIntro": "Your latest orders:",
         "fallback": "I can help with your orders, deliveries, refunds, payments and how KhaiKhai works. Try asking about one of those.",
-        "escalate": "Need a person? Open the order and message the kitchen — they decide on anything about your food."
+        "escalate": "Need a person? Open the order and message the kitchen — they decide on anything about your food.",
+        "kitchenNote": "{kitchen} says — {title}: {body}"
       },
       "menu": {
         "dishNotFound": "I couldn’t find that dish in your menu. Use the dish’s exact name as it appears in your menu.",
@@ -2058,6 +2062,82 @@
         "lowMargin": "Thin margin.",
         "atTarget": "For a {target} margin: {price}.",
         "applyNote": "These are suggestions. To change a price, use Apply on the Pricing page."
+      }
+    },
+    "settingsLink": "AI privacy and memory settings",
+    "consent": {
+      "title": "Use Google Gemini for better answers?",
+      "body": "If you allow it, your questions and the records needed to answer them (never your e-mail or phone number) are sent to Google Gemini. On the free tier Google may use this content to improve its products. If you decline, answers come from built-in rules only. You can change this any time in settings.",
+      "allow": "Allow Gemini",
+      "decline": "Built-in rules only"
+    },
+    "settings": {
+      "title": "AI privacy and memory",
+      "back": "Back to the assistant",
+      "unavailable": "Your settings are unavailable right now.",
+      "consentTitle": "Your choices",
+      "geminiLegend": "Google Gemini",
+      "geminiHelp": "When on, questions (without e-mail addresses or phone numbers) and the records needed to answer them are sent to Google Gemini.",
+      "geminiUnavailable": "Gemini is not set up on this server, so the assistant always uses built-in rules.",
+      "geminiOn": "Use Gemini",
+      "geminiOff": "Built-in rules only",
+      "memoryLegend": "Memory",
+      "memoryHelp": "When on, things you add below are given to the assistant as your preferences (only when Gemini is used).",
+      "memoryOn": "Remember what I add",
+      "memoryOff": "Don’t remember anything",
+      "memoryOffWarning": "Turning memory off deletes everything listed below.",
+      "save": "Save choices",
+      "saved": "Saved.",
+      "memoryTitle": "What the assistant remembers",
+      "memoryExplain": "Only what you add here — the assistant never saves things on its own. Up to 20 notes.",
+      "noMemory": "Nothing yet.",
+      "memoryIsOff": "Memory is off. Turn it on above to add notes.",
+      "addMemory": "Add a note",
+      "addMemoryHint": "For example: I am vegetarian · Please answer in Bengali. Up to 200 characters; no phone numbers or addresses.",
+      "remember": "Remember",
+      "forget": "Forget “{item}”",
+      "errors": {
+        "generic": "Something went wrong. Please try again.",
+        "notConfigured": "This server is not set up for that.",
+        "signInRequired": "Please sign in again.",
+        "invalid": "Please check what you entered.",
+        "quota": "Limit reached.",
+        "quota_global": "Limit reached.",
+        "denied": "Not allowed.",
+        "not_found": "That item no longer exists.",
+        "no_consent": "Turn memory on first.",
+        "limit": "You have reached the limit. Delete something first.",
+        "forbidden": "Your account cannot do that."
+      }
+    },
+    "knowledge": {
+      "title": "AI knowledge",
+      "intro": "Notes the assistant may use about your kitchen: delivery areas, policies, spice levels, catering terms and common questions.",
+      "visibilityNote": "Public notes can be quoted to customers who ask about their order. Private notes are seen only by your kitchen team’s assistant. Never add phone numbers, addresses or anything confidential.",
+      "newEntry": "Add a note",
+      "entries": "Your notes ({count})",
+      "empty": "No notes yet.",
+      "unavailable": "Your notes are unavailable right now.",
+      "kind": "Type",
+      "visibility": "Who can see it",
+      "public": "Public",
+      "private": "Kitchen team only",
+      "titleLabel": "Title",
+      "bodyLabel": "Note",
+      "add": "Add note",
+      "update": "Save changes",
+      "saved": "Saved.",
+      "delete": "Delete",
+      "keep": "Keep",
+      "deleteTitle": "Delete note",
+      "deleteConfirm": "Delete “{title}”?",
+      "kinds": {
+        "faq": "Common question",
+        "policy": "Policy",
+        "delivery": "Delivery",
+        "catering": "Catering",
+        "allergens": "Allergens",
+        "other": "Other"
       }
     }
   }

@@ -7,19 +7,21 @@ import type { Session } from "@/lib/auth/session";
 import { serverEnv } from "@/lib/env.server";
 import { cn } from "@/lib/utils";
 import { buildAiContext, isGeminiConfigured } from "@/server/ai/assistant";
-import { getAiUsageToday, listAiConversations } from "@/server/ai/queries";
+import { getAiConsent, getAiUsageToday, listAiConversations } from "@/server/ai/queries";
 import { listMyKitchens } from "@/server/kitchens/queries";
 import { intlLocale } from "@/features/catering/components/catering-views";
 import { AskForm } from "./assistant-forms";
+import { ConsentChoice } from "./settings-forms";
 
 /** Everything around a chat: what the assistant may do for THIS user, usage, past chats. */
 export async function loadAssistantFrame(session: Session) {
   const locale = (await getLocale()) === "bn" ? "bn" : "en";
-  const [ctx, kitchens, used, conversations] = await Promise.all([
+  const [ctx, kitchens, used, conversations, consent] = await Promise.all([
     buildAiContext(session, locale, null),
     listMyKitchens(session.userId),
     getAiUsageToday(session.userId),
     listAiConversations(),
+    getAiConsent(session.userId),
   ]);
   return {
     agents: allowedAgents(ctx, AGENTS),
@@ -28,6 +30,8 @@ export async function loadAssistantFrame(session: Session) {
     used,
     limit: serverEnv.AI_DAILY_REQUEST_LIMIT,
     gemini: isGeminiConfigured(),
+    /** Gemini answers only after the user opted in (owner decision 2026-12-15). */
+    consent,
     conversations,
   };
 }
@@ -42,13 +46,21 @@ export async function AssistantNotice({ frame }: { frame: AssistantFrame }) {
       </h2>
       <ul className="mt-2 list-disc space-y-1 ps-5 text-sm text-foreground/80">
         <li>{t("notice.readOnly")}</li>
-        <li>{frame.gemini ? t("notice.gemini") : t("notice.offline")}</li>
+        <li>{!frame.gemini ? t("notice.offline") : frame.consent?.useGemini ? t("notice.gemini") : t("notice.geminiOff")}</li>
         <li>{t("notice.private")}</li>
         <li>{t("notice.mistakes")}</li>
       </ul>
       <p className="mt-3 text-sm font-semibold" role="status">
         {frame.used === null ? t("usageUnknown") : t("usage", { used: frame.used, limit: frame.limit })}
       </p>
+      <Link href="/app/ai-assistant/settings" className="mt-2 inline-block text-sm font-semibold text-primary underline underline-offset-4">{t("settingsLink")}</Link>
+      {frame.gemini && frame.consent && frame.consent.useGemini === null ? (
+        <div className="mt-4 rounded-2xl bg-secondary/60 p-4">
+          <h3 className="font-bold">{t("consent.title")}</h3>
+          <p className="mt-1 text-sm text-foreground/80">{t("consent.body")}</p>
+          <div className="mt-3"><ConsentChoice /></div>
+        </div>
+      ) : null}
     </section>
   );
 }

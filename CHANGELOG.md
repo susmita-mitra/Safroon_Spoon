@@ -4,7 +4,22 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
-### Phase 4 · Milestone 1 — AI core (2026-12-15, local; migration NOT yet applied)
+### Phase 4 · Milestone 2 part A — consent, memory, kitchen knowledge (2026-12-15, local; migration NOT yet applied)
+Owner decisions: Gemini is **opt-in per user** (undecided = built-in rules only); only price changes will use the
+approval queue (part C).
+- **`0023_ai_memory`**: `ai_consents` + `set_ai_consent` (memory off deletes stored memory), `ai_memory_items` +
+  `add_ai_memory` (user-typed, ≤ 20 × 200 chars, consent required), `business_knowledge` (kitchen notes; public notes
+  of active kitchens readable, private for members; `save_/delete_business_knowledge` with `business.manage_own`,
+  ≤ 100 per kitchen) + `search_business_knowledge` (one kitchen, FTS 'simple' + any-word fallback, Bengali works),
+  180-day retention inside `ai_record_exchange`, run log accepts `no_consent`.
+- Assistant: Gemini only after opt-in (consent card on first visit), memory passed as quoted preferences, kitchen
+  public notes quoted in order answers, `kitchen_knowledge` tool for the Menu agent.
+- UI: `/app/ai-assistant/settings` (Gemini + memory choices, memory list with delete), `/app/kitchen/knowledge`
+  (add / edit / delete notes, public vs team-only); nav "AI knowledge".
+- Tests: DB 8 (consent, memory cap, knowledge isolation + search, retention), unit +2. Test workers capped at 4
+  (PGlite per DB file exhausted memory on the 7 GB machine). Verify ✔ (401) · build ✔ · E2E business-tools 45/45 ✔.
+
+### Phase 4 · Milestone 1 — AI core (2026-12-15; migration applied by the owner 2026-12-15, probe-confirmed)
 Owner decisions: build order Core → agents → Studio → MCP; MCP auth by personal access tokens (M4); no LangChain;
 Gemini key supplied by the owner (stored only in the git-ignored `.env.local`). `GEMINI_MODEL` default is now
 `gemini-3.5-flash-lite` — checked with ListModels on 2026-12-15 (`gemini-flash-latest` / 2.5 ids are closed to new keys).

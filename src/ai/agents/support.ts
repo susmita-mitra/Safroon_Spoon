@@ -25,6 +25,8 @@ export interface OrderLookupData {
   items?: string[];
   /** The caller is the customer (true) or a member of the kitchen (false). */
   asCustomer?: boolean;
+  /** The kitchen's own public notes matching the question (business_knowledge). */
+  kitchenNotes?: { title: string; body: string }[];
 }
 export interface RecentOrdersData {
   orders: { orderNumber: string; statusLabel: string; kitchen: string; scheduledFor: string; total: string }[];
@@ -46,7 +48,7 @@ export const supportAgent: AgentDefinition = {
   plan(_ctx, message) {
     const number = message.match(ORDER_NUMBER)?.[0];
     const calls = [];
-    if (number) calls.push({ tool: "order_lookup", input: { orderNumber: number.toUpperCase() } });
+    if (number) calls.push({ tool: "order_lookup", input: { orderNumber: number.toUpperCase(), question: message.slice(0, 300) } });
     else if (ORDER_WORDS.test(message)) calls.push({ tool: "recent_orders", input: {} });
     calls.push({ tool: "help_search", input: { query: message.slice(0, 300) } });
     return calls;
@@ -66,6 +68,8 @@ export const supportAgent: AgentDefinition = {
         parts.push(t("ai.answers.support.orderStatus", { order: order.orderNumber, status: order.statusLabel ?? "", kitchen: order.kitchen ?? "", when: order.scheduledFor ?? "" }));
         if (order.deliveryStatusLabel) parts.push(t("ai.answers.support.deliveryStatus", { status: order.deliveryStatusLabel }));
         if (order.refundStatus) parts.push(t(`ai.answers.support.refund.${order.refundStatus}`));
+        const note = order.kitchenNotes?.[0];
+        if (note) parts.push(t("ai.answers.support.kitchenNote", { kitchen: order.kitchen ?? "", title: note.title, body: note.body }));
       }
     }
     const recent = okData<RecentOrdersData>(results, "recent_orders");

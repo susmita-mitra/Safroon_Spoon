@@ -29,21 +29,33 @@ const unavailable = () => {
   throw new Error("unavailable");
 };
 
-const orderLookup: ToolDefinition<z.ZodObject<{ orderNumber: z.ZodString }>> = {
+/** One kitchen's knowledge entries matching a question — RLS decides public vs member-only. */
+export async function searchKitchenKnowledge(businessId: string, query: string, limit = 3) {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase || !query.trim()) return [];
+  const { data, error } = await supabase.rpc("search_business_knowledge", { p_business_id: businessId, p_query: query, p_limit: limit });
+  if (error || !Array.isArray(data)) return [];
+  return (data as { title: string; body: string; kind: string; is_public: boolean }[]).map((k) => ({ title: k.title, body: k.body, kind: k.kind, isPublic: k.is_public }));
+}
+
+const orderLookup: ToolDefinition<z.ZodObject<{ orderNumber: z.ZodString; question: z.ZodDefault<z.ZodString> }>> = {
   name: "order_lookup",
   requires: [],
   needsKitchen: false,
-  input: z.object({ orderNumber: z.string().regex(/^KK-\d{6}-[A-Z0-9]{6}$/) }),
-  async run(ctx, { orderNumber }, env) {
+  input: z.object({ orderNumber: z.string().regex(/^KK-\d{6}-[A-Z0-9]{6}$/), question: z.string().max(300).default("") }),
+  async run(ctx, { orderNumber, question }, env) {
     const order = await getOrder(orderNumber);
     if (order === undefined) return unavailable();
     if (order === null) return { data: { found: false, orderNumber } satisfies OrderLookupData, citations: [] };
+    const supabase = await createSupabaseServerClient();
     let deliveryStatus: string | null = null;
     if (order.fulfilment === "delivery") {
-      const supabase = await createSupabaseServerClient();
       const { data } = (await supabase?.from("delivery_records").select("status").eq("order_id", order.id).maybeSingle()) ?? { data: null };
       deliveryStatus = (data?.status as string | undefined) ?? null;
     }
+    const { data: o } = (await supabase?.from("orders").select("business_id").eq("id", order.id).maybeSingle()) ?? { data: null };
+    // Only PUBLIC notes, even for a kitchen member asking — the answer is about the customer's order.
+    const notes = o?.business_id ? (await searchKitchenKnowledge(String(o.business_id), question, 2)).filter((k) => k.isPublic) : [];
     const bn = env.intl.startsWith("bn");
     const data: OrderLookupData = {
       found: true,
@@ -60,6 +72,7 @@ const orderLookup: ToolDefinition<z.ZodObject<{ orderNumber: z.ZodString }>> = {
       refundStatus: order.refund?.status ?? null,
       items: order.items.slice(0, 10).map((i) => `${i.quantity} × ${(bn && i.itemNameBn) || i.itemName}`),
       asCustomer: order.customerId === ctx.userId,
+      kitchenNotes: notes.map((k) => ({ title: k.title, body: k.body })),
     };
     return { data, citations: [{ label: order.orderNumber, href: `/app/orders/${order.orderNumber}` }] };
   },
@@ -177,6 +190,20 @@ const dishDetails: ToolDefinition<z.ZodObject<{ query: z.ZodString }>> = {
   },
 };
 
+const kitchenKnowledge: ToolDefinition<z.ZodObject<{ query: z.ZodString }>> = {
+  name: "kitchen_knowledge",
+  requires: [],
+  needsKitchen: true,
+  input: z.object({ query: z.string().max(300) }),
+  async run(ctx, { query }, env) {
+    const entries = await searchKitchenKnowledge(ctx.kitchen!.id, query, 3);
+    return {
+      data: { kitchen: ctx.kitchen!.name, entries: entries.map((k) => ({ kind: k.kind, title: k.title, body: k.body, public: k.isPublic })) },
+      citations: entries.length ? [{ label: env.t("ai.citations.knowledge"), href: "/app/kitchen/knowledge" }] : [],
+    };
+  },
+};
+
 const LOW_MARGIN_BP = 2000;
 
 const pricingOverview: ToolDefinition<z.ZodObject<{ targetMarginBp: z.ZodOptional<z.ZodNumber> }>> = {
@@ -215,5 +242,5 @@ const pricingOverview: ToolDefinition<z.ZodObject<{ targetMarginBp: z.ZodOptiona
 };
 
 export const TOOLS: Record<string, ToolDefinition> = Object.fromEntries(
-  [orderLookup, recentOrders, helpSearch, menuReview, dishDetails, pricingOverview].map((t) => [t.name, t as unknown as ToolDefinition]),
+  [orderLookup, recentOrders, helpSearch, menuReview, dishDetails, pricingOverview, kitchenKnowledge].map((t) => [t.name, t as unknown as ToolDefinition]),
 );

@@ -40,10 +40,11 @@ export const menuAgent: AgentDefinition = {
   id: "menu",
   requires: ["menu.manage_own"],
   needsKitchen: true,
-  tools: ["menu_review", "dish_details"],
+  tools: ["menu_review", "dish_details", "kitchen_knowledge"],
   plan(_ctx, message) {
     const calls = [{ tool: "menu_review", input: {} as unknown }];
     if (DRAFT_WORDS.test(message)) calls.unshift({ tool: "dish_details", input: { query: message.slice(0, 200) } });
+    calls.push({ tool: "kitchen_knowledge", input: { query: message.slice(0, 300) } });
     return calls;
   },
   instructions: [

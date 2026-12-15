@@ -130,10 +130,19 @@ Owner decisions: any kitchen opts in (home chefs gain `catering.*` permissions);
 | `vendor_ledger_entries` | Signed entries (what the platform owes the kitchen): sale, cash_collected, commission, refund, commission_reversal, payout (always simulated). Unique per order × kind. Written by triggers on `orders` (completed) and `refund_requests` (approved). Members + `admin.reports.view` read. |
 | `kitchen_ledger_summary`, `request_simulated_payout`, `platform_revenue` | Per-currency totals; owner-only simulated payout of the whole balance (stale guard, advisory lock, audited); monthly commission report. |
 
-## AI core (0022 · Phase 4 Milestone 1) — not applied yet
+## AI core (0022 · Phase 4 Milestone 1) — live since 2026-12-15
 | Object | Purpose / rules |
 |---|---|
 | `ai_conversations` / `ai_messages` | A user's chats with the assistant. Own rows only (select + delete conversation); no admin read. Messages: role, content (≤ 8000), agent, provider, citations (internal links). |
 | `ai_agent_runs` | One row per request — agent, route, provider, model, status, fallback reason, tool names, latency, tokens. **No content.** User + `admin.reports.view` read. |
 | `ai_usage_counters` | Requests per user per Asia/Dhaka day; own read; written only by `ai_take_quota(user_limit, global_limit)` (clamped, advisory-locked global cap). |
 | `ai_record_exchange`, `ai_log_run` | SECURITY DEFINER writers: question + answer + run atomically (ownership-checked), or a run alone for denied/quota/error. A run keeps `business_id` only if the caller is a member. |
+
+## AI consent, memory, kitchen knowledge (0023 · Phase 4 Milestone 2 part A) — not applied yet
+| Object | Purpose / rules |
+|---|---|
+| `ai_consents` | Per user: `use_gemini` (null = not asked → built-in rules only), `use_memory`. Own read; `set_ai_consent` writes (memory off deletes `ai_memory_items`). |
+| `ai_memory_items` | What the user asked the assistant to remember (typed by them). Own read/delete; `add_ai_memory` requires memory consent, ≤ 20 × 200 chars. |
+| `business_knowledge` | Kitchen notes for the assistant: kind, title, body, `is_public`, generated tsvector. Public notes of active kitchens readable by anyone; private by members. `save_business_knowledge` / `delete_business_knowledge` (`business.manage_own` + membership, ≤ 100). |
+| `search_business_knowledge(biz, query, limit)` | SECURITY INVOKER FTS within one kitchen (RLS decides visibility). |
+| `ai_record_exchange` (replaced) | As 0022 + deletes the caller's chats idle ≥ 180 days. |

@@ -62,3 +62,48 @@ export async function getAiUsageToday(userId: string): Promise<number | null> {
   if (error) return null;
   return data ? Number(data.requests) : 0;
 }
+
+export interface AiConsent {
+  /** null = the user has not been asked yet (Gemini stays off). */
+  useGemini: boolean | null;
+  useMemory: boolean;
+}
+
+export async function getAiConsent(userId: string): Promise<AiConsent | null> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase.from("ai_consents").select("use_gemini, use_memory").eq("user_id", userId).maybeSingle();
+  if (error) return null;
+  return { useGemini: data ? (data.use_gemini as boolean | null) : null, useMemory: Boolean(data?.use_memory) };
+}
+
+export async function listAiMemory(): Promise<{ id: number; content: string; createdAt: string }[] | null> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase.from("ai_memory_items").select("id, content, created_at").order("id").limit(20);
+  if (error) return null;
+  return (data ?? []).map((m) => ({ id: Number(m.id), content: m.content, createdAt: m.created_at }));
+}
+
+export interface KnowledgeEntry {
+  id: string;
+  kind: "faq" | "policy" | "delivery" | "catering" | "allergens" | "other";
+  title: string;
+  body: string;
+  isPublic: boolean;
+  updatedAt: string;
+}
+
+/** A kitchen's knowledge entries (members see all, RLS). undefined = unavailable. */
+export async function listBusinessKnowledge(businessId: string): Promise<KnowledgeEntry[] | undefined> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return undefined;
+  const { data, error } = await supabase
+    .from("business_knowledge")
+    .select("id, kind, title, body, is_public, updated_at")
+    .eq("business_id", businessId)
+    .order("updated_at", { ascending: false })
+    .limit(100);
+  if (error) return undefined;
+  return (data ?? []).map((k) => ({ id: k.id, kind: k.kind as KnowledgeEntry["kind"], title: k.title, body: k.body, isPublic: k.is_public, updatedAt: k.updated_at }));
+}

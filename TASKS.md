@@ -2,7 +2,7 @@
 
 Status: `[x]` done & verified · `[~]` in progress / partial · `[ ]` not started · `[!]` blocked (reason given)
 Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
-**Current gate:** Phase 4 · Milestone 1 (AI core: provider, orchestrator, tool registry, guardrails, Support/Menu/Pricing agents, `/app/ai-assistant`) built and verified locally (2026-12-15). Migrations `0015`–`0021` are **live**; `0022_ai_core` is **not applied yet** (owner applies `supabase/combined/apply.sql`). Next: M2 (Catering, Compliance Guidance, Marketing, Operations agents + approval queue + memory/consent), then M3 Marketing Studio, M4 MCP (personal access tokens).
+**Current gate:** Phase 4 · Milestone 1 (AI core: provider, orchestrator, tool registry, guardrails, Support/Menu/Pricing agents, `/app/ai-assistant`) built and verified locally (2026-12-15). Migrations `0015`–`0022` are **live** (0022 applied by the owner 2026-12-15, probe-confirmed). M2 owner decisions (2026-12-15): Gemini use is **opt-in per user**; only **price changes** go through the AI approval queue. Next: M2 (Catering, Compliance Guidance, Marketing, Operations agents + approval queue + memory/consent), then M3 Marketing Studio, M4 MCP (personal access tokens).
 
 ---
 
@@ -221,7 +221,7 @@ Owner decisions (2026-12-15): order Core → agents → Studio → MCP; MCP auth
 - [~] Agents: Customer Support ✔ · Menu Intelligence ✔ · Pricing ✔ (M1) · Catering · Compliance Guidance · Marketing · Operations (M2)
 - [x] Tool registry: allowlisted per agent, Zod-validated, permission-checked at call time, tenant-scoped via the verified kitchen, RLS client only (M1; 6 read tools)
 - [ ] Human approval queue (`ai_approval_requests`) for consequential actions
-- [ ] Knowledge & memory: business_knowledge, conversation/tenant/operational/preference memory, consent, inspection, deletion, retention, tenant-isolated retrieval (FTS baseline)
+- [x] Knowledge & memory: `business_knowledge` (kitchen notes, public/private, tenant-scoped FTS incl. Bengali), conversation memory (chat history), user preference memory (user-typed, consent-gated), opt-in Gemini consent, inspection + deletion, 180-day chat retention (M2-A, `0023`) · operational memory = live records via tools
 - [~] Prompt-injection defences (data quoting, untrusted-content rules, action-claim filter, tool-made citations), PII redaction (e-mail/phone, Bengali digits) (M1) · compliance data stays out of tools until the M2 agent
 - [ ] MCP server (`@modelcontextprotocol/sdk`) exposing allowlisted tools with same auth
 - [ ] AI Marketing Studio (bn/en, tone/audience, edit/regenerate/copy/export/save/history; no external publishing)

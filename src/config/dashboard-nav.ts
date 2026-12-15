@@ -9,7 +9,7 @@ export interface DashboardNavItem {
   key: string;
   href: string;
   requires: Permission | null;
-  icon: "overview" | "orders" | "saved" | "addresses" | "kitchenOrders" | "kitchen" | "availability" | "menu" | "catering" | "cateringRequests" | "pricing" | "compliance" | "review" | "delivery" | "messages" | "customers" | "earnings" | "revenue" | "ai";
+  icon: "overview" | "orders" | "saved" | "addresses" | "kitchenOrders" | "kitchen" | "availability" | "menu" | "catering" | "cateringRequests" | "pricing" | "compliance" | "review" | "delivery" | "messages" | "customers" | "earnings" | "revenue" | "ai" | "knowledge";
 }
 
 export const DASHBOARD_NAV: readonly { group: "account" | "kitchen" | "admin"; items: readonly DashboardNavItem[] }[] = [
@@ -37,6 +37,7 @@ export const DASHBOARD_NAV: readonly { group: "account" | "kitchen" | "admin"; i
       { key: "catering", href: "/app/catering", requires: "catering.quotes.manage_own", icon: "catering" },
       { key: "pricing", href: "/app/pricing", requires: "pricing.use", icon: "pricing" },
       { key: "compliance", href: "/app/compliance", requires: "compliance.manage_own", icon: "compliance" },
+      { key: "knowledge", href: "/app/kitchen/knowledge", requires: "business.manage_own", icon: "knowledge" },
       { key: "kitchen", href: "/app/kitchen", requires: "business.manage_own", icon: "kitchen" },
       { key: "availability", href: "/app/availability", requires: "availability.manage_own", icon: "availability" },
     ],

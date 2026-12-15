@@ -99,4 +99,4 @@ export interface AiProvider {
   }): Promise<{ json: unknown; inputTokens: number | null; outputTokens: number | null }>;
 }
 
-export type FallbackReason = "no_key" | "timeout" | "provider_error" | "invalid_output" | "unsafe_output";
+export type FallbackReason = "no_key" | "no_consent" | "timeout" | "provider_error" | "invalid_output" | "unsafe_output";

@@ -32,7 +32,7 @@ Last updated: 2026-12-09 (Phase 2 · Milestone 5 + landing redesign, local only)
   - Ledger: orders completed before 2026-12-15 are not back-filled; commission is charged on cash orders as an amount
     the kitchen owes (no settlement flow); payouts are simulated and pay the whole balance of one currency; no tax/VAT.
   - Authenticated M5 flows are covered by DB tests and type checks; E2E covers sign-in gates only.
-- **AI assistant (Phase 4 · M1, `0022`) is built locally but NOT live until applied.** Limits:
+- **AI assistant (Phase 4 · M1, `0022`) is live since 2026-12-15.** Limits:
   - Three of seven agents (Support, Menu Intelligence, Pricing); Catering, Compliance Guidance, Marketing, Operations,
     the approval queue, memory/consent, Marketing Studio and MCP follow in M2–M4.
   - Read + draft only — no tool changes data, so no approval flow is exercised yet.
@@ -42,8 +42,12 @@ Last updated: 2026-12-09 (Phase 2 · Milestone 5 + landing redesign, local only)
   - Quota counts requests, not tokens; limits come from env (`AI_DAILY_REQUEST_LIMIT`, `AI_GLOBAL_DAILY_LIMIT`).
   - On the unpaid Gemini tier, Google's API terms let it use submitted content to improve its products (re-check the
     current terms) — the notice says Gemini is used;
-    a consent toggle arrives with memory/consent in M2. The owner-supplied key was shared in chat: rotate it before launch.
+    Gemini is opt-in per user since M2-A. The owner-supplied key was shared in chat: rotate it before launch.
   - Signed-in assistant flows are covered by unit + DB tests and one live Gemini call; E2E covers sign-in gates only.
+- **AI consent / memory / kitchen knowledge (M2-A, `0023`) is built locally but NOT live until applied.** Limits:
+  - Retention deletes a user's idle chats only when that user next uses the assistant (no scheduled job until Phase 5).
+  - Kitchen notes are not moderated; the form warns against personal data but cannot detect it reliably.
+  - Knowledge search is word-based FTS ('simple'): no stemming, no synonyms, no embeddings.
 - **Not built yet:**
   admin (`/admin/*`), automation, demos, governance routes.
   - Public nav/footer targets still not built (`/how-it-works`, `/become-a-chef`, `/pricing`, `/about`, `/contact`)

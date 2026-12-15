@@ -179,6 +179,20 @@ describe("runAssistant", () => {
     expect(out.kind === "answer" && out.citations).toEqual([]);
   });
 
+  it("reports no_consent when the user has not opted in to Gemini", async () => {
+    const out = await runAssistant(customer, { message: "help", choice: "support", history: [] }, makeDeps({ noProviderReason: "no_consent" }));
+    expect(out).toMatchObject({ kind: "answer", provider: "deterministic", run: { fallback_reason: "no_consent" } });
+  });
+
+  it("passes user memory to the model as quoted preferences, redacted", async () => {
+    const provider = fakeProvider(async () => ({ answer: "ok" }));
+    await runAssistant(customer, { message: "help", choice: "support", history: [] }, makeDeps({ provider, memory: ["I am vegetarian", "call 01712345678"] }));
+    const sent = provider.calls[0].contents.at(-1)!.content;
+    expect(sent).toContain('<data source="user_preferences">');
+    expect(sent).toContain("I am vegetarian");
+    expect(sent).not.toContain("01712345678");
+  });
+
   it("answers in Bengali when asked in Bengali", async () => {
     const seen: string[] = [];
     await runAssistant(customer, { message: "আমার অর্ডার কোথায়?", choice: "auto", history: [] }, makeDeps({ env: async (l) => (seen.push(l), env) }));

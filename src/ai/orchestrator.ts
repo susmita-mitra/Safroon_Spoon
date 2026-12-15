@@ -35,6 +35,10 @@ export const MAX_HISTORY_TURNS = 6;
 
 export interface OrchestratorDeps {
   provider: AiProvider | null;
+  /** Why provider is null: no key configured, or the user has not opted in to Gemini. */
+  noProviderReason?: "no_key" | "no_consent";
+  /** Things the user asked the assistant to remember (only with memory consent). Model context only. */
+  memory?: readonly string[];
   agents: Record<AgentId, AgentDefinition>;
   tools: Record<string, ToolDefinition>;
   timeoutMs: number;
@@ -199,9 +203,10 @@ export async function runAssistant(ctx0: AiContext, req: AssistantRequest, deps:
     return { kind: "answer", agent: agentId, answer: agent.deterministic(ctx, message, results, env).slice(0, 4000), citations, provider: "deterministic", run: finish() };
   };
 
-  if (!deps.provider) return fallback("no_key");
+  if (!deps.provider) return fallback(deps.noProviderReason ?? "no_key");
   run.model = deps.provider.model;
 
+  const memory = deps.memory?.length ? `${quoteData("user_preferences", deps.memory.slice(0, 20))}\n` : "";
   const data = results
     .map((r) => (r.ok ? quoteData(r.tool, r.result?.data) : quoteData(r.tool, { unavailable: r.error })))
     .join("\n");
@@ -209,7 +214,7 @@ export async function runAssistant(ctx0: AiContext, req: AssistantRequest, deps:
   try {
     const r = await deps.provider.generateJson({
       system: `${baseRules(locale, today(env))}\n\n${agent.instructions}`,
-      contents: [...history, { role: "user", content: `${data || "<data>none</data>"}\n\nQuestion:\n${redactPii(message)}` }],
+      contents: [...history, { role: "user", content: `${memory}${data || "<data>none</data>"}\n\nQuestion:\n${redactPii(message)}` }],
       schema: ANSWER_JSON_SCHEMA,
       timeoutMs: deps.timeoutMs,
     });
