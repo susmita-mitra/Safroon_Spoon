@@ -4,7 +4,7 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
-### CMS + completion pass (2026-12-16, local; migration 0028 NOT yet applied)
+### CMS + completion pass (2026-12-16, local; migration 0028 live since 2026-12-16)
 - **CMS** `/app/admin/content` (`0028 content_overrides`, permission `admin.content.manage` for platform + super admins):
   edit any site text in English and Bengali without code; merged over the bundled messages per request (30 s cache);
   placeholder check; back to default; audited.

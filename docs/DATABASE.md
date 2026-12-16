@@ -175,7 +175,7 @@ Owner decisions: any kitchen opts in (home chefs gain `catering.*` permissions);
 | `run_automation()` | `admin.settings.manage` or service role / pg_cron: expire AI approvals, delete chats idle 180 days, remind kitchens of approved documents expiring within 30 days (once per 30 days), delete read notifications older than 90 days. Audited as `system.automation_run`. |
 | `admin_overview()` | `admin.reports.view`: platform counts for `/app/admin`. |
 
-## CMS text overrides (0028 · owner request 2026-12-16) — not applied yet
+## CMS text overrides (0028 · owner request 2026-12-16) — live (probe 2026-12-16)
 | Object | Purpose / rules |
 |---|---|
 | `content_overrides` | Edited site text per message key (e.g. `info.pricing.s2.body`): `en`, `bn` (null = default), editor, time. Public read (it is site text); no direct writes. The app merges it over messages/{en,bn}.json on every request (30 s cache). |

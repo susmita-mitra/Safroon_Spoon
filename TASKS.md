@@ -2,7 +2,7 @@
 
 Status: `[x]` done & verified · `[~]` in progress / partial · `[ ]` not started · `[!]` blocked (reason given)
 Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
-**Current gate:** Phases 4–6 built in one pass at the owner's request (2026-12-15/16: "finish everything, refine later"; "keep it simple"). Migrations `0015`–`0022` are **live**; `0023`–`0027` are **live** (owner applied; read-only probe 2026-12-16); `0028_cms` is **not applied yet** (`npm run db:combine -- --from 20261216000028`). Phase 7 (deploy) needs the owner's Cloudflare credentials. See the owner checklist in KNOWN_LIMITATIONS.md.
+**Current gate:** Phases 4–6 built in one pass at the owner's request (2026-12-15/16: "finish everything, refine later"; "keep it simple"). Migrations `0015`–`0022` are **live**; `0023`–`0027` are **live** (owner applied; read-only probe 2026-12-16); `0028_cms` is **live** (probe 2026-12-16). Phase 7 (deploy) needs the owner's Cloudflare credentials. See the owner checklist in KNOWN_LIMITATIONS.md.
 
 ---
 
