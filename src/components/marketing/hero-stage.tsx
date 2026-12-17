@@ -39,22 +39,31 @@ export function HeroStage({
       if (!root) return;
       const mm = gsap.matchMedia();
       mm.add(MEDIA.motionOk, () => {
-        const start = 1.35; // after the intro curtain
-        const splits = gsap.utils.toArray<HTMLElement>("[data-hero-line]").map((el) => SplitText.create(el, { type: "words", mask: "words", aria: "none" }) /* the <h1> carries the text; no aria-label on spans */);
-        const tl = gsap.timeline({ delay: start, defaults: { ease: "expo.out" } });
-        splits.forEach((s, i) => tl.from(s.words, { yPercent: 115, rotate: 4, duration: 1.2, stagger: 0.07 }, i * 0.12));
-        tl.from("[data-hero-plate]", { scale: 0.4, rotate: -140, autoAlpha: 0, duration: 1.6, ease: "expo.out" }, 0.15)
-          .from("[data-hero-orbit] circle", { strokeDashoffset: 2400, duration: 2, ease: "power3.out", stagger: 0.15 }, 0.2)
-          .from("[data-hero-dot]", { scale: 0, autoAlpha: 0, duration: 0.6, stagger: 0.1 }, 0.9)
-          .fromTo("[data-hero-accent]", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.2, ease: "power3.inOut" }, 0.8)
-          .from("[data-hero-fade]", { autoAlpha: 0, y: 16, duration: 0.9, stagger: 0.08 }, 0.6);
+        // The CSS curtain runs from page load, but this code runs at hydration (later on
+        // slow networks / dev). Time the entrance against the curtain, not hydration;
+        // if the curtain is long gone the hero is already on screen, so do not hide it again.
+        const curtain = document.querySelector(".kk-intro")?.getAnimations()[0];
+        const elapsed = Number(curtain?.currentTime ?? 0) / 1000;
+        const late = elapsed > 2.4;
+        const start = Math.max(0, 1.35 - elapsed);
+        const splits = late ? [] : gsap.utils.toArray<HTMLElement>("[data-hero-line]").map((el) => SplitText.create(el, { type: "words", mask: "words", aria: "none" }) /* the <h1> carries the text; no aria-label on spans */);
+        if (!late) {
+          const tl = gsap.timeline({ delay: start, defaults: { ease: "expo.out" } });
+          splits.forEach((s, i) => tl.from(s.words, { yPercent: 115, rotate: 4, duration: 1.2, stagger: 0.07 }, i * 0.12));
+          tl.from("[data-hero-plate]", { scale: 0.4, rotate: -140, autoAlpha: 0, duration: 1.6, ease: "expo.out" }, 0.15)
+            .from("[data-hero-orbit] circle", { strokeDashoffset: 2400, duration: 2, ease: "power3.out", stagger: 0.15 }, 0.2)
+            .from("[data-hero-dot]", { scale: 0, autoAlpha: 0, duration: 0.6, stagger: 0.1 }, 0.9)
+            .fromTo("[data-hero-accent]", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.2, ease: "power3.inOut" }, 0.8)
+            .from("[data-hero-fade]", { autoAlpha: 0, y: 16, duration: 0.9, stagger: 0.08 }, 0.6);
+        }
         // Endless, calm motion.
         gsap.to("[data-hero-spin]", { rotate: 360, duration: 90, ease: "none", repeat: -1 });
         gsap.to("[data-hero-orbit-dots]", { rotate: 360, duration: 26, ease: "none", repeat: -1, transformOrigin: "50% 50%" });
         gsap.to("[data-hero-orbit-dots-2]", { rotate: -360, duration: 40, ease: "none", repeat: -1, transformOrigin: "50% 50%" });
         return () => splits.forEach((s) => s.revert());
       });
-      mm.add(MEDIA.desktop, () => {
+      // Same breakpoint as the absolute (lg) layout; below it the hero is a normal block.
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
         // Pointer depth.
         const layers = gsap.utils.toArray<HTMLElement>("[data-depth]").map((el) => ({
           depth: Number(el.dataset.depth),
@@ -104,7 +113,7 @@ export function HeroStage({
           <p data-hero-fade className={`${label} hidden text-right sm:block`}>{labels.topRight}</p>
         </div>
 
-        <h1 id="hero-title" className="relative z-10 mt-8 font-display leading-[0.86] tracking-tight text-night lg:mt-[6vh]">
+        <h1 id="hero-title" className="relative z-[25] mt-8 font-display leading-[0.86] tracking-tight text-night lg:mt-[6vh]">
           <span data-depth="-10" className="block">
             <span data-hero-line="1" className="block text-[clamp(3.2rem,9.5vw,9.5rem)]">{line1}</span>
           </span>{" "}
@@ -114,7 +123,7 @@ export function HeroStage({
         </h1>
 
         {/* Plate + orbits (centre on desktop, in flow on mobile) */}
-        <div className="pointer-events-none relative z-20 mx-auto my-8 aspect-square w-[min(80vw,26rem)] lg:absolute lg:top-1/2 lg:left-1/2 lg:my-0 lg:w-[min(30vw,28rem)] lg:-translate-x-1/2 lg:-translate-y-[40%]">
+        <div className="pointer-events-none relative z-20 mx-auto my-8 aspect-square w-[min(80vw,26rem)] lg:absolute lg:top-1/2 lg:left-1/2 lg:my-0 lg:w-[min(26vw,25rem)] lg:-translate-x-1/2 lg:-translate-y-[40%]">
           <div data-depth="26" className="absolute inset-0">
             <svg data-hero-orbit aria-hidden viewBox="0 0 400 400" className="absolute -inset-[22%] size-[144%] overflow-visible">
               <circle cx="200" cy="200" r="196" fill="none" stroke="rgb(13 36 25 / 0.22)" strokeWidth="1" strokeDasharray="2400" />
@@ -136,7 +145,7 @@ export function HeroStage({
         </div>
 
         {/* 3D spices float across the stage */}
-        <SpiceField className="z-30 opacity-90 [mask-image:none]" />
+        <SpiceField className="z-30 opacity-90" />
 
         <div className="relative z-40 mt-2 flex flex-col gap-6 pb-10 lg:absolute lg:inset-x-8 lg:bottom-20 lg:mt-0 lg:flex-row lg:items-end lg:justify-between lg:pb-0">
           <div data-hero-fade className="max-w-sm lg:max-w-[min(30vw,22rem)]">{children}</div>
