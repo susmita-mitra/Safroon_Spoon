@@ -10,7 +10,10 @@ import { KitchenProfileForm } from "@/features/kitchen/components/kitchen-profil
 import { KitchenPicker, KitchenStatusBanner } from "@/features/kitchen/components/kitchen-picker";
 import { SubmitForReview } from "@/features/kitchen/components/kitchen-status";
 import { listCuisines } from "@/server/catalog/queries";
-import { getKitchenSettings, listMyKitchens, pickKitchen } from "@/server/kitchens/queries";
+import { getKitchenLocation, getKitchenSettings, listMyKitchens, pickKitchen } from "@/server/kitchens/queries";
+import { KitchenLocationForm } from "@/features/kitchen/components/kitchen-location-form";
+import { districtOptions } from "@/features/customers/district-options";
+import { listBdDistricts } from "@/server/customers/queries";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("dashboard.kitchen");
@@ -30,7 +33,7 @@ export default async function KitchenSettingsPage({ searchParams }: PageProps<"/
   if (!kitchens || !kitchen) {
     return <AccountShell title={t("title")}><p role="status" className="text-lg text-foreground/75">{kitchens ? td("noKitchen") : td("unavailable")}</p></AccountShell>;
   }
-  const [settings, cuisines] = await Promise.all([getKitchenSettings(kitchen.id), listCuisines()]);
+  const [settings, cuisines, location, divisions] = await Promise.all([getKitchenSettings(kitchen.id), listCuisines(), getKitchenLocation(kitchen.id), listBdDistricts()]);
   if (!settings) {
     return <AccountShell title={t("title")}><p role="status" className="text-lg text-foreground/75">{td("unavailable")}</p></AccountShell>;
   }
@@ -64,6 +67,15 @@ export default async function KitchenSettingsPage({ searchParams }: PageProps<"/
           temporarilyClosed: settings.temporarilyClosed,
         }}
       />
+      {location && divisions ? (
+        <KitchenLocationForm
+          businessId={settings.id}
+          divisions={districtOptions(divisions, locale)}
+          district={location.district}
+          area={location.area}
+          canEdit={settings.isOwner}
+        />
+      ) : null}
     </AccountShell>
   );
 }

@@ -1,6 +1,6 @@
 import type { DiscoverFilters } from "../search-params";
 
-type Field = "q" | "cuisine" | "category" | "diet" | "noAllergen" | "avail" | "fulfil" | "prep" | "currency" | "min" | "max" | "sort";
+type Field = "q" | "cuisine" | "category" | "diet" | "noAllergen" | "avail" | "fulfil" | "prep" | "currency" | "min" | "max" | "sort" | "location";
 
 /**
  * Re-emits the current filters as hidden inputs so a sub-form (search box,
@@ -22,6 +22,10 @@ export function FilterHiddenInputs({ filters, omit = [] }: { filters: DiscoverFi
   if (!skip.has("min") && filters.min) inputs.push(["min", filters.min]);
   if (!skip.has("max") && filters.max) inputs.push(["max", filters.max]);
   if (!skip.has("sort") && filters.sort !== "relevance") inputs.push(["sort", filters.sort]);
+  if (!skip.has("location") && filters.district) {
+    inputs.push(["district", filters.district]);
+    if (filters.district !== "all" && filters.area) inputs.push(["area", filters.area]);
+  }
   return (
     <>
       {inputs.map(([name, value], i) => (

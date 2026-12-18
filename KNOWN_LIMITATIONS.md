@@ -81,6 +81,9 @@ Last updated: 2026-12-09 (Phase 2 · Milestone 5 + landing redesign, local only)
   were read on each photo page on 2026-12-09; re-check before any commercial launch.
 
 ## Infrastructure blockers
+- **Migration `0031` (location-wise discover) is NOT applied yet**: until it is, choosing a district on /discover (or being
+  signed in with a saved address) makes the search fail. Location is district + typed area, not distance; there is no
+  per-kitchen delivery-area list yet (delivery is offered within the kitchen's own district by convention).
 - **Migration `0030` (Taka only) is NOT applied yet**: until the owner runs `supabase/combined/apply.sql`, the DB still enables
   other countries (the app already offers and accepts Bangladesh only). Sample kitchens switch to BDT after `npm run db:seed`.
 - **Migration `0029` (site photos CMS + analytics) is live** (owner applied 2026-12-18; read-only probe: `image_overrides` readable,

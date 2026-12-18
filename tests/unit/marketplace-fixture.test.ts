@@ -20,8 +20,8 @@ const settings = readFileSync(path.resolve(__dirname, "../../supabase/migrations
 describe("synthetic marketplace fixture", () => {
   const items = KITCHENS.flatMap((k) => k.items.map((i) => ({ ...i, kitchen: k })));
 
-  it("has ~30 dishes across 6 clearly-sample kitchens", () => {
-    expect(KITCHENS).toHaveLength(6);
+  it("has ~30 dishes across 7 clearly-sample kitchens", () => {
+    expect(KITCHENS).toHaveLength(7);
     expect(items.length).toBeGreaterThanOrEqual(25);
     for (const k of KITCHENS) expect(k.description).toMatch(/^Sample kitchen \(synthetic demo data\)\./);
   });

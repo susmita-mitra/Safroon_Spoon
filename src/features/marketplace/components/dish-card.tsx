@@ -56,7 +56,7 @@ export async function DishCard({
               <MapPin aria-hidden className="size-3.5 shrink-0" />
               <span className="truncate">
                 {dish.kitchenName}
-                {dish.kitchenCity ? ` · ${dish.kitchenCity}` : ""}
+                {dish.kitchenCity ? ` · ${dish.kitchenArea ? `${dish.kitchenArea}, ` : ""}${dish.kitchenCity}` : ""}
               </span>
             </p>
           </div>

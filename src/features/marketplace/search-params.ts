@@ -32,6 +32,10 @@ export interface DiscoverFilters {
   max?: string;
   sort: (typeof SORTS)[number];
   page: number;
+  /** Location (not counted as a filter): a BD district key, or "all" for the whole country. */
+  district?: string;
+  /** Free-text area inside the district (e.g. Uttara); same-area kitchens list first. */
+  area?: string;
 }
 
 type Raw = Record<string, string | string[] | undefined>;
@@ -101,6 +105,8 @@ export function parseDiscoverParams(raw: Raw): DiscoverFilters {
     max,
     sort: z.enum(SORTS).safeParse(one(raw, "sort")).data ?? "relevance",
     page: Number.isFinite(pageRaw) && pageRaw >= 1 ? Math.min(pageRaw, 200) : 1,
+    district: key.safeParse(one(raw, "district")).data,
+    area: one(raw, "area")?.trim().slice(0, 60) || undefined,
   };
 }
 
@@ -134,6 +140,8 @@ export function toSearchArgs(f: DiscoverFilters, pageSize = PAGE_SIZE) {
     p_sort: f.sort,
     p_limit: pageSize,
     p_offset: (f.page - 1) * pageSize,
+    // Sent only when set, so the call also works before migration 0031 is applied.
+    ...(f.district && f.district !== "all" ? { p_district: f.district, ...(f.area ? { p_area: f.area } : {}) } : {}),
   };
 }
 
@@ -153,6 +161,8 @@ export function toQueryString(f: DiscoverFilters): string {
   if (f.max) p.set("max", f.max);
   if (f.sort !== "relevance") p.set("sort", f.sort);
   if (f.page > 1) p.set("page", String(f.page));
+  if (f.district) p.set("district", f.district);
+  if (f.district && f.district !== "all" && f.area) p.set("area", f.area);
   const s = p.toString();
   return s ? `?${s}` : "";
 }
@@ -180,7 +190,7 @@ export function withoutFilter(f: DiscoverFilters, r: RemovableFilter): string {
 
 /** Href keeping only the text query (the "clear filters" action). */
 export const clearFiltersHref = (f: DiscoverFilters) =>
-  `/discover${toQueryString({ ...emptyFilters(), q: f.q, sort: f.sort })}`;
+  `/discover${toQueryString({ ...emptyFilters(), q: f.q, sort: f.sort, district: f.district, area: f.area })}`;
 
 export const pageHref = (f: DiscoverFilters, page: number) => `/discover${toQueryString({ ...f, page })}`;
 

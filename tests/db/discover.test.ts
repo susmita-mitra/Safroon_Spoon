@@ -59,9 +59,9 @@ describe("column privacy (0009)", () => {
       anon,
       `select id, slug, name, tagline, city, currency, time_zone, is_demo, temporarily_closed from businesses order by slug`,
     );
-    expect(rows.length).toBe(6); // the draft kitchen is excluded by RLS
+    expect(rows.length).toBe(7); // the draft kitchen is excluded by RLS
     const chef = await t.as(anon, `select cuisine_tags, offers_pickup, offers_delivery, default_lead_time_minutes from chef_businesses`);
-    expect(chef.length).toBe(6);
+    expect(chef.length).toBe(7);
     const rules = await t.as(anon, `select cutoff_time, cutoff_days_before, lead_time_minutes from preorder_rules`);
     expect(rules.length).toBeGreaterThan(0);
   });
@@ -74,8 +74,8 @@ describe("column privacy (0009)", () => {
 describe("search_dishes — text search", () => {
   it("lists every public dish and nothing from drafts", async () => {
     const rows = await search({ limit: 48 });
-    expect(rows.length).toBe(25);
-    expect(Number(rows[0].total_count)).toBe(25);
+    expect(rows.length).toBe(29);
+    expect(Number(rows[0].total_count)).toBe(29);
     expect(slugs(rows)).not.toContain("secret-biryani");
     expect(rows.every((r) => r.is_sample)).toBe(true);
   });
@@ -139,7 +139,7 @@ describe("search_dishes — filters combine", () => {
       expect(Number(r.price_minor)).toBeLessThanOrEqual(40000);
     }
     // Without a currency, price bounds are ignored (never compare across currencies).
-    expect((await search({ min_price: 999999, limit: 48 })).length).toBe(25);
+    expect((await search({ min_price: 999999, limit: 48 })).length).toBe(29);
   });
 
   it("combines cuisine + dietary + fulfilment + query", async () => {
@@ -170,7 +170,7 @@ describe("search_dishes — filters combine", () => {
     const p1 = await search({ limit: 10, offset: 0 });
     const p3 = await search({ limit: 10, offset: 20 });
     expect(p1.length).toBe(10);
-    expect(p3.length).toBe(5);
+    expect(p3.length).toBe(9);
     expect(p1[0].total_count).toBe(p3[0].total_count);
     expect(slugs(p1).some((s) => slugs(p3).includes(s))).toBe(false);
   });
@@ -186,15 +186,15 @@ describe("discover_facets & list_kitchens", () => {
       anon,
       `select discover_facets() as f`,
     );
-    expect(f.dish_count).toBe(25);
-    expect(f.kitchen_count).toBe(6);
-    expect(f.cuisines.reduce((s, c) => s + c.count, 0)).toBe(25);
+    expect(f.dish_count).toBe(29);
+    expect(f.kitchen_count).toBe(7);
+    expect(f.cuisines.reduce((s, c) => s + c.count, 0)).toBe(29);
     expect(f.currencies.map((c) => c.code).sort()).toEqual(["BDT"]); // Taka only (owner decision 2026-12-18)
   });
 
   it("lists active kitchens with public dish counts and no private fields", async () => {
     const rows = await t.as<Record<string, unknown>>(anon, `select * from list_kitchens()`);
-    expect(rows.length).toBe(6);
+    expect(rows.length).toBe(7);
     expect(rows.find((r) => r.slug === "ruma-kitchen")?.dish_count).toBe(5);
     expect(Object.keys(rows[0])).not.toContain("owner_id");
     expect(Object.keys(rows[0])).not.toContain("daily_order_limit");

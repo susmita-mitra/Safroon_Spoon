@@ -33,6 +33,7 @@ export interface DishSummary {
   kitchenSlug: string;
   kitchenName: string;
   kitchenCity: string | null;
+  kitchenArea: string | null;
   kitchenTimeZone: string;
   isSample: boolean;
   priceMinor: number;
@@ -71,6 +72,7 @@ function toDish(r: RpcRow): DishSummary {
     kitchenSlug: String(r.kitchen_slug),
     kitchenName: String(r.kitchen_name),
     kitchenCity: (r.kitchen_city as string | null) ?? null,
+    kitchenArea: (r.kitchen_area as string | null) ?? null,
     kitchenTimeZone: String(r.kitchen_time_zone),
     isSample: Boolean(r.is_sample),
     priceMinor: Number(r.price_minor),
@@ -169,6 +171,7 @@ export interface KitchenSummary {
   name: string;
   tagline: string | null;
   city: string | null;
+  area: string | null;
   countryCode: string;
   currency: string;
   cuisineTags: string[];
@@ -179,7 +182,7 @@ export interface KitchenSummary {
   dishCount: number;
 }
 
-export async function listKitchens(opts: { q?: string; cuisine?: string; limit?: number; offset?: number } = {}) {
+export async function listKitchens(opts: { q?: string; cuisine?: string; district?: string; limit?: number; offset?: number } = {}) {
   const supabase = await client();
   if (!supabase) return null;
   const { data, error } = await supabase.rpc("list_kitchens", {
@@ -187,6 +190,7 @@ export async function listKitchens(opts: { q?: string; cuisine?: string; limit?:
     p_cuisine: opts.cuisine ?? null,
     p_limit: opts.limit ?? 24,
     p_offset: opts.offset ?? 0,
+    ...(opts.district && opts.district !== "all" ? { p_district: opts.district } : {}),
   });
   if (error) throw new Error(`list_kitchens failed: ${error.message}`);
   const rows = (data ?? []) as RpcRow[];
@@ -198,6 +202,7 @@ export async function listKitchens(opts: { q?: string; cuisine?: string; limit?:
         name: String(r.name),
         tagline: (r.tagline as string | null) ?? null,
         city: (r.city as string | null) ?? null,
+        area: (r.area as string | null) ?? null,
         countryCode: String(r.country_code).trim(),
         currency: String(r.currency).trim(),
         cuisineTags: (r.cuisine_tags as string[]) ?? [],
@@ -263,6 +268,7 @@ export const getKitchen = cache(async (slug: string): Promise<KitchenDetail | nu
     description: b.description,
     story: b.story,
     city: b.city,
+    area: null, // storefront header keeps city only (cards show the area)
     countryCode: String(b.country_code).trim(),
     currency: String(b.currency).trim(),
     timeZone: b.time_zone,

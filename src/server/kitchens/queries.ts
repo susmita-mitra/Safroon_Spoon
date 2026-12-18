@@ -121,3 +121,13 @@ export function kitchenOrderStats(
   }
   return out;
 }
+
+/** The kitchen's district + area (0031). Null before that migration is applied or on error. */
+export async function getKitchenLocation(businessId: string): Promise<{ district: string | null; area: string | null } | null> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase.from("businesses").select("district_key, area").eq("id", businessId).maybeSingle();
+  if (error || !data) return null;
+  const row = data as { district_key: string | null; area: string | null };
+  return { district: row.district_key, area: row.area };
+}

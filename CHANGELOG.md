@@ -4,6 +4,14 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Location-wise discover (2026-12-18; migration 0031 NOT yet applied)
+- Kitchens have a **district + area** (`0031`; filled from the city name automatically, editable in Kitchen settings via
+  audited `set_kitchen_location`). **/discover** has a "Where are you?" bar: choose a district (or use your saved address,
+  applied automatically when signed in) and only kitchens there show; your area lists first. Location and cuisine are separate:
+  Sylheti food cooked in Dhaka shows under Dhaka.
+- New sample kitchen **Sylheti Ranna Ghor** (Dhanmondi, Dhaka; synthetic): chicken shatkora, naga chicken, shutki shira,
+  seven-layer tea. Sample kitchens now carry areas (Mirpur, Lalbagh, Zindabazar, Agrabad, Gulshan, Uttara).
+
 ### Taka only + checkout address fix (2026-12-18; migration 0030 NOT yet applied)
 - **Bangladesh / Taka (BDT) only** (owner decision): onboarding and addresses offer Bangladesh only (code + server check);
   `0030` trims `platform_settings.regions.catalog` to BD so every new kitchen prices in BDT. The two sample kitchens that were in

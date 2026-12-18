@@ -63,7 +63,7 @@ async function seedKitchen(k) {
   // businesses.slug is unique via an expression index (lower(slug)), which ON CONFLICT
   // can't target — so look up, then update or insert.
   const row = { kind: "home_chef", owner_id: ownerId, slug: k.slug, name: k.name, tagline: k.tagline, description: k.description,
-    city: k.city, country_code: k.country, currency: k.currency, time_zone: k.timeZone,
+    city: k.city, district_key: k.district, area: k.area, country_code: k.country, currency: k.currency, time_zone: k.timeZone,
     status: "active", accepting_orders: true, temporarily_closed: false, is_demo: true };
   const existing = must(await db.from("businesses").select("id").eq("slug", k.slug).maybeSingle(), `lookup ${k.slug}`);
   const biz = existing

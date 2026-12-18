@@ -463,6 +463,20 @@
       "subtitle": "Search dishes, cuisines and kitchens. Every listing comes from a real kitchen's menu and live availability.",
       "searchLabel": "Search dishes, cuisines or kitchens",
       "searchPlaceholder": "Try “biryani”, “Bengali” or a kitchen name",
+      "location": {
+        "title": "Where are you?",
+        "district": "District",
+        "all": "All of Bangladesh",
+        "area": "Area",
+        "optional": "optional",
+        "areaPlaceholder": "e.g. Uttara, Dhanmondi",
+        "apply": "Show food here",
+        "showing": "Showing home kitchens in {place}.",
+        "usingSaved": "Showing home kitchens near your saved address: {place}.",
+        "showingAll": "Showing home kitchens across Bangladesh. Choose your district to see what's near you.",
+        "seeAll": "See all of Bangladesh",
+        "useSaved": "Use my saved address ({place})"
+      },
       "searchButton": "Search",
       "resultsCount": "{count, plural, =0 {No dishes} one {# dish} other {# dishes}}",
       "resultsFor": "for “{q}”",
@@ -1029,7 +1043,17 @@
       "temporarilyClosed": "Temporarily closed",
       "temporarilyClosedHint": "Shows a “temporarily closed” notice on your page and blocks new orders.",
       "save": "Save settings",
-      "saved": "Settings saved."
+      "saved": "Settings saved.",
+      "location": {
+        "title": "Where your kitchen is",
+        "body": "Customers choose their district on Discover and see the kitchens there. Your area (e.g. Uttara) lists you first for people nearby.",
+        "district": "District",
+        "choose": "Choose a district",
+        "area": "Area",
+        "areaPlaceholder": "e.g. Uttara, Dhanmondi",
+        "save": "Save location",
+        "saved": "Location saved."
+      }
     },
     "hours": {
       "pageTitle": "Hours & closures",

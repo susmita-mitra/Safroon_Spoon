@@ -182,3 +182,24 @@ export async function openKitchenAction(_prev: KitchenFormState, fd: FormData): 
   }
   redirect("/app/kitchen?opened=1");
 }
+
+const locationSchema = z.object({
+  businessId: id,
+  district: z.union([z.literal(""), z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(40)]),
+  area: z.union([z.literal(""), z.string().trim().min(2, "invalid").max(60, "tooLong")]),
+});
+
+/** Where the kitchen cooks (BD district + area) for location-wise discover (0031 set_kitchen_location). */
+export async function setKitchenLocationAction(_prev: KitchenFormState, fd: FormData): Promise<KitchenFormState> {
+  const parsed = locationSchema.safeParse({
+    businessId: fd.get("businessId"),
+    district: fd.get("district") ?? "",
+    area: String(fd.get("area") ?? "").trim(),
+  });
+  if (!parsed.success) return { error: "invalid" };
+  return call("business.manage_own", "set_kitchen_location", {
+    p_business_id: parsed.data.businessId,
+    p_district_key: parsed.data.district || null,
+    p_area: parsed.data.area || null,
+  });
+}

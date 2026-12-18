@@ -54,7 +54,7 @@ export async function KitchenCard({
         {kitchen.tagline ? <p className="mt-1 line-clamp-2 text-sm text-foreground/75">{kitchen.tagline}</p> : null}
         <p className="mt-3 flex items-center gap-1 text-sm text-muted-foreground">
           <MapPin aria-hidden className="size-3.5" />
-          {kitchen.city ?? kitchen.countryCode}
+          {kitchen.area && kitchen.city ? `${kitchen.area}, ${kitchen.city}` : (kitchen.city ?? kitchen.countryCode)}
           <span aria-hidden>·</span>
           {t("chefs.dishCount", { count: kitchen.dishCount })}
         </p>

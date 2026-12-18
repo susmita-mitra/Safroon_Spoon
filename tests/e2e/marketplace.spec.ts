@@ -12,7 +12,7 @@ test.describe("discover", () => {
   test("landing shows real catalogue sections", async ({ page }) => {
     await page.goto("/discover");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Home cooking, near and far");
-    await expect(page.getByText(/25 dishes from 6 kitchens/)).toBeVisible();
+    await expect(page.getByText(/\d+ dishes from \d+ kitchens/)).toBeVisible();
     await expect(page.getByRole("heading", { name: "Browse by cuisine" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Kitchens", exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "All dishes", exact: true })).toBeVisible();

@@ -14,6 +14,10 @@ import { DishCard } from "@/features/marketplace/components/dish-card";
 import { FilterPanel, type FilterFacets } from "@/features/marketplace/components/filter-panel";
 import { FilterHiddenInputs } from "@/features/marketplace/components/filter-hidden-inputs";
 import { KitchenCard } from "@/features/marketplace/components/kitchen-card";
+import { LocationBar } from "@/features/marketplace/components/location-bar";
+import { districtOptions } from "@/features/customers/district-options";
+import { getSession } from "@/lib/auth/session";
+import { listBdDistricts, listMyAddresses } from "@/server/customers/queries";
 import { MobileFilters } from "@/features/marketplace/components/mobile-filters";
 import { Pagination } from "@/features/marketplace/components/pagination";
 import { SearchForm } from "@/features/marketplace/components/search-form";
@@ -37,17 +41,24 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function DiscoverPage({ searchParams }: PageProps<"/discover">) {
-  const filters = parseDiscoverParams(await searchParams);
-  const landing = !hasAnyCriteria(filters) && filters.page === 1;
-  const [t, locale] = await Promise.all([getTranslations("market"), getLocale()]);
+  const parsed = parseDiscoverParams(await searchParams);
+  const landing = !hasAnyCriteria(parsed) && parsed.page === 1;
+  const [t, locale, session, divisions] = await Promise.all([getTranslations("market"), getLocale(), getSession(), listBdDistricts()]);
   const intl = INTL_LOCALE[isLocale(locale) ? locale : "en"];
+
+  // Location: from the URL, else the signed-in customer's default address (district + area).
+  const addresses = session ? await listMyAddresses().catch(() => null) : null;
+  const home = addresses?.find((a) => a.isDefault && a.districtKey) ?? addresses?.find((a) => a.districtKey);
+  const saved = home?.districtKey ? { district: home.districtKey, area: home.area ?? undefined } : null;
+  const auto = !parsed.district && saved !== null;
+  const filters = auto && saved ? { ...parsed, district: saved.district, area: saved.area } : parsed;
 
   const [facets, results, featured, today, kitchens] = await Promise.all([
     getFacets(),
     searchDishes(filters),
     landing ? getFeaturedDishes() : Promise.resolve(null),
-    landing ? searchDishes({ ...emptyFilters(), avail: "today" }, { pageSize: 8 }) : Promise.resolve(null),
-    landing ? listKitchens({ limit: 4 }) : Promise.resolve(null),
+    landing ? searchDishes({ ...emptyFilters(), avail: "today", district: filters.district, area: filters.area }, { pageSize: 8 }) : Promise.resolve(null),
+    landing ? listKitchens({ limit: 4, district: filters.district }) : Promise.resolve(null),
   ]);
 
   if (!facets || !results) {
@@ -94,6 +105,12 @@ export default async function DiscoverPage({ searchParams }: PageProps<"/discove
             {t("discover.stats", { dishes: facets.dishCount, kitchens: facets.kitchenCount })}
           </p>
       </PageHero>
+
+      {divisions ? (
+        <Container className="pt-10">
+          <LocationBar filters={filters} divisions={districtOptions(divisions, locale)} saved={saved} auto={auto} />
+        </Container>
+      ) : null}
 
       {landing ? (
         <Container className="space-y-16 py-14">

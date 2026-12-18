@@ -91,6 +91,7 @@ export async function listSavedKitchens(): Promise<KitchenSummary[] | null> {
     name: k.name as string,
     tagline: (k.tagline as string | null) ?? null,
     city: (k.city as string | null) ?? null,
+    area: (k.area as string | null) ?? null,
     countryCode: String(k.country_code).trim(),
     currency: String(k.currency).trim(),
     cuisineTags: (k.cuisine_tags as string[] | null) ?? [],

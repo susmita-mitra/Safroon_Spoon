@@ -12,9 +12,9 @@ export async function loadMarketplaceFixture(t: TestDb) {
   for (const k of KITCHENS) {
     const owner = await t.createUser(`seed+${k.slug}@khaikhai.test`);
     const [b] = await t.admin<{ id: string }>(
-      `insert into businesses (kind, owner_id, slug, name, tagline, description, city, country_code, currency, time_zone, status, accepting_orders, is_demo)
-       values ('home_chef', $1, $2, $3, $4, $5, $6, $7, $8, $9, 'active', true, true) returning id`,
-      [owner, k.slug, k.name, k.tagline, k.description, k.city, k.country, k.currency, k.timeZone],
+      `insert into businesses (kind, owner_id, slug, name, tagline, description, city, country_code, currency, time_zone, status, accepting_orders, is_demo, district_key, area)
+       values ('home_chef', $1, $2, $3, $4, $5, $6, $7, $8, $9, 'active', true, true, $10, $11) returning id`,
+      [owner, k.slug, k.name, k.tagline, k.description, k.city, k.country, k.currency, k.timeZone, k.district, k.area],
     );
     businessIds[k.slug] = b.id;
     await t.admin(
