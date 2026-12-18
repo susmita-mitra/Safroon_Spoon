@@ -1,8 +1,8 @@
 import type { Permission } from "@/lib/auth/roles";
 
 export const siteConfig = {
-  name: "KhaiKhai AI",
-  nameBn: "খাইখাই AI",
+  name: "Saffron Spoon",
+  nameBn: "স্যাফরন স্পুন",
   tagline: "খেতে ভালোবাসি!",
   promise: "A Taste of Home, Everywhere.",
   description:

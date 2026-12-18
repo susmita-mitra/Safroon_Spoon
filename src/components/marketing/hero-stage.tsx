@@ -88,12 +88,12 @@ export function HeroStage({
         // --- Entrance, timed against the CSS curtain (not hydration). ---
         const curtain = document.querySelector(".kk-intro")?.getAnimations()[0];
         const elapsed = Number(curtain?.currentTime ?? 0) / 1000;
-        const late = curtain?.playState === "finished" || elapsed > 2.4;
+        const late = curtain?.playState === "finished" || elapsed > 2.9;
         const splits = late
           ? []
           : gsap.utils.toArray<HTMLElement>("[data-hero-line]").map((el) => SplitText.create(el, { type: "words", mask: "words", wordsClass: "kk-hero-grad", aria: "none" }));
         if (!late) {
-          const intro = gsap.timeline({ delay: Math.max(0, 1.35 - elapsed), defaults: { ease: "expo.out" } });
+          const intro = gsap.timeline({ delay: Math.max(0, 1.85 - elapsed), defaults: { ease: "expo.out" } });
           splits.forEach((s, i) => intro.from(s.words, { yPercent: 115, rotate: 3, duration: 1.2, stagger: 0.07 }, i * 0.12));
           intro
             .fromTo("[data-dish-frame]", { scale: 0.6, rotate: -40, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 1.4 }, 0.1)

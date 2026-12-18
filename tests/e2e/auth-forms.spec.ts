@@ -33,7 +33,7 @@ test.describe("auth forms", () => {
 
   test("/app is publicly reachable and offers sign-in", async ({ page }) => {
     await page.goto("/app");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your KhaiKhai workspace");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your Saffron Spoon workspace");
     await expect(page.getByRole("main").getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/login?next=/app");
   });
 });

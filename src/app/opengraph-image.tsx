@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { BRAND_HEX } from "@/components/brand/logo-mark";
 
-export const alt = "KhaiKhai AI — A Taste of Home, Everywhere.";
+export const alt = "Saffron Spoon — A Taste of Home, Everywhere.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -48,7 +48,7 @@ export default function OpengraphImage() {
         </svg>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", maxWidth: 640 }}>
           <div style={{ fontSize: 30, color: BRAND_HEX.terracottaDeep, letterSpacing: 6, fontWeight: 700 }}>
-            KHAIKHAI AI
+            SAFFRON SPOON
           </div>
           <div style={{ fontSize: 86, color: BRAND_HEX.forest, lineHeight: 1.02, marginTop: 24, fontWeight: 700 }}>
             A taste of home, everywhere.

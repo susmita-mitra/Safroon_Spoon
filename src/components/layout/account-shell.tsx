@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 /** Page frame for account and dashboard pages (no 3D, no scroll effects). Top spacing adapts to the layout (CSS var). */
 export function AccountShell({
   title,
-  eyebrow = "KhaiKhai AI",
+  eyebrow = "Saffron Spoon",
   back,
   wide = false,
   children,

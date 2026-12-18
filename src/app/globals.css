@@ -413,10 +413,48 @@ html.lenis body {
 }
 .kk-intro {
   clip-path: inset(0 0 0 0);
-  animation: kk-intro-out 0.9s cubic-bezier(0.76, 0, 0.24, 1) 1.25s forwards;
+  animation: kk-intro-out 0.9s cubic-bezier(0.76, 0, 0.24, 1) 1.75s forwards;
 }
-.kk-intro-word { animation: kk-intro-word 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
-.kk-intro-line { transform-origin: left; animation: kk-intro-line 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both; }
+.kk-intro-word { animation: kk-intro-word 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both; }
+.kk-intro-line { transform-origin: left; animation: kk-intro-line 1s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both; }
+.kk-intro-tag { animation: kk-fade-in 0.6s ease-out 0.8s both; }
+/* Spoonie (mascot): drop + squash, sway, wave, wink, sparkles — all inside the 1.75 s hold. */
+@keyframes kk-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes kk-mascot-drop {
+  0% { transform: translateY(-120vh); }
+  55% { transform: translateY(0) scale(1.08, 0.9); }
+  72% { transform: translateY(-6%) scale(0.97, 1.04); }
+  86% { transform: translateY(0) scale(1.02, 0.98); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes kk-mascot-sway {
+  0%, 100% { rotate: 0deg; }
+  30% { rotate: -5deg; }
+  65% { rotate: 4deg; }
+}
+@keyframes kk-mascot-wave {
+  0%, 100% { rotate: 0deg; }
+  20%, 60% { rotate: -28deg; }
+  40%, 80% { rotate: 8deg; }
+}
+@keyframes kk-mascot-wink {
+  0%, 100% { scale: 1 1; }
+  50% { scale: 1 0.1; }
+}
+@keyframes kk-mascot-spark {
+  0% { scale: 0; opacity: 0; }
+  50% { scale: 1.15; opacity: 1; }
+  100% { scale: 0.8; opacity: 0.85; }
+}
+.kk-mascot { transform-origin: 50% 100%; animation: kk-mascot-drop 0.75s cubic-bezier(0.34, 1.2, 0.64, 1) 0.05s both; }
+.kk-mascot :is(.kk-mascot-body, .kk-mascot-wave, .kk-mascot-wink, .kk-mascot-spark, .kk-mascot-hat) { transform-box: fill-box; }
+.kk-mascot-body { transform-origin: 50% 100%; animation: kk-mascot-sway 1s ease-in-out 0.8s both; }
+.kk-mascot-hat { transform-origin: 50% 100%; animation: kk-mascot-sway 0.8s ease-in-out 0.9s both; }
+.kk-mascot-wave { transform-origin: 0% 100%; animation: kk-mascot-wave 1s ease-in-out 0.7s both; }
+.kk-mascot-wink { transform-origin: 50% 50%; animation: kk-mascot-wink 0.28s ease-in-out 1.15s both; }
+.kk-mascot-spark { transform-origin: 50% 50%; animation: kk-mascot-spark 0.6s ease-out 0.55s both; }
+.kk-mascot-spark-2 { animation-delay: 0.75s; }
+.kk-mascot-spark-3 { animation-delay: 0.95s; }
 @media (prefers-reduced-motion: reduce) {
   .kk-intro { display: none; }
 }

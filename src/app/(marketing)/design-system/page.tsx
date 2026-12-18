@@ -45,7 +45,7 @@ export default function DesignSystemPage() {
     <main className="mx-auto w-full max-w-6xl space-y-14 px-6 pt-28 pb-16 lg:pt-36">
       <header className="space-y-2">
         <p className="text-sm font-semibold tracking-[0.2em] text-brand uppercase">Foundation</p>
-        <h1 className="font-display text-display-lg">KhaiKhai design system</h1>
+        <h1 className="font-display text-display-lg">Saffron Spoon design system</h1>
         <p className="max-w-prose text-muted-foreground">
           Brand scales, semantic tokens and type. Contrast pairs are verified by{" "}
           <code className="rounded bg-muted px-1.5 py-0.5 text-sm">npm run check:contrast</code>.
@@ -82,7 +82,7 @@ export default function DesignSystemPage() {
           <p className="font-display text-display-2xl">A taste of home</p>
           <p className="font-display text-display-lg italic">Everywhere, every table.</p>
           <p lang="bn" className="text-display-md">
-            খাইখাই — খেতে ভালোবাসি!
+            স্যাফরন স্পুন — খেতে ভালোবাসি!
           </p>
           <p className="max-w-prose text-lg">
             Manrope sets the interface: menus, forms, dashboards and data. Fraunces carries the

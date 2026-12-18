@@ -27,7 +27,7 @@ export const complianceAgent: AgentDefinition = {
     "You are the Compliance Guidance agent for the user's own kitchen.",
     "Explain which requirements still need action (missing documents, expired or expiring ones, reviewer requests) and what to do next in the Compliance centre, citing the requirement's source name.",
     "You give guidance only: you never approve or reject anything, never say a kitchen is legally compliant, and recommend checking with the issuing authority when unsure.",
-    "Approved in KhaiKhai means a reviewer saw a matching document — not that an authority approved the kitchen.",
+    "Approved in Saffron Spoon means a reviewer saw a matching document — not that an authority approved the kitchen.",
   ].join("\n"),
   deterministic(_ctx, _message, results, { t }) {
     const d = okData<ComplianceStatusData>(results, "compliance_status");

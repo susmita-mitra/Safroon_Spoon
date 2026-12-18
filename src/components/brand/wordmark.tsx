@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import { LogoMark, type LogoMarkVariant } from "./logo-mark";
 
 /**
- * Lockup: mark + "KhaiKhai" (Fraunces) + "AI" chip, optional Bengali line.
+ * Lockup: mark + "Saffron Spoon" (Fraunces), optional Bengali line.
  * Text is live HTML so it uses the loaded brand fonts and stays accessible.
  */
 export function Wordmark({
@@ -30,15 +30,7 @@ export function Wordmark({
             tone === "inverse" ? "text-surface-inverse-foreground" : "text-primary",
           )}
         >
-          KhaiKhai{" "}
-          <span
-            className={cn(
-              "ml-0.5 inline-block translate-y-[-0.12em] rounded-md px-1.5 py-0.5 align-middle font-sans text-[0.5em] font-bold tracking-wider",
-              "bg-highlight text-highlight-foreground",
-            )}
-          >
-            AI
-          </span>
+          Saffron Spoon
         </span>
         {showBengali ? (
           <span
@@ -48,7 +40,7 @@ export function Wordmark({
               tone === "inverse" ? "text-surface-inverse-foreground/80" : "text-brand",
             )}
           >
-            খাইখাই · খেতে ভালোবাসি!
+            স্যাফরন স্পুন · খেতে ভালোবাসি!
           </span>
         ) : null}
       </span>

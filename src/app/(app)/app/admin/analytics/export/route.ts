@@ -27,7 +27,7 @@ export async function GET(req: Request) {
     const rows = await getDailyStats(days);
     if (!rows) return deny();
     csv = toCsv(["date", "orders", "completed", "cancelled_or_rejected", "new_users"], rows.map((r) => [r.day, r.orders, r.completed, r.cancelled, r.newUsers]));
-    name = `khaikhai-daily-${days}d-${today}.csv`;
+    name = `saffron-spoon-daily-${days}d-${today}.csv`;
   } else {
     const rows = await getPlatformRevenue();
     if (!rows) return deny();
@@ -38,7 +38,7 @@ export async function GET(req: Request) {
         return [r.month, r.currency, r.orders, r.grossSalesMinor, minorToMajorString(r.grossSalesMinor, d), r.commissionMinor, minorToMajorString(r.commissionMinor, d), r.simulatedPayoutsMinor, minorToMajorString(r.simulatedPayoutsMinor, d)];
       }),
     );
-    name = `khaikhai-revenue-${today}.csv`;
+    name = `saffron-spoon-revenue-${today}.csv`;
   }
   // UTF-8 BOM so Excel opens it with the right encoding.
   return new NextResponse(`\uFEFF${csv}`, {

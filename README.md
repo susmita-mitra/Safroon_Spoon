@@ -1,4 +1,6 @@
-# KhaiKhai AI (খাইখাই AI)
+# Saffron Spoon (স্যাফরন স্পুন)
+
+_Formerly KhaiKhai AI (renamed 2026-12-18). Internal identifiers — repo, folder, cookie `KHAIKHAI_LOCALE`, CSS `kk-` classes, demo emails — keep the old name on purpose._
 
 **খেতে ভালোবাসি!** — *A Taste of Home, Everywhere.*
 

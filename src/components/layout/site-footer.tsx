@@ -67,7 +67,7 @@ export async function SiteFooter() {
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-sm text-surface-inverse-foreground/65 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <p>© {new Date().getFullYear()} KhaiKhai AI · {t("brand.promise")}</p>
+          <p>© {new Date().getFullYear()} Saffron Spoon · {t("brand.promise")}</p>
           <p>{t("footer.honesty")}</p>
         </div>
       </div>

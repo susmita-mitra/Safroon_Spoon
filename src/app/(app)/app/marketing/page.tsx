@@ -46,7 +46,7 @@ export default async function MarketingStudioPage({ searchParams }: PageProps<"/
                 <p className="mb-3 text-xs font-semibold text-muted-foreground">
                   {t(`channels.${d.channel}`)} · {t(`languages.${d.language}`)} · <time dateTime={d.createdAt}>{date.format(new Date(d.createdAt))}</time>
                 </p>
-                <DraftCard id={d.id} body={d.body} fileName={`khaikhai-${d.channel}-${d.createdAt.slice(0, 10)}.txt`} />
+                <DraftCard id={d.id} body={d.body} fileName={`saffron-spoon-${d.channel}-${d.createdAt.slice(0, 10)}.txt`} />
               </li>
             ))}
           </ul>

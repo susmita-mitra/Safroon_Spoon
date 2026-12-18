@@ -6,7 +6,7 @@ test.describe("catering", () => {
     await page.goto("/catering");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Feasts from home kitchens");
     await expect(page.getByRole("heading", { name: "How catering works" })).toBeVisible();
-    await expect(page.getByText("Online deposits on KhaiKhai are simulated")).toBeVisible();
+    await expect(page.getByText("Online deposits on Saffron Spoon are simulated")).toBeVisible();
     const kitchens = page.getByRole("region", { name: "Kitchens taking catering" }).or(page.locator("#kitchens"));
     await expect(kitchens.getByRole("heading", { name: "Kitchens taking catering" })).toBeVisible();
     // Either real opted-in kitchens with a working request link, or the empty state — never a dead button.

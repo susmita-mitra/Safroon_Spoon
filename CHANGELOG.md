@@ -4,6 +4,12 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Renamed to Saffron Spoon (2026-12-18, owner decision; no migrations)
+- Brand **KhaiKhai AI → Saffron Spoon / স্যাফরন স্পুন** everywhere users see it: wordmark (no AI chip), intro curtain, titles and
+  metadata, OG image, manifest, footer, all en/bn copy, AI assistant name and prompt, MCP server name, export file names, brand SVGs.
+- Kept on purpose: `KHAIKHAI_LOCALE` cookie (keeps users' language), `khaikhai-audit` hash salt (audit continuity), `kk-` CSS,
+  demo account emails, migration comments, the verbatim master prompt.
+
 ### Site photos CMS, analytics, AI allergen suggestions (2026-12-18, local; migration 0029 NOT live yet)
 - **`/app/admin/images`**: swap the hero-dish and homepage / page-header photos without code (`0029 image_overrides`,
   public `site-images` bucket, admin.content.manage, audited, old file removed); pages fall back to bundled photos.

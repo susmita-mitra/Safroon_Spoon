@@ -58,7 +58,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     keywords: ["pay", "payment", "bkash", "nagad", "card", "cash", "পেমেন্ট", "বিকাশ", "নগদ", "কার্ড", "ক্যাশ", "টাকা"],
     en: {
       title: "Payments",
-      answer: "Cash is paid to the kitchen on pickup or delivery. bKash, Nagad and card payments are simulated in this version of KhaiKhai — no real money moves, and the app labels them as simulated.",
+      answer: "Cash is paid to the kitchen on pickup or delivery. bKash, Nagad and card payments are simulated in this version of Saffron Spoon — no real money moves, and the app labels them as simulated.",
     },
     bn: {
       title: "পেমেন্ট",
@@ -121,11 +121,11 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     id: "become-chef",
     keywords: ["become a chef", "sell", "open a kitchen", "home chef", "join", "বিক্রি", "কিচেন খুল", "হোম শেফ", "যোগ দি"],
     en: {
-      title: "Selling on KhaiKhai",
+      title: "Selling on Saffron Spoon",
       answer: "Home chefs can create a kitchen during onboarding, add dishes, set availability, complete the Compliance centre and then submit the kitchen for review from the kitchen dashboard. Kitchens pay a 10% commission on the food subtotal of completed orders.",
     },
     bn: {
-      title: "খাইখাইতে বিক্রি করা",
+      title: "স্যাফরন স্পুনে বিক্রি করা",
       answer: "হোম শেফরা অনবোর্ডিংয়ের সময় একটি কিচেন তৈরি করে খাবার যোগ করতে, সময়সূচি ঠিক করতে ও কমপ্লায়েন্স সেন্টার পূরণ করে কিচেন ড্যাশবোর্ড থেকে রিভিউয়ের জন্য জমা দিতে পারেন। সম্পন্ন অর্ডারের খাবারের দামের ওপর কিচেন ১০% কমিশন দেয়।",
     },
   },
@@ -134,11 +134,11 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     keywords: ["assistant", "ai", "what can you do", "privacy", "data", "gemini", "এআই", "সহকারী", "তুমি কি", "গোপনীয়তা", "তথ্য"],
     en: {
       title: "About this assistant",
-      answer: "KhaiKhai AI can explain your orders, how the app works and — for kitchens — menu and pricing insights. It only reads and drafts: it never places, cancels, refunds or changes anything. When Gemini is used, e-mail addresses and phone numbers are removed first; your chats are visible only to you and you can delete them.",
+      answer: "Saffron Spoon AI can explain your orders, how the app works and — for kitchens — menu and pricing insights. It only reads and drafts: it never places, cancels, refunds or changes anything. When Gemini is used, e-mail addresses and phone numbers are removed first; your chats are visible only to you and you can delete them.",
     },
     bn: {
       title: "এই সহকারী সম্পর্কে",
-      answer: "খাইখাই এআই আপনার অর্ডার, অ্যাপ কীভাবে চলে, আর কিচেনের জন্য মেনু ও দামের বিশ্লেষণ বুঝিয়ে দিতে পারে। এটি শুধু পড়ে ও খসড়া লেখে: কখনো কিছু অর্ডার, বাতিল, রিফান্ড বা পরিবর্তন করে না। জেমিনি ব্যবহার হলে আগে ইমেইল ও ফোন নম্বর সরিয়ে ফেলা হয়; আপনার চ্যাট শুধু আপনিই দেখতে পান এবং মুছে ফেলতে পারেন।",
+      answer: "স্যাফরন স্পুন এআই আপনার অর্ডার, অ্যাপ কীভাবে চলে, আর কিচেনের জন্য মেনু ও দামের বিশ্লেষণ বুঝিয়ে দিতে পারে। এটি শুধু পড়ে ও খসড়া লেখে: কখনো কিছু অর্ডার, বাতিল, রিফান্ড বা পরিবর্তন করে না। জেমিনি ব্যবহার হলে আগে ইমেইল ও ফোন নম্বর সরিয়ে ফেলা হয়; আপনার চ্যাট শুধু আপনিই দেখতে পান এবং মুছে ফেলতে পারেন।",
     },
   },
 ];

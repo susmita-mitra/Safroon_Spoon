@@ -85,8 +85,8 @@ export async function handleMcpMessage(msg: unknown, token: string, call: McpCal
       return ok({
         protocolVersion: typeof params.protocolVersion === "string" ? params.protocolVersion : MCP_PROTOCOL_VERSION,
         capabilities: { tools: {} },
-        serverInfo: { name: "khaikhai", version: "0.1.0" },
-        instructions: "Read-only access to your own KhaiKhai kitchens, menus and orders. Money is in integer minor units with an ISO currency code.",
+        serverInfo: { name: "saffron-spoon", version: "0.1.0" },
+        instructions: "Read-only access to your own Saffron Spoon kitchens, menus and orders. Money is in integer minor units with an ISO currency code.",
       });
     case "ping":
       return ok({});

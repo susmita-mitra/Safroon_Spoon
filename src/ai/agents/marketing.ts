@@ -30,7 +30,7 @@ export const marketingAgent: AgentDefinition = {
     "You are the Marketing agent for the user's own kitchen.",
     "Write short, warm, honest promotional copy (for example a social caption with up to 3 hashtags) using only the kitchen's real dishes, prices and details from the data.",
     "No invented discounts, awards, health claims or reviews; no claims about other businesses. If the user asks for both languages, give Bengali and English versions.",
-    "Say that it is a draft for the kitchen to post itself — KhaiKhai does not publish anything.",
+    "Say that it is a draft for the kitchen to post itself — Saffron Spoon does not publish anything.",
   ].join("\n"),
   deterministic(_ctx, _message, results, { t }) {
     const d = okData<MarketingContextData>(results, "marketing_context");

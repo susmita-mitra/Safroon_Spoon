@@ -1,7 +1,7 @@
 {
   "brand": {
-    "name": "KhaiKhai AI",
-    "nameBn": "খাইখাই AI",
+    "name": "Saffron Spoon",
+    "nameBn": "স্যাফরন স্পুন",
     "tagline": "খেতে ভালোবাসি!",
     "promise": "A Taste of Home, Everywhere."
   },
@@ -240,7 +240,7 @@
     "delivery": {
       "eyebrow": "Delivery, step by step",
       "title": "Follow your order from their kitchen to your door",
-      "note": "Illustration. Delivery tracking on KhaiKhai is simulated until a real delivery partner is connected.",
+      "note": "Illustration. Delivery tracking on Saffron Spoon is simulated until a real delivery partner is connected.",
       "steps": {
         "placed": {
           "title": "Order placed",
@@ -287,7 +287,7 @@
     "chefInvite": {
       "eyebrow": "For home chefs",
       "title": "Your kitchen, your recipes, your business",
-      "body": "KhaiKhai gives independent cooks a storefront, order management, cost-based pricing and bilingual marketing help — with AI that drafts and suggests, while you stay in charge.",
+      "body": "Saffron Spoon gives independent cooks a storefront, order management, cost-based pricing and bilingual marketing help — with AI that drafts and suggests, while you stay in charge.",
       "points": [
         "Storefront in Bengali and English",
         "Daily capacity and preorder cut-offs",
@@ -320,7 +320,7 @@
     "cateringRequest": "Catering requests",
     "howItWorks": "How it works",
     "becomeAChef": "Become a chef",
-    "about": "About KhaiKhai",
+    "about": "About Saffron Spoon",
     "contact": "Contact",
     "pricing": "Pricing",
     "app": "Your dashboard"
@@ -343,7 +343,7 @@
       "subtitle": "Sign in to order, manage your kitchen or follow your catering.",
       "submit": "Sign in",
       "forgot": "Forgot password?",
-      "noAccount": "New to KhaiKhai?",
+      "noAccount": "New to Saffron Spoon?",
       "register": "Create an account"
     },
     "register": {
@@ -369,7 +369,7 @@
       "done": "Password updated. You're signed in."
     },
     "onboarding": {
-      "title": "Tell us how you'll use KhaiKhai",
+      "title": "Tell us how you'll use Saffron Spoon",
       "subtitle": "You can order food with any account. Cooks also get a business workspace.",
       "role": "I want to…",
       "roles": {
@@ -412,11 +412,11 @@
   },
   "foundation": {
     "status": "Foundation in progress",
-    "body": "The KhaiKhai AI foundation is set up. The cinematic homepage arrives in Phase 1.",
+    "body": "The Saffron Spoon foundation is set up. The cinematic homepage arrives in Phase 1.",
     "viewDesignSystem": "View the design system"
   },
   "appEntry": {
-    "title": "Your KhaiKhai workspace",
+    "title": "Your Saffron Spoon workspace",
     "signedOutBody": "Sign in to see your orders, kitchen or catering business. Browsing food never requires an account.",
     "signIn": "Sign in",
     "register": "Create an account",
@@ -484,7 +484,7 @@
         "name": "Name (A–Z)"
       },
       "featured": "Featured",
-      "featuredBody": "Hand-picked by the KhaiKhai team.",
+      "featuredBody": "Hand-picked by the Saffron Spoon team.",
       "availableToday": "Available today",
       "availableTodayBody": "Order now for today, in each kitchen's local time.",
       "kitchensRow": "Kitchens",
@@ -940,13 +940,13 @@
         "requested": "Waiting for the kitchen's decision.",
         "approved": "Approved.",
         "declined": "Declined by the kitchen.",
-        "escalated": "Under review by KhaiKhai."
+        "escalated": "Under review by Saffron Spoon."
       },
       "reasonLine": "Reason: {reason}",
       "noteLine": "Kitchen's note: {note}",
       "cashNote": "This order was paid in cash, so the kitchen returns the money directly.",
-      "escalated": "Sent to KhaiKhai for review.",
-      "escalate": "Ask KhaiKhai to review",
+      "escalated": "Sent to Saffron Spoon for review.",
+      "escalate": "Ask Saffron Spoon to review",
       "escalateHelp": "Disagree with the kitchen's decision? Our team can review it.",
       "escalateReason": "Why should we review it?"
     }
@@ -1553,7 +1553,7 @@
       "step2Body": "Per-person price, extras and deposit, line by line. Ask questions and get a revised quote.",
       "step3Title": "Accept, then they confirm",
       "step3Body": "Nothing is booked until you accept and the kitchen confirms. Track payments and progress in one place.",
-      "simulatedNote": "Online deposits on KhaiKhai are simulated during the demo — no real money moves.",
+      "simulatedNote": "Online deposits on Saffron Spoon are simulated during the demo — no real money moves.",
       "kitchensTitle": "Kitchens taking catering",
       "unavailable": "Catering isn't available right now. Please try again shortly.",
       "guests": "{min}–{max} guests",
@@ -1667,7 +1667,7 @@
   "compliance": {
     "title": "Compliance",
     "intro": "Keep your licences, registrations and food-safety records in one place. Upload documents privately, see what is missing or expiring, and log temperatures and daily hygiene checks.",
-    "disclaimer": "This is guidance researched from official sources, not legal advice. Rules change and may differ for your area or business type — always confirm with the issuing authority before relying on it. Only a KhaiKhai reviewer can mark a record approved; that confirms we have seen your document, not that the authority has.",
+    "disclaimer": "This is guidance researched from official sources, not legal advice. Rules change and may differ for your area or business type — always confirm with the issuing authority before relying on it. Only a Saffron Spoon reviewer can mark a record approved; that confirms we have seen your document, not that the authority has.",
     "unavailable": "Compliance tools are unavailable right now. Please try again shortly.",
     "requirements": "Requirements",
     "source": "Source:",
@@ -1704,7 +1704,7 @@
       "expiresOn": "Expires on",
       "document": "Document (PDF or photo, up to 5 MB)",
       "documentOptional": "Document (optional — PDF or photo, up to 5 MB)",
-      "documentHint": "Stored privately. Only you and KhaiKhai reviewers can open it.",
+      "documentHint": "Stored privately. Only you and Saffron Spoon reviewers can open it.",
       "documentReplaceHint": "Leave empty to keep the current document, or choose a file to replace it.",
       "note": "Note for the reviewer",
       "noteHint": "For this item, describe how you meet it (for example, where you keep supplier receipts).",
@@ -1966,7 +1966,7 @@
     "unavailable": "Earnings are unavailable right now. Please try again shortly.",
     "empty": "No earnings yet. Entries appear when an order is completed.",
     "balance": "Balance · {currency}",
-    "owed": "Owed to you by KhaiKhai",
+    "owed": "Owed to you by Saffron Spoon",
     "owes": "You owe this commission (cash orders)",
     "sum": {
       "sales": "Sales",
@@ -2030,8 +2030,8 @@
     }
   },
   "ai": {
-    "title": "KhaiKhai AI assistant",
-    "assistantName": "KhaiKhai AI",
+    "title": "Saffron Spoon AI assistant",
+    "assistantName": "Saffron Spoon AI",
     "you": "You",
     "thread": "Conversation",
     "question": "Your question",
@@ -2042,7 +2042,7 @@
     "ask": "Ask",
     "thinking": "Thinking…",
     "agents": {
-      "auto": "Let KhaiKhai AI decide",
+      "auto": "Let Saffron Spoon AI decide",
       "support": "Customer support",
       "menu": "Menu intelligence",
       "pricing": "Pricing",
@@ -2069,16 +2069,16 @@
     "sources": "Sources",
     "provider": {
       "gemini": "Answered with Google Gemini, using only the records listed above.",
-      "deterministic": "Answered by KhaiKhai’s built-in rules (no AI model used)."
+      "deterministic": "Answered by Saffron Spoon’s built-in rules (no AI model used)."
     },
     "notice": {
       "title": "How this assistant works",
       "readOnly": "It only reads and drafts — it never orders, cancels, refunds, charges, sends or changes anything.",
       "gemini": "Questions are answered with Google Gemini. E-mail addresses and phone numbers are removed before anything is sent, and only the records needed for the answer are shared.",
-      "offline": "No AI model is connected, so answers come from KhaiKhai’s built-in rules and your own records.",
+      "offline": "No AI model is connected, so answers come from Saffron Spoon’s built-in rules and your own records.",
       "private": "Your chats are visible only to you. You can delete any chat.",
       "mistakes": "It can be wrong. Check important details on the linked pages.",
-      "geminiOff": "You have not allowed Google Gemini, so answers come from KhaiKhai’s built-in rules and your own records."
+      "geminiOff": "You have not allowed Google Gemini, so answers come from Saffron Spoon’s built-in rules and your own records."
     },
     "usage": "Questions used today: {used} of {limit}",
     "usageUnknown": "Today’s usage is unavailable.",
@@ -2119,7 +2119,7 @@
         },
         "noOrders": "You have no orders yet.",
         "recentIntro": "Your latest orders:",
-        "fallback": "I can help with your orders, deliveries, refunds, payments and how KhaiKhai works. Try asking about one of those.",
+        "fallback": "I can help with your orders, deliveries, refunds, payments and how Saffron Spoon works. Try asking about one of those.",
         "escalate": "Need a person? Open the order and message the kitchen — they decide on anything about your food.",
         "kitchenNote": "{kitchen} says — {title}: {body}"
       },
@@ -2181,12 +2181,12 @@
           "action": "a reviewer asked for changes"
         },
         "hygiene": "Today’s hygiene checklist is not done yet.",
-        "disclaimer": "This is guidance only — KhaiKhai’s review is not approval by any authority. When unsure, check with the issuing office."
+        "disclaimer": "This is guidance only — Saffron Spoon’s review is not approval by any authority. When unsure, check with the issuing office."
       },
       "marketing": {
         "noDishes": "Publish a few dishes first, then I can write promotional copy from them.",
-        "caption": "Draft: Home-cooked with love at {kitchen}, {city}! Try {dishes} — order fresh on KhaiKhai. #HomeCooked #KhaiKhai",
-        "note": "This is a draft for you to edit and post yourself — KhaiKhai does not publish anything."
+        "caption": "Draft: Home-cooked with love at {kitchen}, {city}! Try {dishes} — order fresh on Saffron Spoon. #HomeCooked #SaffronSpoon",
+        "note": "This is a draft for you to edit and post yourself — Saffron Spoon does not publish anything."
       },
       "operations": {
         "paused": "Your kitchen is currently not accepting orders (paused or closed).",
@@ -2331,7 +2331,7 @@
   "marketing": {
     "title": "Marketing studio",
     "intro": "Let the assistant draft a post about your real dishes, then edit it, copy it or download it as a text file.",
-    "notPublished": "Drafts only — KhaiKhai never posts anything for you. Copy the text and post it yourself.",
+    "notPublished": "Drafts only — Saffron Spoon never posts anything for you. Copy the text and post it yourself.",
     "newDraft": "New draft",
     "fields": {
       "channel": "Where will you post?",
@@ -2386,7 +2386,7 @@
   },
   "mcp": {
     "title": "Connect AI tools (MCP)",
-    "intro": "Let an MCP-compatible AI app (for example a desktop assistant) read your own KhaiKhai kitchens, menus and orders. Create a personal access token below and paste it into that app.",
+    "intro": "Let an MCP-compatible AI app (for example a desktop assistant) read your own Saffron Spoon kitchens, menus and orders. Create a personal access token below and paste it into that app.",
     "howTitle": "How to connect",
     "endpoint": "Server address (Streamable HTTP):",
     "header": "Send your token in this header:",
@@ -2495,7 +2495,7 @@
     },
     "disputes": {
       "title": "Disputes",
-      "intro": "Refunds the kitchen declined and the customer asked KhaiKhai to review. Online payments are simulated; cash refunds happen outside the platform.",
+      "intro": "Refunds the kitchen declined and the customer asked Saffron Spoon to review. Online payments are simulated; cash refunds happen outside the platform.",
       "customerReason": "Customer's reason",
       "kitchenNote": "Kitchen's note",
       "escalation": "Why the customer escalated",
@@ -2637,7 +2637,7 @@
       },
       "table": "Show as a table",
       "noSales": "No sales recorded yet.",
-      "note": "Days follow Bangladesh time (UTC+6). Payments and payouts on KhaiKhai are simulated until a real payment provider is connected, so sales are order values, not money received."
+      "note": "Days follow Bangladesh time (UTC+6). Payments and payouts on Saffron Spoon are simulated until a real payment provider is connected, so sales are order values, not money received."
     }
   },
   "notifications": {
@@ -2676,7 +2676,7 @@
     "howItWorks": {
       "eyebrow": "How it works",
       "title": "Home cooking, from a kitchen near you",
-      "intro": "KhaiKhai connects people who love home food with the home chefs and caterers who cook it.",
+      "intro": "Saffron Spoon connects people who love home food with the home chefs and caterers who cook it.",
       "s1": {
         "heading": "Find a kitchen",
         "body": "Browse dishes and kitchens by cuisine, area and diet. Every kitchen shows its menu, prices, hours and reviews from verified orders."
@@ -2691,7 +2691,7 @@
       },
       "s4": {
         "heading": "Review, reorder or ask for a refund",
-        "body": "After a completed order you can leave a review, reorder in one tap, or request a refund within 48 hours. If a kitchen declines, you can ask KhaiKhai to review it."
+        "body": "After a completed order you can leave a review, reorder in one tap, or request a refund within 48 hours. If a kitchen declines, you can ask Saffron Spoon to review it."
       },
       "s5": {
         "heading": "Catering",
@@ -2699,7 +2699,7 @@
       },
       "cta": {
         "discover": "Discover food",
-        "chef": "Cook with KhaiKhai"
+        "chef": "Cook with Saffron Spoon"
       }
     },
     "becomeAChef": {
@@ -2716,7 +2716,7 @@
       },
       "s3": {
         "heading": "Go live after a quick review",
-        "body": "Submit your kitchen for review. The KhaiKhai team checks it and makes it visible to customers — or sends it back with a note."
+        "body": "Submit your kitchen for review. The Saffron Spoon team checks it and makes it visible to customers — or sends it back with a note."
       },
       "s4": {
         "heading": "Tools that come with it",
@@ -2724,7 +2724,7 @@
       },
       "s5": {
         "heading": "What it costs",
-        "body": "KhaiKhai keeps a commission on the food subtotal of completed orders. The current rate and your exact earnings are always shown in your dashboard. See the Pricing page."
+        "body": "Saffron Spoon keeps a commission on the food subtotal of completed orders. The current rate and your exact earnings are always shown in your dashboard. See the Pricing page."
       },
       "cta": {
         "register": "Create your account",
@@ -2737,7 +2737,7 @@
       "intro": "No subscriptions and no hidden fees in this version.",
       "s1": {
         "heading": "For customers",
-        "body": "You pay the kitchen's menu price plus the kitchen's delivery fee, if you choose delivery. KhaiKhai adds no customer service fee."
+        "body": "You pay the kitchen's menu price plus the kitchen's delivery fee, if you choose delivery. Saffron Spoon adds no customer service fee."
       },
       "s2": {
         "heading": "For kitchens",
@@ -2757,11 +2757,11 @@
     },
     "about": {
       "eyebrow": "About",
-      "title": "About KhaiKhai AI",
-      "intro": "খাইখাই — “let's eat” — is a marketplace and business toolkit for home chefs and caterers, starting in Bangladesh and open to kitchens abroad.",
+      "title": "About Saffron Spoon",
+      "intro": "Saffron Spoon is a marketplace and business toolkit for home chefs and caterers, starting in Bangladesh and open to kitchens abroad.",
       "s1": {
         "heading": "Why we exist",
-        "body": "Great home cooks often run their business through phone calls and chat messages. KhaiKhai gives them a proper shop window, order management and simple business tools, in Bengali and English."
+        "body": "Great home cooks often run their business through phone calls and chat messages. Saffron Spoon gives them a proper shop window, order management and simple business tools, in Bengali and English."
       },
       "s2": {
         "heading": "AI that helps, never decides alone",
@@ -2789,11 +2789,11 @@
       },
       "s2": {
         "heading": "If you and a kitchen disagree",
-        "body": "If a kitchen declines your refund, use “Ask KhaiKhai to review” on the order. Our team reviews it and both sides see the decision."
+        "body": "If a kitchen declines your refund, use “Ask Saffron Spoon to review” on the order. Our team reviews it and both sides see the decision."
       },
       "s3": {
         "heading": "Everything else",
-        "body": "A public support email and phone line will be published before launch. Until then, signed-in users can ask the AI assistant for help with how KhaiKhai works."
+        "body": "A public support email and phone line will be published before launch. Until then, signed-in users can ask the AI assistant for help with how Saffron Spoon works."
       },
       "cta": {
         "orders": "Go to your orders",
@@ -2804,7 +2804,7 @@
   "demo": {
     "eyebrow": "Try it",
     "title": "Explore the demo",
-    "intro": "Look around KhaiKhai with a synthetic demo account — no sign-up needed.",
+    "intro": "Look around Saffron Spoon with a synthetic demo account — no sign-up needed.",
     "point1": "Demo accounts and sample kitchens are fictional and marked “Sample”. Do not enter real personal details.",
     "point2": "Payments are simulated: no real money moves and nothing is delivered.",
     "point3": "Demo accounts are shared and their activity is reset from time to time.",
