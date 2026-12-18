@@ -7,6 +7,7 @@ import { CollectionsSection } from "@/components/marketing/collections-section";
 import { DiscoverySection, type Craving } from "@/components/marketing/discovery-section";
 import { CateringSection } from "@/components/marketing/catering-section";
 import { HowItWorksSection } from "@/components/marketing/how-it-works-section";
+import { DeliverySection } from "@/components/marketing/delivery-section";
 import { TrustSection } from "@/components/marketing/trust-section";
 import { ChefInviteSection } from "@/components/marketing/chef-invite-section";
 import { FinalCtaSection } from "@/components/marketing/final-cta-section";
@@ -47,6 +48,7 @@ export default async function HomePage() {
       />
       <CateringSection />
       <HowItWorksSection />
+      <DeliverySection />
       <TrustSection />
       <ChefInviteSection />
       <FinalCtaSection />

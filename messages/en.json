@@ -222,6 +222,29 @@
         }
       }
     },
+    "delivery": {
+      "eyebrow": "Delivery, step by step",
+      "title": "Follow your order from their kitchen to your door",
+      "note": "Illustration. Delivery tracking on KhaiKhai is simulated until a real delivery partner is connected.",
+      "steps": {
+        "placed": {
+          "title": "Order placed",
+          "body": "The kitchen confirms your order and your pickup or delivery time."
+        },
+        "cooking": {
+          "title": "Cooking",
+          "body": "Your meal is made fresh in a real home kitchen."
+        },
+        "onTheWay": {
+          "title": "On the way",
+          "body": "The kitchen’s own rider or a delivery partner sets off with it."
+        },
+        "delivered": {
+          "title": "Delivered",
+          "body": "Enjoy it warm at home."
+        }
+      }
+    },
     "trust": {
       "eyebrow": "Trust, by design",
       "title": "Honest food deserves an honest platform",

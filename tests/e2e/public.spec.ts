@@ -85,7 +85,7 @@ test.describe("homepage", () => {
 
   test("all homepage sections are present in order", async ({ page }) => {
     await page.goto("/");
-    const ids = ["hero-title", "story-title", "collections-title", "discovery-title", "catering-title", "how-title", "trust-title", "chef-title", "final-title"];
+    const ids = ["hero-title", "story-title", "collections-title", "discovery-title", "catering-title", "how-title", "delivery-title", "trust-title", "chef-title", "final-title"];
     for (const id of ids) await expect(page.locator(`#${id}`)).toHaveCount(1);
   });
 

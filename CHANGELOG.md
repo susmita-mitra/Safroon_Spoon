@@ -4,6 +4,16 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Landing redesign (2026-12-18, local; no migrations)
+- **Purple / lavender / white** palette site-wide (contrast pairs re-asserted).
+- **Cinematic 3D hero**: chicken burger, pizza and sushi (procedural R3F) float around a gradient sans headline,
+  follow the pointer, spin and drift apart on scroll (GSAP). No canvas under reduced motion / without WebGL.
+- **Header**: transparent over the hero, dot-prefixed links with text-roll hover, Sign in link + Order food pill.
+- **Delivery section**: a 3D scooter rides from kitchen to house as you scroll while the order-status timeline
+  lights up; labelled as an illustration (tracking stays simulated).
+- Decorative food-emoji cursor trail on marketing pages (fine pointer, motion-safe).
+- Fixes: hero CTAs could stay invisible (scroll tween recorded the intro state); e2e waits for full hydration.
+
 ### CMS + completion pass (2026-12-16, local; migration 0028 live since 2026-12-16)
 - **CMS** `/app/admin/content` (`0028 content_overrides`, permission `admin.content.manage` for platform + super admins):
   edit any site text in English and Bengali without code; merged over the bundled messages per request (30 s cache);
