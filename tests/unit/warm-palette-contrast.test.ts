@@ -24,33 +24,38 @@ const ratio = (a: string, b: string) => {
   const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
 };
-const NIGHT = "#0d2419";
-const NIGHT2 = "#143826";
+const NIGHT = "#1c1033";
+const NIGHT2 = "#2b1850";
 
 describe("warm palette contrast", () => {
   it.each([
-    ["cream on night", "#fdf6e8", NIGHT, 4.5],
-    ["cream on night-2", "#fdf6e8", NIGHT2, 4.5],
-    ["cream-muted on night", "#e6d9bf", NIGHT, 4.5],
-    ["cream-muted on night-2", "#e6d9bf", NIGHT2, 4.5],
-    ["saffron on night", "#f5b23d", NIGHT, 4.5],
-    ["night on saffron (button)", NIGHT, "#f5b23d", 4.5],
-    ["gradient start on night (large text)", "#f7c548", NIGHT, 3],
-    ["gradient end on night (large text)", "#e4572e", NIGHT, 3],
+    ["cream on night", "#faf7ff", NIGHT, 4.5],
+    ["cream on night-2", "#faf7ff", NIGHT2, 4.5],
+    ["cream-muted on night", "#d9cff0", NIGHT, 4.5],
+    ["cream-muted on night-2", "#d9cff0", NIGHT2, 4.5],
+    ["saffron on night", "#c4a8ff", NIGHT, 4.5],
+    ["night on saffron (button)", NIGHT, "#c4a8ff", 4.5],
+    ["gradient start on night (large text)", "#c4a8ff", NIGHT, 3],
+    ["gradient end on night (large text)", "#e879f9", NIGHT, 3],
+    // Hero gradient headline stops on the lavender hero end (large text)
+    ["hero grad #faf7ff on night-2", "#faf7ff", NIGHT2, 4.5],
+    ["hero grad #c4a8ff on night-2", "#c4a8ff", NIGHT2, 4.5],
+    ["hero grad #f0abfc on night-2", "#f0abfc", NIGHT2, 4.5],
+    ["hero grad #ddd0fa on night-2", "#ddd0fa", NIGHT2, 4.5],
     // Emerald & Gold luxe (2026-12-10)
-    ["cream on ink", "#fdf6e8", "#0b1410", 4.5],
-    ["cream-muted on ink", "#e6d9bf", "#0b1410", 4.5],
-    ["gold on ink", "#c9a45c", "#0b1410", 4.5],
-    ["gold on night", "#c9a45c", NIGHT, 4.5],
-    ["gold-soft on ink", "#e5cf9f", "#0b1410", 4.5],
-    ["gold foil darkest stop on ink (large text)", "#b88f45", "#0b1410", 3],
+    ["cream on ink", "#faf7ff", "#120a20", 4.5],
+    ["cream-muted on ink", "#d9cff0", "#120a20", 4.5],
+    ["gold on ink", "#b49be6", "#120a20", 4.5],
+    ["gold on night", "#b49be6", NIGHT, 4.5],
+    ["gold-soft on ink", "#ddd0fa", "#120a20", 4.5],
+    ["gold foil darkest stop on ink (large text)", "#9f86dc", "#120a20", 3],
   ])("%s ≥ %s", (_name, fg, bg, min) => {
     expect(ratio(fg as string, bg as string)).toBeGreaterThanOrEqual(min as number);
   });
 
   it.each(["primary", "foreground", "muted-foreground"])("%s token on turmeric passes AA", (token) => {
     const t = tokenLum(token);
-    const bg = lum("#f9e2ad");
+    const bg = lum("#ebe3ff");
     const [hi, lo] = [t, bg].sort((x, y) => y - x);
     expect((hi + 0.05) / (lo + 0.05)).toBeGreaterThanOrEqual(4.5);
   });

@@ -9,6 +9,14 @@ import { expect, test, type Page } from "@playwright/test";
 async function gotoSettled(page: Page, path = "/") {
   await page.goto(path);
   await page.waitForLoadState("networkidle");
+  // Wait for React to hydrate the LAST section (the page hydrates in pieces): clicks before
+  // that hit server markup, and the pinned story section only gets its scroll spacer once
+  // hydrated — a late spacer shifts the page mid-click.
+  await page.waitForFunction(() => {
+    const all = document.querySelectorAll("main section");
+    const el = all[all.length - 1];
+    return !!el && Object.keys(el).some((k) => k.startsWith("__reactFiber"));
+  });
   await page.evaluate(async () => {
     await document.fonts.ready;
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));

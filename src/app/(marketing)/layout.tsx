@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
+import { FoodCursor } from "@/components/motion/food-cursor";
 import { getSession } from "@/lib/auth/session";
 import { getCartCount } from "@/server/orders/queries";
 
@@ -17,6 +18,7 @@ export default async function MarketingLayout({ children }: LayoutProps<"/">) {
         {t("skipToContent")}
       </a>
       <SmoothScroll />
+      <FoodCursor />
       <SiteHeader user={user} />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         {children}

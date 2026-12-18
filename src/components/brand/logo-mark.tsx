@@ -6,9 +6,9 @@ import type { SVGProps } from "react";
  * Brand hexes are sRGB conversions of the OKLCH tokens in globals.css.
  */
 export const BRAND_HEX = {
-  forest: "#1b412e",
-  forestDeep: "#0a2015",
-  ivory: "#faf6ee",
+  forest: "#2b1850",
+  forestDeep: "#160c29",
+  ivory: "#faf7ff",
   terracotta: "#c45e39",
   terracottaDeep: "#a94c2e",
   saffron: "#ebb353",

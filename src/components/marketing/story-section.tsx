@@ -77,7 +77,7 @@ export function StorySection({ eyebrow, title, chapters }: { eyebrow: string; ti
       id="story"
       aria-labelledby="story-title"
       data-gsap="story"
-      className="relative overflow-hidden bg-[linear-gradient(180deg,#fbecc9_0%,var(--color-background)_70%)] py-24 lg:flex lg:min-h-svh lg:items-center lg:py-0"
+      className="relative overflow-hidden bg-[linear-gradient(180deg,#f3edff_0%,var(--color-background)_70%)] py-24 lg:flex lg:min-h-svh lg:items-center lg:py-0"
     >
       <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <div>

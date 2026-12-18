@@ -20,7 +20,8 @@
     "language": "ভাষা",
     "primary": "প্রধান নেভিগেশন",
     "openMenu": "মেনু খুলুন",
-    "cart": "{count, plural, =0 {কার্ট, খালি} other {কার্ট, #টি আইটেম}}"
+    "cart": "{count, plural, =0 {কার্ট, খালি} other {কার্ট, #টি আইটেম}}",
+    "orderFood": "খাবার অর্ডার করুন"
   },
   "appNav": {
     "overview": "সারসংক্ষেপ",
@@ -75,8 +76,19 @@
       "ctaDiscover": "খাবার খুঁজুন",
       "ctaChef": "শেফ হোন",
       "scrollHint": "নিচে স্ক্রল করুন",
-      "cities": "ঢাকা · লন্ডন · টরন্টো",
-      "chapter": "০১ — ঘরের স্বাদ"
+      "cities": "ঢাকা · লন্ডন · টরন্টো"
+    },
+    "city": {
+      "chaptersLabel": "একটি অংশে যান",
+      "chapters": {
+        "story": "গল্প",
+        "collections": "সংগ্রহ",
+        "discovery": "পছন্দের খাবার",
+        "catering": "ক্যাটারিং",
+        "how": "কীভাবে কাজ করে",
+        "trust": "বিশ্বাস",
+        "chef": "শেফদের জন্য"
+      }
     },
     "story": {
       "eyebrow": "খাবার যেভাবে আপনার কাছে পৌঁছায়",

@@ -20,7 +20,8 @@
     "language": "Language",
     "primary": "Main navigation",
     "openMenu": "Open menu",
-    "cart": "{count, plural, =0 {Cart, empty} one {Cart, # item} other {Cart, # items}}"
+    "cart": "{count, plural, =0 {Cart, empty} one {Cart, # item} other {Cart, # items}}",
+    "orderFood": "Order food"
   },
   "appNav": {
     "overview": "Overview",
@@ -75,8 +76,19 @@
       "ctaDiscover": "Discover food",
       "ctaChef": "Become a chef",
       "scrollHint": "Scroll to explore",
-      "cities": "Dhaka · London · Toronto",
-      "chapter": "01 — A taste of home"
+      "cities": "Dhaka · London · Toronto"
+    },
+    "city": {
+      "chaptersLabel": "Jump to a section",
+      "chapters": {
+        "story": "Story",
+        "collections": "Collections",
+        "discovery": "Cravings",
+        "catering": "Catering",
+        "how": "How it works",
+        "trust": "Trust",
+        "chef": "For chefs"
+      }
     },
     "story": {
       "eyebrow": "How a meal finds you",

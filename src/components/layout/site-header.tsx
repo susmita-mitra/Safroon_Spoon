@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
-import { Menu, LayoutDashboard, LogOut, ShoppingBag } from "lucide-react";
+import { ArrowRight, Menu, LayoutDashboard, LogOut, ShoppingBag } from "lucide-react";
 import { Wordmark } from "@/components/brand/wordmark";
 import { Button } from "@/components/ui/button";
 import {
@@ -43,12 +43,10 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
   const [open, setOpen] = useState(false);
 
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
-  // Every marketing page except these opens on a dark (ink / emerald) hero, so at the top
-  // of the page the header uses light text. The homepage gets a solid emerald bar above its
-  // gold stage; the other pages keep the bar transparent over their dark photo hero.
+  // Every marketing page except these opens on a dark (night / ink) hero, so at the top of
+  // the page the header floats transparently over it with light text.
   const lightTop = LIGHT_TOP_ROUTES.some((r) => pathname === r || pathname.startsWith(`${r}/`));
   const inverse = !lightTop && !scrolled;
-  const solidInverse = pathname === "/";
 
   return (
     <header
@@ -57,10 +55,8 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
       className={cn(
         "fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,backdrop-filter] duration-300 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-4 motion-safe:duration-500",
         inverse
-          ? solidInverse
-            ? "bg-night"
-            : // A soft ink scrim keeps the light nav legible over any hero photo.
-              "bg-gradient-to-b from-ink/85 via-ink/50 to-transparent"
+          ? // A soft ink scrim keeps the light nav legible over any hero.
+            "bg-gradient-to-b from-ink/80 via-ink/35 to-transparent"
           : scrolled
             ? "bg-background/85 shadow-soft backdrop-blur-md supports-[backdrop-filter]:bg-background/70"
             : "bg-transparent",
@@ -73,7 +69,7 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
         </Link>
 
         <nav aria-label={t("nav.primary")} className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-2">
             {PUBLIC_NAV.filter((i) => i.key !== "home").map((item) => {
               const active = isActive(pathname, item.href);
               return (
@@ -82,9 +78,10 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "relative rounded-full px-3 py-2 text-sm font-medium transition-colors duration-fast",
-                      // Premium hover: an underline grows from the centre (motion-safe).
-                      "after:pointer-events-none after:absolute after:inset-x-3 after:bottom-1 after:h-px after:origin-center after:scale-x-0 after:bg-current after:transition-transform after:duration-300 motion-safe:hover:after:scale-x-100",
+                      "kk-nav-link group/nav relative inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[15px] font-medium transition-colors duration-fast",
+                      // Hover: the label rolls up into a lavender copy and a gradient underline
+                      // grows from the centre (CSS in globals.css; static under reduced motion).
+                      inverse && "kk-nav-inverse",
                       inverse
                         ? active
                           ? "text-night"
@@ -101,7 +98,11 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
                         transition={{ type: "spring", stiffness: 400, damping: 34 }}
                       />
                     ) : null}
-                    {t(`nav.${item.key}`)}
+                    <span aria-hidden className="size-1 rounded-full bg-current" />
+                    <span className="kk-nav-roll">
+                      <span>{t(`nav.${item.key}`)}</span>
+                      <span aria-hidden className="kk-nav-roll-copy">{t(`nav.${item.key}`)}</span>
+                    </span>
                   </Link>
                 </li>
               );
@@ -146,10 +147,29 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
               </form>
             </>
           ) : (
-            <Button asChild size="lg" className={cn("rounded-full px-5", inverse && "bg-saffron text-night hover:bg-saffron/90")}>
-              <Link href="/login">{t("nav.signIn")}</Link>
-            </Button>
+            <Link
+              href="/login"
+              className={cn(
+                "rounded-full px-2 py-2 text-[15px] font-semibold transition-colors hover:underline hover:underline-offset-4",
+                inverse ? "text-saffron hover:text-gold-soft" : "text-primary",
+              )}
+            >
+              {t("nav.signIn")}
+            </Link>
           )}
+          {/* Primary action: a pill with a round arrow badge that turns on hover. */}
+          <Link
+            href="/discover"
+            className={cn(
+              "group/order inline-flex items-center gap-3 rounded-full py-1.5 pr-5 pl-1.5 text-[15px] font-semibold transition-colors",
+              inverse ? "bg-white/10 text-cream ring-1 ring-white/20 backdrop-blur-md hover:bg-white/15" : "bg-primary text-primary-foreground hover:bg-primary/90",
+            )}
+          >
+            <span aria-hidden className={cn("grid size-9 place-items-center rounded-full transition-transform duration-300 motion-safe:group-hover/order:-rotate-45", inverse ? "bg-saffron text-night" : "bg-primary-foreground text-primary")}>
+              <ArrowRight className="size-4" />
+            </span>
+            {t("nav.orderFood")}
+          </Link>
         </div>
 
         <Sheet open={open} onOpenChange={setOpen}>
@@ -190,6 +210,12 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
             </nav>
             <div className="mt-auto space-y-4 p-4">
               <LocaleSwitcher />
+              <Button asChild size="lg" variant="secondary" className="w-full rounded-full">
+                <Link href="/discover" onClick={() => setOpen(false)}>
+                  {t("nav.orderFood")}
+                  <ArrowRight data-icon="inline-end" />
+                </Link>
+              </Button>
               {user ? (
                 <div className="flex flex-col gap-2">
                   <Button asChild size="lg" className="rounded-full">
