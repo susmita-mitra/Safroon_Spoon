@@ -1,23 +1,33 @@
 import { ImageResponse } from "next/og";
-import { BRAND_HEX } from "@/components/brand/logo-mark";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
-/** iOS home-screen icon: full-bleed forest tile (iOS applies its own corner mask). */
+/** iOS home-screen icon: Spoonie's face on a full-bleed purple tile (iOS applies its own corner mask). */
 export default function AppleIcon() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: BRAND_HEX.forest }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "linear-gradient(135deg, #3a1f6b, #1c1033)" }}>
         <svg width="180" height="180" viewBox="0 0 64 64">
-          <g fill="none" stroke={BRAND_HEX.saffron} strokeWidth="3.2" strokeLinecap="round">
-            <path d="M23 25c-3.2-3.6 3.2-5.6 0-9.6" />
-            <path d="M32 24c-3.6-4 3.6-6.4 0-11" />
-            <path d="M41 25c-3.2-3.6 3.2-5.6 0-9.6" />
+          <g transform="translate(32 33) scale(1.08) translate(-32 -33)">
+          <rect x="29.5" y="47" width="5" height="12" rx="2.5" fill="#c4a8ff" />
+          <circle cx="32" cy="37" r="14.5" fill="#f5b23d" />
+          <circle cx="32" cy="41" r="11" fill="#e99a2a" opacity="0.45" />
+          <ellipse cx="26.4" cy="31" rx="2.4" ry="4" fill="#ffffff" opacity="0.35" transform="rotate(-22 26.4 31)" />
+          <ellipse cx="27" cy="37" rx="2.2" ry="2.9" fill="#1c1033" />
+          <ellipse cx="37" cy="37" rx="2.2" ry="2.9" fill="#1c1033" />
+          <circle cx="27.8" cy="35.9" r="0.8" fill="#ffffff" />
+          <circle cx="37.8" cy="35.9" r="0.8" fill="#ffffff" />
+          <ellipse cx="23" cy="42.3" rx="2.6" ry="1.5" fill="#f0643c" opacity="0.5" />
+          <ellipse cx="41" cy="42.3" rx="2.6" ry="1.5" fill="#f0643c" opacity="0.5" />
+          <path d="M27.5 42.2q4.5 4.6 9 0" fill="none" stroke="#1c1033" strokeWidth="2.2" strokeLinecap="round" />
+          <circle cx="25" cy="16.5" r="6.5" fill="#faf7ff" />
+          <circle cx="32" cy="12.5" r="7.5" fill="#faf7ff" />
+          <circle cx="39" cy="16.5" r="6.5" fill="#faf7ff" />
+          <rect x="22.5" y="16" width="19" height="9" rx="2.5" fill="#faf7ff" />
+          <rect x="22.5" y="22.5" width="19" height="3" rx="1.5" fill="#e4d8ff" />
+          <path d="M52 8l1.5 3.8 3.8 1.5-3.8 1.5L52 18.6l-1.5-3.8-3.8-1.5 3.8-1.5z" fill="#ffd98a" />
           </g>
-          <path d="M12 33h40a20 18 0 0 1-40 0Z" fill={BRAND_HEX.ivory} />
-          <rect x="9.5" y="30" width="45" height="5" rx="2.5" fill={BRAND_HEX.terracotta} />
-          <rect x="25" y="49.5" width="14" height="3.5" rx="1.75" fill={BRAND_HEX.ivory} />
         </svg>
       </div>
     ),
