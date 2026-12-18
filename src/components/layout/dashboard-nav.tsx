@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { BookOpen, CalendarClock, ChefHat, Calculator, ClipboardCheck, ShieldCheck, HandPlatter, Heart, LayoutDashboard, MapPin, PartyPopper, Receipt, Store, Truck, MessagesSquare, Users, Wallet, ChartColumn, Bot, Lightbulb, Megaphone, Bell, Gauge, Scale, ScrollText, PenLine } from "lucide-react";
+import { BookOpen, CalendarClock, ChefHat, Calculator, ClipboardCheck, ShieldCheck, HandPlatter, Heart, LayoutDashboard, MapPin, PartyPopper, Receipt, Store, Truck, MessagesSquare, Users, Wallet, ChartColumn, Bot, Lightbulb, Megaphone, Bell, Gauge, Scale, ScrollText, PenLine, ImageIcon, ChartLine } from "lucide-react";
 import type { DashboardNavItem } from "@/config/dashboard-nav";
 import { cn } from "@/lib/utils";
 
@@ -34,6 +34,8 @@ const ICONS = {
   disputes: Scale,
   audit: ScrollText,
   content: PenLine,
+  images: ImageIcon,
+  analytics: ChartLine,
 } as const;
 
 /** Longest matching href wins, so /app/kitchen/orders doesn't also light up /app/kitchen. */

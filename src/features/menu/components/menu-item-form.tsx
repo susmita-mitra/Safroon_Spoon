@@ -8,7 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { FormAlert } from "@/features/auth/components/form-bits";
-import { suggestAllergens, type AllergenHint } from "../allergen-hints";
+import { suggestAllergens, type AllergenKey } from "../allergen-hints";
+import { suggestAllergensAction, type AllergenSuggestResult, type SuggestedAllergen } from "../allergen-actions";
 import { saveMenuItemAction, type MenuFormState, type MenuItemInput } from "../actions";
 import { cn } from "@/lib/utils";
 
@@ -83,11 +84,26 @@ export function MenuItemForm({
   const [ingredientsText, setIngredientsText] = useState(initial.ingredients.join(", "));
   const [pending, start] = useTransition();
   const [state, setState] = useState<MenuFormState | null>(null);
-  const [hints, setHints] = useState<AllergenHint[] | null>(null);
+  const [hints, setHints] = useState<SuggestedAllergen[] | null>(null);
   const allergenLabel = (key: string) => allergens.find((a) => a.key === key)?.label ?? key;
+  const [suggesting, startSuggest] = useTransition();
+  const [aiState, setAiState] = useState<AllergenSuggestResult["ai"] | null>(null);
   const suggest = () => {
-    const text = [v.name, v.nameBn, v.description, v.descriptionBn, ingredientsText].join("\n");
-    setHints(suggestAllergens(text, allergens.map((a) => a.key), v.allergens));
+    const known = new Set(allergens.map((a) => a.key));
+    const fields = { name: v.name, nameBn: v.nameBn, description: v.description, descriptionBn: v.descriptionBn, ingredients: ingredientsText.slice(0, 4000) };
+    const already = v.allergens.filter((k) => known.has(k)) as AllergenKey[];
+    startSuggest(async () => {
+      const res = await suggestAllergensAction({ ...fields, already }).catch(() => null);
+      if (res?.ok) {
+        setHints(res.hints.filter((h) => known.has(h.key)));
+        setAiState(res.ai);
+      } else {
+        // Offline / server error: the keyword check still works in the browser.
+        const text = Object.values(fields).join("\n");
+        setHints(suggestAllergens(text, [...known], v.allergens).map((h) => ({ ...h, source: "words" as const })));
+        setAiState("failed");
+      }
+    });
   };
   const set = <K extends keyof MenuItemInput>(k: K, val: MenuItemInput[K]) => {
     setState(null);
@@ -185,8 +201,8 @@ export function MenuItemForm({
         <p className="text-xs text-muted-foreground">{t("declaredNote")}</p>
         <Field label={t("ingredients")} hint={t("ingredientsHint")}>{(id, d) => <Textarea id={id} aria-describedby={d} value={ingredientsText} rows={2} onChange={(e) => { setState(null); setIngredientsText(e.target.value); }} className="rounded-xl bg-card text-base" />}</Field>
         <div className="space-y-3 rounded-2xl bg-background p-4 ring-1 ring-border">
-          <Button type="button" variant="outline" size="sm" onClick={suggest} className="rounded-full">
-            <Sparkles aria-hidden className="size-4" /> {t("suggestAllergens")}
+          <Button type="button" variant="outline" size="sm" onClick={suggest} disabled={suggesting} aria-busy={suggesting} className="rounded-full">
+            {suggesting ? <Loader2 aria-hidden className="size-4 animate-spin" /> : <Sparkles aria-hidden className="size-4" />} {t("suggestAllergens")}
           </Button>
           <div role="status" className="space-y-2 text-sm">
             {hints === null ? null : hints.length === 0 ? (
@@ -197,7 +213,7 @@ export function MenuItemForm({
                 <ul className="flex flex-wrap gap-2">
                   {hints.map((h) => (
                     <li key={h.key} className="rounded-full bg-accent px-3 py-1 text-accent-foreground">
-                      {allergenLabel(h.key)} <span className="text-muted-foreground">· “{h.because}”</span>
+                      {allergenLabel(h.key)} <span className="text-muted-foreground">· {h.source === "ai" ? `${t("suggestByAi")}: ${h.because}` : `“${h.because}”`}</span>
                     </li>
                   ))}
                 </ul>
@@ -215,6 +231,7 @@ export function MenuItemForm({
               </>
             )}
           </div>
+          {aiState && aiState !== "used" ? <p className="text-xs text-muted-foreground">{t(`suggestAi.${aiState}`)}</p> : null}
           <p className="text-xs text-muted-foreground">{t("suggestNote")}</p>
         </div>
       </section>

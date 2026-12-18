@@ -7,9 +7,11 @@
  * Keys match the `allergens` reference table (EU/UK 14).
  */
 
-type AllergenKey =
-  | "gluten" | "crustaceans" | "eggs" | "fish" | "peanuts" | "soy" | "milk"
-  | "tree_nuts" | "celery" | "mustard" | "sesame" | "sulphites" | "lupin" | "molluscs";
+export const ALLERGEN_KEYS = [
+  "gluten", "crustaceans", "eggs", "fish", "peanuts", "soy", "milk",
+  "tree_nuts", "celery", "mustard", "sesame", "sulphites", "lupin", "molluscs",
+] as const;
+export type AllergenKey = (typeof ALLERGEN_KEYS)[number];
 
 /** Latin-script words (matched as whole words, plural "s"/"es" allowed). */
 const LATIN: Record<AllergenKey, string[]> = {

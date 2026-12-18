@@ -193,7 +193,7 @@ export function HeroStage({
         {/* Centre: the dish + 3D ingredient ring */}
         <div className="relative mx-auto aspect-square w-[min(66vw,40svh)] self-center lg:w-full lg:max-w-[30rem]">
           {tier !== "static" ? (
-            <div aria-hidden className={cn("absolute -inset-[60%] transition-opacity duration-cinematic", ready ? "opacity-100" : "opacity-0")}>
+            <div aria-hidden className={cn("pointer-events-none absolute -inset-[60%] transition-opacity duration-cinematic", ready ? "opacity-100" : "opacity-0")}>
               <IngredientScene tier={tier} active={inView} progress={progress} onReady={() => setReady(true)} />
             </div>
           ) : null}

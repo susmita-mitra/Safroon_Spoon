@@ -9,7 +9,7 @@ export interface DashboardNavItem {
   key: string;
   href: string;
   requires: Permission | null;
-  icon: "overview" | "orders" | "saved" | "addresses" | "kitchenOrders" | "kitchen" | "availability" | "menu" | "catering" | "cateringRequests" | "pricing" | "compliance" | "review" | "delivery" | "messages" | "customers" | "earnings" | "revenue" | "ai" | "knowledge" | "marketing" | "notifications" | "admin" | "disputes" | "audit" | "content";
+  icon: "overview" | "orders" | "saved" | "addresses" | "kitchenOrders" | "kitchen" | "availability" | "menu" | "catering" | "cateringRequests" | "pricing" | "compliance" | "review" | "delivery" | "messages" | "customers" | "earnings" | "revenue" | "ai" | "knowledge" | "marketing" | "notifications" | "admin" | "disputes" | "audit" | "content" | "images" | "analytics";
 }
 
 export const DASHBOARD_NAV: readonly { group: "account" | "kitchen" | "admin"; items: readonly DashboardNavItem[] }[] = [
@@ -52,6 +52,8 @@ export const DASHBOARD_NAV: readonly { group: "account" | "kitchen" | "admin"; i
       { key: "adminDisputes", href: "/app/admin/disputes", requires: "admin.disputes.manage", icon: "disputes" },
       { key: "adminUsers", href: "/app/admin/users", requires: "admin.users.manage", icon: "customers" },
       { key: "adminContent", href: "/app/admin/content", requires: "admin.content.manage", icon: "content" },
+      { key: "adminImages", href: "/app/admin/images", requires: "admin.content.manage", icon: "images" },
+      { key: "adminAnalytics", href: "/app/admin/analytics", requires: "admin.reports.view", icon: "analytics" },
       { key: "adminAudit", href: "/app/admin/audit", requires: "admin.audit.view", icon: "audit" },
       { key: "complianceReview", href: "/app/admin/compliance", requires: "admin.documents.review", icon: "review" },
       { key: "revenue", href: "/app/admin/revenue", requires: "admin.reports.view", icon: "revenue" },

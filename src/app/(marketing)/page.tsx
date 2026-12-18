@@ -13,22 +13,24 @@ import { ChefInviteSection } from "@/components/marketing/chef-invite-section";
 import { FinalCtaSection } from "@/components/marketing/final-cta-section";
 import { CRAVINGS, STORY_CHAPTERS } from "@/content/home";
 import { CRAVING_PHOTOS, STORY_PHOTOS } from "@/content/site-photos";
+import { getImageResolver } from "@/server/cms/images";
 
 /** Cinematic homepage — the 15 elements of spec §3.3 (footer comes from the layout). */
 export default async function HomePage() {
   const t = await getTranslations("home");
+  const img = await getImageResolver();
   const chapters = STORY_CHAPTERS.map((k) => ({
     key: k,
     title: t(`story.chapters.${k}.title`),
     body: t(`story.chapters.${k}.body`),
-    photo: STORY_PHOTOS[k].src,
+    photo: img(STORY_PHOTOS[k].src),
   }));
   const cravings: Craving[] = CRAVINGS.map((k) => ({
     key: k,
     label: t(`discovery.cravings.${k}.label`),
     body: t(`discovery.cravings.${k}.body`),
     query: t(`discovery.cravings.${k}.query`),
-    photo: CRAVING_PHOTOS[k].src,
+    photo: img(CRAVING_PHOTOS[k].src),
   }));
 
   return (

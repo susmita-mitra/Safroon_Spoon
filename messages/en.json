@@ -993,7 +993,9 @@
       "adminDisputes": "Disputes",
       "adminUsers": "Users & roles",
       "adminAudit": "Audit log",
-      "adminContent": "Site content (CMS)"
+      "adminContent": "Site content (CMS)",
+      "adminImages": "Site photos (CMS)",
+      "adminAnalytics": "Analytics"
     },
     "kitchen": {
       "title": "Kitchen settings",
@@ -1172,7 +1174,14 @@
         "weekdaysHint": "Leave all off to allow every day.",
         "save": "Save changes",
         "create": "Create draft",
-        "saved": "Saved."
+        "saved": "Saved.",
+        "suggestByAi": "AI",
+        "suggestAi": {
+          "no_key": "AI (Gemini) is not set up on this site, so only the built-in word check ran.",
+          "no_consent": "Only the built-in word check ran. Turn on Gemini in AI assistant → Settings for smarter suggestions.",
+          "quota": "Today's AI limit is reached, so only the built-in word check ran.",
+          "failed": "AI could not answer just now, so only the built-in word check ran."
+        }
       },
       "categories": {
         "title": "Categories",
@@ -2580,6 +2589,55 @@
         "unknownKey": "This text no longer exists in the app.",
         "placeholders": "Keep the same {words in braces} as the original text."
       }
+    },
+    "images": {
+      "title": "Site photos",
+      "intro": "Swap the photos on the homepage and page headers without code. Upload a new photo for a slot and it replaces the default everywhere that slot appears (within about 30 seconds).",
+      "rules": "JPEG, PNG or WebP, up to 5 MB. Use photos you own or have a licence for, with no identifiable faces unless you have consent, and follow the content policy (our own photos show chicken, mutton, fish or vegetarian dishes).",
+      "groups": {
+        "heroDishes": "Homepage hero dishes",
+        "sitePhotos": "Homepage and page-header photos"
+      },
+      "choose": "Choose a photo",
+      "upload": "Upload and replace",
+      "reset": "Back to default",
+      "edited": "Replaced",
+      "saved": "Photo replaced.",
+      "errors": {
+        "generic": "Something went wrong. Please try again.",
+        "notConfigured": "The service is not configured yet.",
+        "signInRequired": "Please sign in again.",
+        "forbidden": "You do not have permission to change site photos.",
+        "invalid": "This photo slot does not exist.",
+        "fileType": "Choose a JPEG, PNG or WebP image.",
+        "fileSize": "The photo must be 5 MB or smaller.",
+        "upload": "The upload failed. Please try again."
+      },
+      "resetDone": "Back to the default photo."
+    },
+    "analytics": {
+      "title": "Analytics",
+      "intro": "Orders and sign-ups per day, and monthly sales per currency. Download any of it as CSV for a spreadsheet.",
+      "unavailable": "Analytics are not available right now. If the database update 0029 has not been applied yet, apply it first.",
+      "range": "Date range",
+      "days": "{count} days",
+      "csvDaily": "Daily figures (CSV)",
+      "csvRevenue": "Monthly sales (CSV)",
+      "kpi": {
+        "orders": "Orders",
+        "completed": "Completed",
+        "cancelled": "Cancelled or rejected",
+        "newUsers": "New sign-ups"
+      },
+      "chart": {
+        "orders": "Orders per day",
+        "newUsers": "New sign-ups per day",
+        "sales": "Gross sales per month ({currency})",
+        "salesTotal": "Gross sales"
+      },
+      "table": "Show as a table",
+      "noSales": "No sales recorded yet.",
+      "note": "Days follow Bangladesh time (UTC+6). Payments and payouts on KhaiKhai are simulated until a real payment provider is connected, so sales are order values, not money received."
     }
   },
   "notifications": {

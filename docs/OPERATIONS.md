@@ -30,13 +30,27 @@ Remove it with `select cron.unschedule('khaikhai-automation');`. The jobs are sa
 
 ## 4. Making someone an admin
 Roles are changed on `/app/admin/users` by a super admin (audited). The very first super admin has to be set in the
-SQL Editor: `insert into public.user_roles (user_id, role) values ('<user uuid>', 'super_admin');`
+SQL Editor (the account must already exist — sign up on the site first):
+
+```sql
+insert into public.user_roles (user_id, role)
+select id, 'super_admin' from auth.users where email = 'you@example.com'
+on conflict do nothing;
+```
+
+Then sign out and sign in again. Check: `select u.email, r.role from public.user_roles r join auth.users u on u.id = r.user_id;`
 
 ## 4b. Editing site text (CMS)
 `/app/admin/content` (platform admin or super admin): search any text, edit English and Bengali, Save. It is live within
 about 30 seconds — no code change or deploy. "Back to default" removes the edit. Keep words in {braces} unchanged.
 Who can do what: **super admin** = everything (roles, commission/settings, housekeeping, content, moderation);
 **platform admin** = content, kitchen moderation, disputes, compliance review, users (view), reports, audit log.
+
+## 4c. Site photos (CMS) and analytics
+`/app/admin/images` (platform admin or super admin): each photo slot shows the current picture; choose a JPEG / PNG /
+WebP (≤ 5 MB) and **Upload and replace**, or **Back to default**. Live within about 30 seconds. Use photos you own or
+have a licence for; our own photos show chicken, mutton, fish or vegetarian dishes (content policy). Needs migration `0029`.
+`/app/admin/analytics` (admin.reports.view): orders and sign-ups per day, monthly sales per currency, CSV downloads.
 
 ## 5. MCP (connecting other AI tools)
 Users create a personal access token on `/app/ai-assistant/connect` and point their MCP client at

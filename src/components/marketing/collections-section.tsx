@@ -12,10 +12,12 @@ import { localized } from "@/features/marketplace/format";
 import { listCuisines } from "@/server/catalog/queries";
 import { InteractiveCard } from "./interactive-card";
 import Image from "next/image";
+import { getImageResolver } from "@/server/cms/images";
 import { CUISINE_PHOTOS, KITCHEN_BANNERS, SAMPLE_CHEF_KITCHEN } from "@/content/site-photos";
 
 /** §3.3 item 8 — cultural collections (DB-driven with static fallback) + labelled sample chef profiles. */
 export async function CollectionsSection() {
+  const img = await getImageResolver();
   const [t, tc, locale, dbCuisines] = await Promise.all([
     getTranslations("home.collections"),
     getTranslations("common"),
@@ -68,7 +70,7 @@ export async function CollectionsSection() {
                   <div aria-hidden className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-secondary">
                     {CUISINE_PHOTOS[c.key] ? (
                       <div className="absolute inset-0 transition-transform duration-700 ease-out motion-safe:group-hover:scale-110">
-                        <ParallaxImage src={CUISINE_PHOTOS[c.key].src} sizes="16rem" className="size-full" amount={8} />
+                        <ParallaxImage src={img(CUISINE_PHOTOS[c.key].src)} sizes="16rem" className="size-full" amount={8} />
                       </div>
                     ) : null}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />

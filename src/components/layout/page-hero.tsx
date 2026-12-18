@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Container } from "@/components/layout/container";
+import { getImageResolver } from "@/server/cms/images";
 import { PhotoBanner } from "@/components/marketing/photo-banner";
 import { GoldRule } from "@/components/motion/gold-rule";
 import { SplitHeadline } from "@/components/motion/split-headline";
@@ -31,7 +32,7 @@ export async function PageHero({
     <section className={cn("grain relative isolate overflow-hidden bg-ink pt-28 pb-14 text-cream lg:pt-36 lg:pb-20", className)}>
       {photo ? (
         <>
-          <PhotoBanner src={photo} className="opacity-45" />
+          <PhotoBanner src={(await getImageResolver())(photo)} className="opacity-45" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-ink from-25% via-ink/85 to-ink/40" />
         </>
       ) : null}

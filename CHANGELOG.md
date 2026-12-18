@@ -4,6 +4,15 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Site photos CMS, analytics, AI allergen suggestions (2026-12-18, local; migration 0029 NOT live yet)
+- **`/app/admin/images`**: swap the hero-dish and homepage / page-header photos without code (`0029 image_overrides`,
+  public `site-images` bucket, admin.content.manage, audited, old file removed); pages fall back to bundled photos.
+- **`/app/admin/analytics`**: daily orders / completed / cancelled / sign-ups (7 / 30 / 90 days) and monthly gross sales per
+  currency as accessible bar charts (tooltips + table view); CSV export of both (`0029 admin_daily_stats`, admin.reports.view).
+- **Allergen suggestions + Gemini**: when a key is set and the user opted in, Gemini adds likely allergens (quoted as data,
+  output limited to the 14 keys, daily AI quota); otherwise the built-in word check alone, with a note saying so.
+- Docs: how to create the first super admin (OPERATIONS §4).
+
 ### Dish-showcase hero, circle cursor, allergen suggestions (2026-12-18, local; no migrations)
 - **Hero rebuilt** as a pinned scroll showcase of five home dishes: round dish frame, giant outline word, name and
   line per dish, accent colour that follows the dish, and a 3D ingredient ring that bursts between dishes (R3F).

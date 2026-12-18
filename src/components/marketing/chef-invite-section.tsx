@@ -8,9 +8,11 @@ import { SplitHeadline } from "@/components/motion/split-headline";
 import Image from "next/image";
 import { MediaReveal } from "@/components/motion/media-reveal";
 import { SITE_PHOTOS } from "@/content/site-photos";
+import { getImageResolver } from "@/server/cms/images";
 
 /** §3.3 item 13 — chef onboarding invitation. */
 export async function ChefInviteSection() {
+  const img = await getImageResolver();
   const t = await getTranslations("home.chefInvite");
   const points = t.raw("points") as string[];
   return (
@@ -20,7 +22,7 @@ export async function ChefInviteSection() {
           <div aria-hidden className="absolute inset-0 rounded-full bg-highlight/30 blur-3xl" />
           <MediaReveal className="relative size-full rounded-[2.5rem] shadow-lift ring-8 ring-background">
             <div aria-hidden className="absolute inset-0">
-              <Image src={SITE_PHOTOS["chef-invite"].src} alt="" fill sizes="(min-width: 1024px) 28rem, 90vw" className="object-cover" />
+              <Image src={img(SITE_PHOTOS["chef-invite"].src)} alt="" fill sizes="(min-width: 1024px) 28rem, 90vw" className="object-cover" />
             </div>
           </MediaReveal>
         </div>

@@ -236,12 +236,14 @@ Built 2026-12-16 (`0027`), kept simple at the owner's request.
 - [x] In-app notifications `/app/notifications` (new order, order status, refund requested / decided, kitchen status, document expiry) via triggers · [ ] preferences, email / SMS (no provider configured)
 - [x] Automation `run_automation()`: approval expiry, 180-day chat retention, document-expiry reminders (once a month), notification cleanup; "Run now" for super admins; daily schedule = owner enables pg_cron (docs/OPERATIONS.md) · [ ] retries / execution table (not needed for these idempotent jobs)
 - [x] User data export `/app/data-export` (own rows only, JSON) · [ ] self-service account deletion (contact for now), session management
-- [ ] Per-admin orders / catering browser, platform settings editor beyond commission, analytics charts + CSV export (revenue table exists) — refinement candidates
+- [x] Analytics `/app/admin/analytics` (2026-12-18, `0029 admin_daily_stats`): orders / completed / cancelled / sign-ups per day (7 / 30 / 90 days), monthly gross sales per currency, CSV export (daily + monthly) via a permission-checked route
+- [ ] Per-admin orders / catering browser, platform settings editor beyond commission — refinement candidates
 - [x] Tests: `tests/db/governance-ops.test.ts` (moderation, disputes, notification privacy, automation permission + idempotent reminders, overview gating)
 
 ## CMS (owner request 2026-12-16)
 - [x] `/app/admin/content`: every site text (en + bn) editable without code; search, section filter, "only edited", back to default; placeholders protected; live within ~30 s; audited (`0028 content_overrides`, `admin.content.manage` → platform_admin + super_admin; super_admin additionally roles, settings, commission)
-- [ ] Images / photos are still chosen in code (`src/content/site-photos.ts`) — refinement candidate
+- [x] `/app/admin/images` (2026-12-18, `0029 image_overrides` + public `site-images` bucket): swap the 5 hero-dish photos and every homepage / page-header photo; upload (JPEG/PNG/WebP ≤ 5 MB, sniffed) or back to default; audited · **needs `0029` applied by the owner**
+- [x] Dish editor "Suggest allergens": built-in word check (en / Banglish / bn) + Gemini when configured and the user opted in (daily AI quota); suggestions only
 
 ## Phase 6 — Demo & documentation (§22–24)
 - [x] Synthetic marketplace seed (`npm run db:seed`, existing) + demo accounts (`npm run db:demo`: demo customer + demo chef managing the sample kitchen) — owner runs both

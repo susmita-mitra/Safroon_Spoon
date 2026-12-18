@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { ArrowRight, ChefHat } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HERO_DISHES } from "@/content/hero-dishes";
+import { getImageResolver } from "@/server/cms/images";
 import { HeroStage } from "./hero-stage";
 
 /**
@@ -13,6 +14,7 @@ import { HeroStage } from "./hero-stage";
 export async function HeroSection() {
   const t = await getTranslations("home.hero");
   const tb = await getTranslations("brand");
+  const img = await getImageResolver();
   // Two balanced lines: split after the comma when there is one, else before the last word.
   const title = t("title");
   const comma = title.indexOf(",");
@@ -27,6 +29,7 @@ export async function HeroSection() {
       labels={{ eyebrow: t("eyebrow"), scroll: t("scrollHint"), listLabel: t("listLabel") }}
       dishes={HERO_DISHES.map((d) => ({
         ...d,
+        photo: img(d.photo, `hero-dish-${d.key}`),
         name: t(`dishes.${d.key}.name`),
         word: t(`dishes.${d.key}.word`),
         line: t(`dishes.${d.key}.line`),

@@ -6,16 +6,18 @@ import { Container, Eyebrow } from "@/components/layout/container";
 import { Reveal } from "@/components/motion/reveal";
 import { SplitHeadline } from "@/components/motion/split-headline";
 import { SITE_PHOTOS } from "@/content/site-photos";
+import { getImageResolver } from "@/server/cms/images";
 import { PhotoBanner } from "./photo-banner";
 
 /** §3.3 item 10 — catering promotion. */
 export async function CateringSection() {
+  const img = await getImageResolver();
   const t = await getTranslations("home.catering");
   const events = t.raw("events") as string[];
   return (
     <section aria-labelledby="catering-title" className="relative overflow-hidden bg-surface-inverse py-24 text-surface-inverse-foreground lg:py-32">
       {/* Event photo with a dark scrim so the light text keeps AA contrast. */}
-      <PhotoBanner src={SITE_PHOTOS.catering.src} priority={false} />
+      <PhotoBanner src={img(SITE_PHOTOS.catering.src)} priority={false} />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-surface-inverse from-35% via-surface-inverse/90 to-surface-inverse/45" />
       <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-24 size-[36rem] rounded-full bg-[radial-gradient(closest-side,rgb(245_178_61/0.22),transparent)]" />
       <Container className="relative">

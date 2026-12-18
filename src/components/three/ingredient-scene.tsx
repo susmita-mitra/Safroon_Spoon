@@ -118,6 +118,9 @@ export default function IngredientScene({
       frameloop={active ? "always" : "never"}
       onCreated={() => onReady()}
       style={{ pointerEvents: "none" }}
+      // The canvas never takes clicks; it reads the pointer from the page for the parallax.
+      eventSource={document.body}
+      eventPrefix="client"
     >
       <ambientLight intensity={0.8} />
       <directionalLight position={[3, 5, 6]} intensity={2} color="#fff6e8" />
