@@ -26,7 +26,7 @@ export async function InfoPage({
   const p = SITE_PHOTOS[photo];
   return (
     <>
-      <PageHero eyebrow={t("eyebrow")} title={t("title")} subtitle={t("intro")} photo={p.src} credit={p} />
+      <PageHero eyebrow={t("eyebrow")} title={t("title")} subtitle={t("intro")} photo={p.src} />
       <section className="bg-background py-16">
         <Container className="max-w-5xl">
           <ol className="grid gap-5 md:grid-cols-2">

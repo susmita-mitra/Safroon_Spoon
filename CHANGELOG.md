@@ -4,6 +4,21 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Dish-showcase hero, circle cursor, allergen suggestions (2026-12-18, local; no migrations)
+- **Hero rebuilt** as a pinned scroll showcase of five home dishes: round dish frame, giant outline word, name and
+  line per dish, accent colour that follows the dish, and a 3D ingredient ring that bursts between dishes (R3F).
+  Each dish has an optional `video` slot (`src/content/hero-dishes.ts`) for scroll-scrubbed clips later.
+  Replaces the burger / pizza / sushi scene. Headline gradient now loops through lavender, pink, peach and periwinkle.
+- **Circle cursor** on marketing pages: small spinning gradient ring + dot, grows over links and buttons; text
+  fields keep the I-beam; normal cursor on touch and under reduced motion. Food trail kept.
+- **Delivery scene**: a real road under the route; the scooter's heading is now computed in the scene's own space
+  (`lookAt` took a world point while the stage is rotated and scaled, so it pointed off the road, worst on phones).
+- **Allergen suggestions** in the dish editor: "Suggest allergens" reads name, description and ingredients
+  (English, Banglish, Bengali), shows the word behind each hint, and adds them only when the kitchen taps Add.
+  Deterministic, works without Gemini (`src/features/menu/allergen-hints.ts`, unit-tested).
+- **Photo credits removed** from the UI (Unsplash / Pexels licences need no attribution; source records stay in
+  `src/content/*-photos.ts`). "Sample photo, not from this kitchen" labels stay.
+
 ### Landing redesign (2026-12-18, local; no migrations)
 - **Purple / lavender / white** palette site-wide (contrast pairs re-asserted).
 - **Cinematic 3D hero**: chicken burger, pizza and sushi (procedural R3F) float around a gradient sans headline,

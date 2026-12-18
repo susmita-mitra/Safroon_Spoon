@@ -2,18 +2,16 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { ArrowRight, ChefHat } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { HERO_DISHES } from "@/content/hero-dishes";
 import { HeroStage } from "./hero-stage";
 
-const CHAPTERS = ["story", "collections", "discovery", "catering", "how", "trust", "chef"] as const;
-
 /**
- * §3.3 items 1–6: full-screen cinematic hero — a 3D chicken burger, pizza and sushi
- * floating around a big gradient headline, the pitch and CTAs in a glass card, chapter links.
- * Motion lives in HeroStage.
+ * §3.3 items 1–6: full-screen cinematic hero — a pinned, scroll-driven showcase of home
+ * kitchen dishes (photo now, scrubbed video later) with a 3D ingredient ring, a giant
+ * rolling word, the gradient headline, pitch and CTAs. Motion lives in HeroStage.
  */
 export async function HeroSection() {
   const t = await getTranslations("home.hero");
-  const tc = await getTranslations("home.city");
   const tb = await getTranslations("brand");
   // Two balanced lines: split after the comma when there is one, else before the last word.
   const title = t("title");
@@ -26,11 +24,16 @@ export async function HeroSection() {
       line1={line1}
       line2={line2}
       accent={tb("tagline")}
-      labels={{ eyebrow: t("eyebrow"), cities: t("cities"), scroll: t("scrollHint"), chaptersLabel: tc("chaptersLabel") }}
-      chapters={CHAPTERS.map((k) => ({ href: `#${k}-title`, label: tc(`chapters.${k}`) }))}
+      labels={{ eyebrow: t("eyebrow"), scroll: t("scrollHint"), listLabel: t("listLabel") }}
+      dishes={HERO_DISHES.map((d) => ({
+        ...d,
+        name: t(`dishes.${d.key}.name`),
+        word: t(`dishes.${d.key}.word`),
+        line: t(`dishes.${d.key}.line`),
+      }))}
     >
-      <p className="text-base leading-relaxed text-cream-muted">{t("subtitle")}</p>
-      <div className="mt-5 flex flex-wrap gap-3">
+      <p className="text-base leading-relaxed text-cream-muted max-lg:hidden">{t("subtitle")}</p>
+      <div className="flex flex-wrap gap-3 max-lg:justify-center lg:mt-5">
         <Button asChild size="lg" className="h-12 rounded-full bg-saffron px-6 text-base text-night hover:bg-gold-soft">
           <Link href="/discover">
             {t("ctaDiscover")}

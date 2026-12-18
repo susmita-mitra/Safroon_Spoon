@@ -449,6 +449,7 @@ html.lenis body {
 :lang(bn) .kk-hero-title {
   font-family: var(--font-sans);
 }
+/* The gradient repeats once across its 200% width, so sliding it by half loops seamlessly. */
 @keyframes kk-grad-shift {
   from { background-position: 0% 50%; }
   to { background-position: 100% 50%; }
@@ -457,12 +458,16 @@ html.lenis body {
    (no JS / reduced motion) — clipping both would paint a ghost copy mid-animation. */
 .kk-hero-grad,
 .kk-hero-line:not(:has(.kk-hero-grad)) {
-  background-image: linear-gradient(100deg, #faf7ff 0%, #c4a8ff 30%, #f0abfc 55%, #ddd0fa 80%, #faf7ff 100%);
-  background-size: 300% 100%;
+  background-image: linear-gradient(
+    90deg,
+    #c4a8ff 0%, #f0abfc 10%, #fdba74 20%, #faf7ff 30%, #a5b4fc 40%,
+    #c4a8ff 50%, #f0abfc 60%, #fdba74 70%, #faf7ff 80%, #a5b4fc 90%, #c4a8ff 100%
+  );
+  background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: kk-grad-shift 9s ease-in-out infinite alternate;
+  animation: kk-grad-shift 6s linear infinite;
 }
 
 /* ---------- Header nav hover: text roll + gradient underline ---------- */
@@ -502,4 +507,29 @@ html.lenis body {
 @media (prefers-reduced-motion: reduce) {
   .kk-nav-roll-copy { display: none; }
   .kk-nav-link:is(:hover, :focus-visible) .kk-nav-roll > span:first-child { transform: none; }
+}
+
+/* Circle cursor (FoodCursor): gradient ring, slowly spinning; fills softly over links. */
+.kk-cursor-ring {
+  background: conic-gradient(from 0deg, #9b5cf0, #f0abfc, #c4a8ff, #9b5cf0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+  animation: kk-cursor-spin 2.4s linear infinite;
+}
+[data-hot] > .kk-cursor-ring {
+  mask: radial-gradient(farthest-side, rgb(0 0 0 / 0.28) calc(100% - 2px), #000 calc(100% - 2px));
+}
+@keyframes kk-cursor-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+/* Circle cursor (FoodCursor): hide the native arrow, keep the I-beam on text fields. */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.kk-cursor-on,
+  html.kk-cursor-on * {
+    cursor: none;
+  }
+  html.kk-cursor-on :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"]), textarea, [contenteditable="true"]) {
+    cursor: text;
+  }
 }

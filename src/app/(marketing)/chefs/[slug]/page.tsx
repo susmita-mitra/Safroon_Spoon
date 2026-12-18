@@ -117,12 +117,7 @@ export default async function KitchenPage({ params }: PageProps<"/chefs/[slug]">
           ) : null}
           {banner ? (
             <p className="mt-6 text-xs text-cream-muted">
-              {t.rich("kitchen.photoCredit", {
-                name: banner.photographer,
-                source: banner.source,
-                author: (chunks) => <a href={banner.photographerUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-cream">{chunks}</a>,
-                site: (chunks) => <a href={banner.photoUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-cream">{chunks}</a>,
-              })}
+              {t("kitchen.photoCredit")}
             </p>
           ) : null}
           {kitchen.temporarilyClosed ? (

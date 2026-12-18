@@ -42,6 +42,8 @@ describe("warm palette contrast", () => {
     ["hero grad #c4a8ff on night-2", "#c4a8ff", NIGHT2, 4.5],
     ["hero grad #f0abfc on night-2", "#f0abfc", NIGHT2, 4.5],
     ["hero grad #ddd0fa on night-2", "#ddd0fa", NIGHT2, 4.5],
+    ["hero grad #fdba74 on night-2", "#fdba74", NIGHT2, 4.5],
+    ["hero grad #a5b4fc on night-2", "#a5b4fc", NIGHT2, 4.5],
     // Emerald & Gold luxe (2026-12-10)
     ["cream on ink", "#faf7ff", "#120a20", 4.5],
     ["cream-muted on ink", "#d9cff0", "#120a20", 4.5],

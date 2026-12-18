@@ -19,7 +19,7 @@ export default async function DemoPage() {
   const p = SITE_PHOTOS["hero-a"];
   return (
     <>
-      <PageHero eyebrow={t("eyebrow")} title={t("title")} subtitle={t("intro")} photo={p.src} credit={p} />
+      <PageHero eyebrow={t("eyebrow")} title={t("title")} subtitle={t("intro")} photo={p.src} />
       <section className="bg-background py-16">
         <Container className="max-w-3xl space-y-6">
           <ul className="list-disc space-y-2 ps-5 text-lg text-foreground/80">

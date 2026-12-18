@@ -2,12 +2,13 @@
 
 import { useId, useState, useTransition, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { CheckCircle2, Loader2, Plus, Trash2 } from "lucide-react";
+import { CheckCircle2, Loader2, Plus, Sparkles, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { FormAlert } from "@/features/auth/components/form-bits";
+import { suggestAllergens, type AllergenHint } from "../allergen-hints";
 import { saveMenuItemAction, type MenuFormState, type MenuItemInput } from "../actions";
 import { cn } from "@/lib/utils";
 
@@ -82,6 +83,12 @@ export function MenuItemForm({
   const [ingredientsText, setIngredientsText] = useState(initial.ingredients.join(", "));
   const [pending, start] = useTransition();
   const [state, setState] = useState<MenuFormState | null>(null);
+  const [hints, setHints] = useState<AllergenHint[] | null>(null);
+  const allergenLabel = (key: string) => allergens.find((a) => a.key === key)?.label ?? key;
+  const suggest = () => {
+    const text = [v.name, v.nameBn, v.description, v.descriptionBn, ingredientsText].join("\n");
+    setHints(suggestAllergens(text, allergens.map((a) => a.key), v.allergens));
+  };
   const set = <K extends keyof MenuItemInput>(k: K, val: MenuItemInput[K]) => {
     setState(null);
     setV((p) => ({ ...p, [k]: val }));
@@ -177,6 +184,39 @@ export function MenuItemForm({
         <Chips legend={t("dietary")} options={dietary} value={v.dietary} onChange={(x) => set("dietary", x)} />
         <p className="text-xs text-muted-foreground">{t("declaredNote")}</p>
         <Field label={t("ingredients")} hint={t("ingredientsHint")}>{(id, d) => <Textarea id={id} aria-describedby={d} value={ingredientsText} rows={2} onChange={(e) => { setState(null); setIngredientsText(e.target.value); }} className="rounded-xl bg-card text-base" />}</Field>
+        <div className="space-y-3 rounded-2xl bg-background p-4 ring-1 ring-border">
+          <Button type="button" variant="outline" size="sm" onClick={suggest} className="rounded-full">
+            <Sparkles aria-hidden className="size-4" /> {t("suggestAllergens")}
+          </Button>
+          <div role="status" className="space-y-2 text-sm">
+            {hints === null ? null : hints.length === 0 ? (
+              <p>{t("suggestNone")}</p>
+            ) : (
+              <>
+                <p className="font-semibold">{t("suggestFound")}</p>
+                <ul className="flex flex-wrap gap-2">
+                  {hints.map((h) => (
+                    <li key={h.key} className="rounded-full bg-accent px-3 py-1 text-accent-foreground">
+                      {allergenLabel(h.key)} <span className="text-muted-foreground">· “{h.because}”</span>
+                    </li>
+                  ))}
+                </ul>
+                <Button
+                  type="button"
+                  size="sm"
+                  className="rounded-full"
+                  onClick={() => {
+                    set("allergens", [...new Set([...v.allergens, ...hints.map((h) => h.key)])]);
+                    setHints([]);
+                  }}
+                >
+                  <Plus aria-hidden className="size-4" /> {t("suggestAdd")}
+                </Button>
+              </>
+            )}
+          </div>
+          <p className="text-xs text-muted-foreground">{t("suggestNote")}</p>
+        </div>
       </section>
 
       <section aria-labelledby="mi-pre" className="space-y-4 rounded-3xl bg-card p-6 ring-1 ring-border">

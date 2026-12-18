@@ -138,35 +138,7 @@ export default async function DishPage({ params }: PageProps<"/food/[slug]">) {
           </MediaReveal>
           <figcaption className="mt-2 text-center text-xs text-muted-foreground">
             {photo
-              ? t.rich(
-                  photo.match === "exact"
-                    ? "dish.photoCredit"
-                    : "dish.photoCreditRepresentative",
-                  {
-                    name: photo.photographer,
-                    source: photo.source,
-                    author: (chunks) => (
-                      <a
-                        href={photo.photographerUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline underline-offset-2 hover:text-foreground"
-                      >
-                        {chunks}
-                      </a>
-                    ),
-                    site: (chunks) => (
-                      <a
-                        href={photo.photoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline underline-offset-2 hover:text-foreground"
-                      >
-                        {chunks}
-                      </a>
-                    ),
-                  },
-                )
+              ? t(photo.match === "exact" ? "dish.photoCredit" : "dish.photoCreditRepresentative")
               : ownPhoto
                 ? t("dish.kitchenPhoto")
                 : t("dish.illustration")}

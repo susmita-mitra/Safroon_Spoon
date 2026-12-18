@@ -47,7 +47,7 @@ export default async function ChefsPage({ searchParams }: PageProps<"/chefs">) {
 
   return (
     <>
-      <PageHero eyebrow={t("chefs.eyebrow")} title={t("chefs.title")} subtitle={t("chefs.subtitle")} photo={SITE_PHOTOS["story-cook"].src} credit={SITE_PHOTOS["story-cook"]}>
+      <PageHero eyebrow={t("chefs.eyebrow")} title={t("chefs.title")} subtitle={t("chefs.subtitle")} photo={SITE_PHOTOS["story-cook"].src}>
           <Form action="/chefs" role="search" className="mt-8 flex max-w-3xl flex-wrap gap-2">
             <label htmlFor="chefs-q" className="sr-only">{t("chefs.searchLabel")}</label>
             <div className="relative min-w-60 flex-1">

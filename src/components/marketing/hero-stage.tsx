@@ -1,28 +1,51 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { MEDIA, ScrollTrigger, SplitText, gsap, useGSAP } from "@/components/motion/gsap";
+import Image from "next/image";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { MEDIA, SplitText, gsap, useGSAP } from "@/components/motion/gsap";
 import { qualityTier, readCapabilitySignals, type QualityTier } from "@/lib/motion/capability";
 import { cn } from "@/lib/utils";
 
 // three/R3F live in their own chunk, fetched only on capable devices.
-const FoodScene = dynamic(() => import("@/components/three/food-scene"), { ssr: false, loading: () => null });
+const IngredientScene = dynamic(() => import("@/components/three/ingredient-scene"), { ssr: false, loading: () => null });
 
-export interface HeroChapter {
-  href: string;
-  label: string;
+export interface HeroStageDish {
+  key: string;
+  name: string;
+  word: string;
+  line: string;
+  photo: string;
+  focus: string;
+  accent: string;
+  video?: string;
 }
 
 /**
- * Homepage hero: a 3D chicken burger, pizza and sushi float around a big centred
- * gradient headline (react-three-fiber owns the canvas; the food follows the pointer),
- * a glass card with the pitch + CTAs, and chapter links. GSAP owns every DOM element.
- *   - load: headline words rise (SplitText, words — Bengali-safe), the rest fades up,
- *     timed against the CSS intro curtain (not hydration);
- *   - scroll: the food spins and drifts apart (ScrollTrigger progress → the canvas) and
- *     the headline lifts away.
- * Without WebGL / with reduced motion: no canvas — the page is complete without it.
+ * The dish media slot. Today: the photo in a round frame. Later: when a dish has a
+ * scroll-scrubbed `video`, render it here instead (same box) — nothing else changes.
+ */
+function DishMedia({ dish, priority }: { dish: HeroStageDish; priority: boolean }) {
+  return (
+    <Image
+      src={dish.photo}
+      alt=""
+      fill
+      priority={priority}
+      sizes="(min-width: 1024px) 34vw, 70vw"
+      className="object-cover"
+      style={{ objectPosition: dish.focus }}
+    />
+  );
+}
+
+/**
+ * Homepage hero — a pinned, scroll-driven dish showcase (dark, cinematic):
+ *   - scroll (motion OK): the hero pins while it steps through the dishes; each change
+ *     zooms/rotates the next photo in, rolls a giant outline word behind it, swaps the
+ *     name + counter, shifts the accent glow, and bursts the 3D ingredient ring;
+ *   - load: headline words rise (SplitText), the rest fades up — timed to the curtain.
+ * Reduced motion / no JS: no pin, the first dish shows, everything is readable.
  */
 export function HeroStage({
   line1,
@@ -30,20 +53,21 @@ export function HeroStage({
   accent,
   children,
   labels,
-  chapters,
+  dishes,
 }: {
   line1: string;
   line2: string;
   accent: string;
   children: ReactNode; // subtitle + CTAs
-  labels: { eyebrow: string; cities: string; scroll: string; chaptersLabel: string };
-  chapters: HeroChapter[];
+  labels: { eyebrow: string; scroll: string; listLabel: string };
+  dishes: HeroStageDish[];
 }) {
   const ref = useRef<HTMLElement>(null);
   const progress = useRef(0);
   const [tier, setTier] = useState<QualityTier>("static");
   const [inView, setInView] = useState(true);
   const [ready, setReady] = useState(false);
+  const n = dishes.length;
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time client capability probe
@@ -59,17 +83,9 @@ export function HeroStage({
     () => {
       const root = ref.current;
       if (!root) return;
-      const st = ScrollTrigger.create({
-        trigger: root,
-        start: "top top",
-        end: "bottom top",
-        onUpdate: (self) => { progress.current = self.progress; },
-      });
       const mm = gsap.matchMedia();
       mm.add(MEDIA.motionOk, () => {
-        // The CSS curtain runs from page load, this code at hydration (later on slow
-        // networks). Time the entrance against the curtain; if it is long gone the hero
-        // is already on screen, so do not hide it again.
+        // --- Entrance, timed against the CSS curtain (not hydration). ---
         const curtain = document.querySelector(".kk-intro")?.getAnimations()[0];
         const elapsed = Number(curtain?.currentTime ?? 0) / 1000;
         const late = curtain?.playState === "finished" || elapsed > 2.4;
@@ -77,20 +93,56 @@ export function HeroStage({
           ? []
           : gsap.utils.toArray<HTMLElement>("[data-hero-line]").map((el) => SplitText.create(el, { type: "words", mask: "words", wordsClass: "kk-hero-grad", aria: "none" }));
         if (!late) {
-          const tl = gsap.timeline({ delay: Math.max(0, 1.35 - elapsed), defaults: { ease: "expo.out" } });
-          splits.forEach((s, i) => tl.from(s.words, { yPercent: 115, rotate: 3, duration: 1.2, stagger: 0.07 }, i * 0.12));
-          tl.fromTo("[data-hero-accent]", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.2, ease: "power3.inOut" }, 0.7)
+          const intro = gsap.timeline({ delay: Math.max(0, 1.35 - elapsed), defaults: { ease: "expo.out" } });
+          splits.forEach((s, i) => intro.from(s.words, { yPercent: 115, rotate: 3, duration: 1.2, stagger: 0.07 }, i * 0.12));
+          intro
+            .fromTo("[data-dish-frame]", { scale: 0.6, rotate: -40, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 1.4 }, 0.1)
+            .fromTo("[data-dish-word='0']", { xPercent: 20, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, duration: 1.4 }, 0.2)
+            .fromTo("[data-hero-accent]", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.2, ease: "power3.inOut" }, 0.7)
             .from("[data-hero-fade]", { opacity: 0, y: 18, duration: 0.9, stagger: 0.08 }, 0.5);
         }
-        // Scroll: the headline lifts away. Explicit start values so the intro's hidden
-        // "from" state is never recorded as the scroll start.
-        const lift = gsap.timeline({ scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: 0.6 } });
-        lift.fromTo("[data-hero-title]", { yPercent: 0, opacity: 1 }, { yPercent: -35, opacity: 0.2, ease: "none", immediateRender: false }, 0);
-        return () => splits.forEach((s) => s.revert());
+
+        // --- Pinned dish sequence. ---
+        const photos = gsap.utils.toArray<HTMLElement>("[data-dish-photo]");
+        const words = gsap.utils.toArray<HTMLElement>("[data-dish-word]");
+        const infos = gsap.utils.toArray<HTMLElement>("[data-dish-info]");
+        const dots = gsap.utils.toArray<HTMLElement>("[data-dish-dot]");
+        const seq = gsap.timeline({
+          defaults: { ease: "power2.inOut", duration: 1 },
+          scrollTrigger: {
+            trigger: root,
+            start: "top top",
+            end: () => `+=${window.innerHeight * (n - 1) * 0.85}`,
+            pin: true,
+            scrub: 0.7,
+            onUpdate: (self) => {
+              progress.current = self.progress * (n - 1);
+              const active = Math.round(self.progress * (n - 1));
+              dots.forEach((d, i) => d.toggleAttribute("data-active", i === active));
+            },
+          },
+        });
+        for (let i = 1; i < n; i++) {
+          const at = i - 1;
+          seq
+            .fromTo(photos[i - 1], { scale: 1, rotate: 0, autoAlpha: 1 }, { scale: 1.25, rotate: 40, autoAlpha: 0, immediateRender: false }, at)
+            .fromTo(photos[i], { scale: 0.55, rotate: -70, autoAlpha: 0 }, { scale: 1, rotate: 0, autoAlpha: 1, immediateRender: false }, at)
+            .fromTo(words[i - 1], { xPercent: 0, autoAlpha: 1 }, { xPercent: -35, autoAlpha: 0, immediateRender: false }, at)
+            .fromTo(words[i], { xPercent: 35, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, immediateRender: false }, at)
+            .fromTo(infos[i - 1], { yPercent: 0, autoAlpha: 1 }, { yPercent: -60, autoAlpha: 0, duration: 0.5, immediateRender: false }, at)
+            .fromTo(infos[i], { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.5, immediateRender: false }, at + 0.5)
+            .to(root, { "--dish-accent": dishes[i].accent }, at);
+        }
+        // A little hold on the last dish before the page moves on.
+        seq.to({}, { duration: 0.35 });
+        return () => {
+          splits.forEach((s) => s.revert());
+          dots.forEach((d, i) => d.toggleAttribute("data-active", i === 0));
+        };
       });
-      return () => { st.kill(); mm.revert(); };
+      return () => mm.revert();
     },
-    { scope: ref },
+    { scope: ref, dependencies: [n] },
   );
 
   const label = "text-[11px] font-bold tracking-[0.22em] text-cream-muted uppercase";
@@ -100,62 +152,89 @@ export function HeroStage({
       aria-labelledby="hero-title"
       data-gsap="hero-stage"
       data-quality={tier}
-      className="relative isolate min-h-svh overflow-hidden bg-[radial-gradient(ellipse_at_50%_62%,#2b1850_0%,#160c29_50%,#0b0614_100%)] text-cream"
+      style={{ "--dish-accent": dishes[0]?.accent } as CSSProperties}
+      className="relative isolate h-svh min-h-[38rem] overflow-hidden bg-[#0b0614] text-cream"
     >
-      {tier !== "static" ? (
-        <div aria-hidden className={cn("absolute inset-0 transition-opacity duration-cinematic", ready ? "opacity-100" : "opacity-0")}>
-          <FoodScene tier={tier} active={inView} progress={progress} onReady={() => setReady(true)} />
-        </div>
-      ) : null}
-      {/* Shade the bottom so the card always reads over the 3D food. */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_60%,rgb(11_6_20/0.75)_100%)]" />
+      {/* Accent glow behind the dish — follows the current dish colour. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_55%,color-mix(in_oklab,var(--dish-accent)_32%,transparent)_0%,transparent_55%)]" />
 
-
-      <div className="relative mx-auto flex min-h-svh max-w-7xl flex-col px-4 pt-24 pb-8 sm:px-6 lg:px-8 lg:pt-28">
-        <div data-hero-title className="text-center">
-          <p data-hero-fade className={label}>
-            {labels.eyebrow}
-            <span className="hidden sm:inline">
-              <span aria-hidden className="mx-2 text-gold">·</span> {labels.cities}
-            </span>
+      {/* Giant rolling word (decorative). */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[55%]">
+        {dishes.map((d, i) => (
+          <p
+            key={d.key}
+            data-dish-word={i}
+            className={cn(
+              "absolute inset-x-0 -translate-y-1/2 text-center text-[clamp(5rem,21vw,22rem)] leading-none font-extrabold tracking-[-0.04em] whitespace-nowrap uppercase",
+              "text-transparent [-webkit-text-stroke:1.5px_color-mix(in_oklab,var(--word-accent)_50%,transparent)]",
+              i > 0 && "invisible opacity-0",
+            )}
+            style={{ "--word-accent": d.accent } as CSSProperties}
+          >
+            {d.word}
           </p>
-          <h1 id="hero-title" className="kk-hero-title relative mt-5 text-[clamp(2.7rem,7.2vw,6.75rem)] leading-[0.98] font-semibold tracking-[-0.035em]">
+        ))}
+      </div>
+
+      <div className="relative mx-auto grid h-full max-w-7xl grid-rows-[auto_1fr_auto] px-4 pt-20 pb-6 sm:px-6 lg:grid-cols-[1fr_minmax(0,34vw)_1fr] lg:grid-rows-1 lg:items-center lg:gap-8 lg:px-8 lg:pt-20 lg:pb-10">
+        {/* Left: headline + pitch */}
+        <div className="relative z-10 text-center lg:text-left">
+          <p data-hero-fade className={label}>{labels.eyebrow}</p>
+          <h1 id="hero-title" className="kk-hero-title mt-3 text-[clamp(2.1rem,4.4vw,4.4rem)] leading-[1] font-semibold tracking-[-0.035em]">
             <span data-hero-line="1" className="kk-hero-line block pb-[0.06em]">{line1}</span>{" "}
             <span data-hero-line="2" className="kk-hero-line block pb-[0.06em]">{line2}</span>
           </h1>
-          <p data-hero-accent lang="bn" className="mx-auto mt-3 w-fit rotate-[-4deg] font-bengali-display text-[clamp(1.4rem,2.6vw,2.4rem)] text-gold-soft">
+          <p data-hero-accent lang="bn" className="mt-2 w-fit rotate-[-4deg] font-bengali-display text-[clamp(1.2rem,2vw,1.9rem)] text-gold-soft max-lg:mx-auto">
             {accent}
           </p>
+          <div data-hero-fade className="mt-6 hidden lg:block">{children}</div>
         </div>
 
-        {/* Room for the food on small screens (the canvas sits behind everything). */}
-        <div aria-hidden className="h-56 flex-1 sm:h-72" />
-
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div data-hero-fade className="max-w-md rounded-2xl border border-cream/15 bg-ink/70 p-6 backdrop-blur-md">
-            {children}
+        {/* Centre: the dish + 3D ingredient ring */}
+        <div className="relative mx-auto aspect-square w-[min(66vw,40svh)] self-center lg:w-full lg:max-w-[30rem]">
+          {tier !== "static" ? (
+            <div aria-hidden className={cn("absolute -inset-[60%] transition-opacity duration-cinematic", ready ? "opacity-100" : "opacity-0")}>
+              <IngredientScene tier={tier} active={inView} progress={progress} onReady={() => setReady(true)} />
+            </div>
+          ) : null}
+          <div data-dish-frame className="absolute inset-0 overflow-hidden rounded-full shadow-[0_40px_120px_-30px_var(--dish-accent)] ring-[10px] ring-white/10">
+            {dishes.map((d, i) => (
+              <div key={d.key} data-dish-photo={i} className={cn("absolute inset-0", i > 0 && "invisible opacity-0")}>
+                <DishMedia dish={d} priority={i === 0} />
+              </div>
+            ))}
           </div>
-
-          <nav aria-label={labels.chaptersLabel} data-hero-fade className="hidden lg:block lg:text-right">
-            <ul className="flex flex-col gap-2.5">
-              {chapters.map((c) => (
-                <li key={c.href}>
-                  <a href={c.href} className="group inline-flex flex-row-reverse items-center gap-3 text-sm text-cream-muted transition-colors hover:text-cream">
-                    <span aria-hidden className="h-px w-8 bg-cream/30 transition-all group-hover:w-12 group-hover:bg-gold-soft" />
-                    {c.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
         </div>
 
-        <div className="mt-6 flex items-center justify-between gap-4">
-          <a data-hero-fade href="#story-title" className={`${label} inline-flex items-center gap-2 hover:text-cream hover:underline`}>
-            {labels.scroll} <span aria-hidden>↓</span>
-          </a>
+        {/* Right: counter + dish name (decorative; the list below is for screen readers) */}
+        <div className="relative z-10 text-center lg:text-right">
+          <div aria-hidden className="relative h-[5.5rem] lg:h-[9rem]">
+            {dishes.map((d, i) => (
+              <div key={d.key} data-dish-info={i} className={cn("absolute inset-0", i > 0 && "invisible opacity-0")}>
+                <p className="font-mono text-sm tracking-[0.2em] text-cream-muted">
+                  <span className="text-[var(--word-accent)]" style={{ "--word-accent": d.accent } as CSSProperties}>{String(i + 1).padStart(2, "0")}</span> / {String(n).padStart(2, "0")}
+                </p>
+                <p className="mt-2 text-[clamp(1.3rem,2.4vw,2.4rem)] leading-tight font-semibold">{d.name}</p>
+                <p className="mt-1 text-sm text-cream-muted lg:text-base">{d.line}</p>
+              </div>
+            ))}
+          </div>
+          <ul className="sr-only" aria-label={labels.listLabel}>
+            {dishes.map((d) => <li key={d.key}>{d.name} — {d.line}</li>)}
+          </ul>
+          <div aria-hidden className="mt-3 flex justify-center gap-2 lg:justify-end">
+            {dishes.map((d, i) => (
+              <span key={d.key} data-dish-dot data-active={i === 0 ? "" : undefined} className="h-1.5 w-1.5 rounded-full bg-cream/30 transition-all duration-300 data-[active]:w-6 data-[active]:bg-cream" />
+            ))}
+          </div>
+          {/* CTAs on small screens (the pitch card is desktop-only) */}
+          <div data-hero-fade className="mt-4 lg:hidden">{children}</div>
         </div>
       </div>
+
+      <a data-hero-fade href="#story-title" className={`${label} absolute bottom-5 left-1/2 hidden -translate-x-1/2 items-center gap-2 hover:text-cream hover:underline lg:inline-flex`}>
+        {labels.scroll} <span aria-hidden>↓</span>
+      </a>
     </section>
   );
 }

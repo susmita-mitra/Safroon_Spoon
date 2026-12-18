@@ -1,6 +1,4 @@
 import type { ReactNode } from "react";
-import { getTranslations } from "next-intl/server";
-import type { SitePhoto } from "@/content/site-photos";
 import { Container } from "@/components/layout/container";
 import { PhotoBanner } from "@/components/marketing/photo-banner";
 import { GoldRule } from "@/components/motion/gold-rule";
@@ -17,7 +15,6 @@ export async function PageHero({
   title,
   subtitle,
   photo,
-  credit,
   children,
   className,
   lang,
@@ -26,8 +23,6 @@ export async function PageHero({
   title: string;
   subtitle?: ReactNode;
   photo?: string | null;
-  /** The photo's licence credit (Unsplash / Pexels), shown small under the hero copy. */
-  credit?: SitePhoto | null;
   children?: ReactNode;
   className?: string;
   lang?: string;
@@ -50,22 +45,7 @@ export async function PageHero({
         </SplitHeadline>
         {subtitle ? <div className="mt-4 max-w-2xl text-lg text-cream-muted">{subtitle}</div> : null}
         {children}
-        {photo && credit ? <PhotoCredit credit={credit} /> : null}
       </Container>
     </section>
-  );
-}
-
-async function PhotoCredit({ credit }: { credit: SitePhoto }) {
-  const t = await getTranslations("common");
-  return (
-    <p className="mt-8 text-xs text-cream-muted">
-      {t.rich("photoCredit", {
-        name: credit.photographer,
-        source: credit.source,
-        author: (chunks) => <a href={credit.photographerUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-cream">{chunks}</a>,
-        site: (chunks) => <a href={credit.photoUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-cream">{chunks}</a>,
-      })}
-    </p>
   );
 }

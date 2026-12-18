@@ -28,7 +28,7 @@ export default async function CateringPage() {
   ];
   return (
     <>
-      <PageHero eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} photo={photo.src} credit={photo}>
+      <PageHero eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} photo={photo.src}>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild size="lg" className="rounded-full bg-gold px-6 text-ink hover:bg-gold-soft">
             <Link href="#kitchens">{t("browse")}<ArrowRight aria-hidden className="size-4" /></Link>

@@ -11,7 +11,6 @@ import { DeliverySection } from "@/components/marketing/delivery-section";
 import { TrustSection } from "@/components/marketing/trust-section";
 import { ChefInviteSection } from "@/components/marketing/chef-invite-section";
 import { FinalCtaSection } from "@/components/marketing/final-cta-section";
-import { PhotoCredits } from "@/components/marketing/photo-credits";
 import { CRAVINGS, STORY_CHAPTERS } from "@/content/home";
 import { CRAVING_PHOTOS, STORY_PHOTOS } from "@/content/site-photos";
 
@@ -52,7 +51,6 @@ export default async function HomePage() {
       <TrustSection />
       <ChefInviteSection />
       <FinalCtaSection />
-      <PhotoCredits />
     </>
   );
 }

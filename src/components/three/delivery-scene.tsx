@@ -79,20 +79,33 @@ function Scooter() {
 function Rider({ progress }: { progress: RefObject<number> }) {
   const ref = useRef<THREE.Group>(null);
   const pos = useMemo(() => new THREE.Vector3(), []);
-  const ahead = useMemo(() => new THREE.Vector3(), []);
+  const tangent = useMemo(() => new THREE.Vector3(), []);
   const shown = useRef(0);
   useFrame(({ clock }) => {
     const g = ref.current;
     if (!g) return;
     // Ease towards the scroll position so the ride stays smooth on jumpy wheels.
     shown.current += ((progress.current ?? 0) - shown.current) * 0.08;
-    const u = Math.min(0.999, Math.max(0, shown.current));
+    const u = Math.min(1, Math.max(0, shown.current));
     ROUTE.getPointAt(u, pos);
-    ROUTE.getPointAt(Math.min(1, u + 0.01), ahead);
+    ROUTE.getTangentAt(u, tangent);
     g.position.set(pos.x, Math.abs(Math.sin(clock.elapsedTime * 10)) * 0.015, pos.z);
-    g.lookAt(ahead.x, 0, ahead.z);
+    // Heading in the Stage's own (local) space. Object3D.lookAt() takes a WORLD point,
+    // and the Stage is rotated and scaled (smaller on phones), so lookAt pointed the
+    // scooter off the road. The model faces +z, hence atan2(x, z).
+    g.rotation.set(0, Math.atan2(tangent.x, tangent.z), 0);
   });
   return <group ref={ref}><Scooter /></group>;
+}
+
+/** The road itself: a tube along the route, squashed flat into a ribbon. */
+function Road() {
+  const geometry = useMemo(() => new THREE.TubeGeometry(ROUTE, 160, 0.34, 10, false), []);
+  return (
+    <mesh geometry={geometry} scale={[1, 0.04, 1]} position={[0, 0.012, 0]}>
+      <meshStandardMaterial color="#cdbdf2" roughness={0.9} />
+    </mesh>
+  );
 }
 
 function RouteDots() {
@@ -105,7 +118,7 @@ function RouteDots() {
     const p = new THREE.Vector3();
     for (let i = 0; i < count; i++) {
       ROUTE.getPointAt(i / (count - 1), p);
-      d.position.set(p.x, 0.02, p.z);
+      d.position.set(p.x, 0.03, p.z);
       d.updateMatrix();
       mesh.setMatrixAt(i, d.matrix);
     }
@@ -128,6 +141,7 @@ function Stage({ progress }: { progress: RefObject<number> }) {
         <circleGeometry args={[4.6, 64]} />
         <meshStandardMaterial color="#efe7ff" emissive="#e4d8ff" emissiveIntensity={0.55} roughness={0.95} />
       </mesh>
+      <Road />
       <RouteDots />
       <group position={[-3.6, 0, 0.6]} rotation={[0, 0.5, 0]}><House wall="#faf7ff" roof="#9b5cf0" chimney /></group>
       <group position={[3.5, 0, -1.9]} rotation={[0, -0.4, 0]}><House wall="#faf7ff" roof="#e879f9" /></group>

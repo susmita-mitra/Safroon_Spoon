@@ -86,7 +86,7 @@ export default async function DiscoverPage({ searchParams }: PageProps<"/discove
 
   return (
     <>
-      <PageHero eyebrow={t("discover.eyebrow")} title={t("discover.title")} subtitle={t("discover.subtitle")} photo={SITE_PHOTOS["hero-b"].src} credit={SITE_PHOTOS["hero-b"]}>
+      <PageHero eyebrow={t("discover.eyebrow")} title={t("discover.title")} subtitle={t("discover.subtitle")} photo={SITE_PHOTOS["hero-b"].src}>
           <div className="mt-8 max-w-2xl">
             <SearchForm filters={filters} />
           </div>

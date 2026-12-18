@@ -50,8 +50,7 @@
     "synthetic": "Synthetic demo data",
     "sample": "Sample profile",
     "estimate": "Estimate",
-    "backHome": "Back to home",
-    "photoCredit": "Photo · <author>{name}</author> on <site>{source}</site>"
+    "backHome": "Back to home"
   },
   "footer": {
     "label": "Footer",
@@ -76,18 +75,34 @@
       "ctaDiscover": "Discover food",
       "ctaChef": "Become a chef",
       "scrollHint": "Scroll to explore",
-      "cities": "Dhaka · London · Toronto"
-    },
-    "city": {
-      "chaptersLabel": "Jump to a section",
-      "chapters": {
-        "story": "Story",
-        "collections": "Collections",
-        "discovery": "Cravings",
-        "catering": "Catering",
-        "how": "How it works",
-        "trust": "Trust",
-        "chef": "For chefs"
+      "cities": "Dhaka · London · Toronto",
+      "listLabel": "Dishes from our home kitchens",
+      "dishes": {
+        "kacchi": {
+          "name": "Mutton kacchi biryani",
+          "word": "Biryani",
+          "line": "Sealed and slow-cooked on dum, Old Dhaka style."
+        },
+        "bhuna": {
+          "name": "Chicken bhuna",
+          "word": "Bhuna",
+          "line": "Spices fried down until the oil separates."
+        },
+        "ilish": {
+          "name": "Shorshe ilish",
+          "word": "Ilish",
+          "line": "Hilsa in mustard — the Bengali classic."
+        },
+        "mandi": {
+          "name": "Lamb mandi",
+          "word": "Mandi",
+          "line": "Smoky rice and tender lamb, Yemeni style."
+        },
+        "firni": {
+          "name": "Shahi firni",
+          "word": "Firni",
+          "line": "Cool rice pudding set in clay bowls."
+        }
       }
     },
     "story": {
@@ -287,10 +302,6 @@
       "body": "Find a cook near you, or become the cook your neighbourhood talks about.",
       "ctaDiscover": "Discover food",
       "ctaChef": "Become a chef"
-    },
-    "credits": {
-      "title": "Photo credits ({count})",
-      "note": "Food photos are free-licence stock photography from Unsplash and Pexels, used to illustrate cuisines and the sample kitchens. They are not photos of dishes from kitchens on KhaiKhai."
     },
     "marquee": {
       "label": "Dishes cooking in our kitchens"
@@ -553,7 +564,7 @@
       "cuisines": "Cuisines",
       "uncategorised": "More dishes",
       "reopens": "reopens {date}",
-      "photoCredit": "Banner: sample photo, not this kitchen · <author>{name}</author> on <site>{source}</site>"
+      "photoCredit": "Banner: sample photo, not from this kitchen."
     },
     "dish": {
       "illustration": "Illustrated preview — photos coming soon",
@@ -582,8 +593,8 @@
       "visitKitchen": "Visit kitchen",
       "moreFromKitchen": "More from {kitchen}",
       "breadcrumb": "Breadcrumb",
-      "photoCredit": "Sample photo, not from this kitchen · <author>{name}</author> on <site>{source}</site>",
-      "photoCreditRepresentative": "Representative photo of a similar dish, not from this kitchen · <author>{name}</author> on <site>{source}</site>",
+      "photoCredit": "Sample photo, not from this kitchen.",
+      "photoCreditRepresentative": "Representative photo of a similar dish, not from this kitchen.",
       "kitchenPhoto": "Photo from the kitchen"
     },
     "chefs": {
@@ -1144,6 +1155,11 @@
         "declaredNote": "These are your declarations — customers rely on them, so keep them accurate.",
         "ingredients": "Ingredients",
         "ingredientsHint": "Separate with commas.",
+        "suggestAllergens": "Suggest allergens",
+        "suggestFound": "Possible allergens, from the words in this dish:",
+        "suggestNone": "No common allergens found in the name, description or ingredients. Still check your recipe.",
+        "suggestAdd": "Add these to the allergen list",
+        "suggestNote": "Suggestions only, read from the name, description and ingredients. Check your real recipe — the kitchen is responsible for allergen labels.",
         "preorder": "Preorder rules",
         "preorderOn": "This dish needs a preorder",
         "preorderHint": "Set extra notice, an order deadline, which days it's made, and a daily limit.",

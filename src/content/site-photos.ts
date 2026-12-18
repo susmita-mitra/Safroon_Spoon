@@ -94,13 +94,3 @@ export const SAMPLE_CHEF_KITCHEN: Readonly<Record<string, string>> = {
 /** Optional photo lookup (e.g. catering, added once a verified photo exists). */
 export const sitePhoto = (key: string): SitePhoto | null => (SITE_PHOTOS as Record<string, SitePhoto>)[key] ?? null;
 
-/** Every photo used on the homepage, de-duplicated, for the credits list. */
-export function homepagePhotoCredits(): SitePhoto[] {
-  const all = [
-    ...Object.values(SITE_PHOTOS).filter((p) => !p.src.includes("/banner-")),
-    ...Object.values(CUISINE_PHOTOS),
-    ...Object.values(CRAVING_PHOTOS),
-    ...Object.values(SAMPLE_CHEF_KITCHEN).map((slug) => KITCHEN_BANNERS[slug]).filter(Boolean),
-  ];
-  return [...new Map(all.map((p) => [p.src, p])).values()];
-}

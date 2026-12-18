@@ -100,7 +100,7 @@ export default async function CateringRequestPage({ searchParams }: PageProps<"/
 
   return (
     <>
-      <PageHero eyebrow={t("eyebrow")} title={kitchen ? t("titleFor", { kitchen: kitchen.name }) : t("title")} subtitle={t("intro")} photo={photo.src} credit={photo} />
+      <PageHero eyebrow={t("eyebrow")} title={kitchen ? t("titleFor", { kitchen: kitchen.name }) : t("title")} subtitle={t("intro")} photo={photo.src} />
       <Container className="py-14">{body}</Container>
     </>
   );
