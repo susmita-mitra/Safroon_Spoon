@@ -242,7 +242,7 @@ Built 2026-12-16 (`0027`), kept simple at the owner's request.
 
 ## CMS (owner request 2026-12-16)
 - [x] `/app/admin/content`: every site text (en + bn) editable without code; search, section filter, "only edited", back to default; placeholders protected; live within ~30 s; audited (`0028 content_overrides`, `admin.content.manage` → platform_admin + super_admin; super_admin additionally roles, settings, commission)
-- [x] `/app/admin/images` (2026-12-18, `0029 image_overrides` + public `site-images` bucket): swap the 5 hero-dish photos and every homepage / page-header photo; upload (JPEG/PNG/WebP ≤ 5 MB, sniffed) or back to default; audited · **needs `0029` applied by the owner**
+- [x] `/app/admin/images` (2026-12-18, `0029 image_overrides` + public `site-images` bucket): swap the 5 hero-dish photos and every homepage / page-header photo; upload (JPEG/PNG/WebP ≤ 5 MB, sniffed) or back to default; audited · `0029` live (probe 2026-12-18)
 - [x] Dish editor "Suggest allergens": built-in word check (en / Banglish / bn) + Gemini when configured and the user opted in (daily AI quota); suggestions only
 
 ## Phase 6 — Demo & documentation (§22–24)

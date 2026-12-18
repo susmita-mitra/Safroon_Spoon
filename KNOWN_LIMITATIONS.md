@@ -81,8 +81,8 @@ Last updated: 2026-12-09 (Phase 2 · Milestone 5 + landing redesign, local only)
   were read on each photo page on 2026-12-09; re-check before any commercial launch.
 
 ## Infrastructure blockers
-- **Migration `0029` (site photos CMS + analytics) is built locally but NOT live** until the owner runs
-  `supabase/combined/apply.sql`. Until then the site shows the bundled photos and `/app/admin/analytics` says it is unavailable.
+- **Migration `0029` (site photos CMS + analytics) is live** (owner applied 2026-12-18; read-only probe: `image_overrides` readable,
+  `admin_daily_stats` exists and refuses anon). First super admin created by the owner 2026-12-18.
 - **Owner checklist (2026-12-16):** ~~apply 0025–0027~~ (done 2026-12-16); optionally
   `npm run db:seed` + set `DEMO_PASSWORD` + `npm run db:demo`; enable pg_cron for daily housekeeping; rotate the
   Gemini key that was shared in chat (and the Supabase secret key if it was ever shared); choose an email provider (SMTP)

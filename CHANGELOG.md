@@ -10,7 +10,7 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 - Kept on purpose: `KHAIKHAI_LOCALE` cookie (keeps users' language), `khaikhai-audit` hash salt (audit continuity), `kk-` CSS,
   demo account emails, migration comments, the verbatim master prompt.
 
-### Site photos CMS, analytics, AI allergen suggestions (2026-12-18, local; migration 0029 NOT live yet)
+### Site photos CMS, analytics, AI allergen suggestions (2026-12-18; migration 0029 live since 2026-12-18, probe-confirmed)
 - **`/app/admin/images`**: swap the hero-dish and homepage / page-header photos without code (`0029 image_overrides`,
   public `site-images` bucket, admin.content.manage, audited, old file removed); pages fall back to bundled photos.
 - **`/app/admin/analytics`**: daily orders / completed / cancelled / sign-ups (7 / 30 / 90 days) and monthly gross sales per
