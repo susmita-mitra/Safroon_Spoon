@@ -22,15 +22,12 @@ export const DEFAULT_REGION: RegionConfig = {
   addressFormat: "bd",
 };
 
-/** Starter set; additional regions are added via platform settings. */
-export const SUPPORTED_REGIONS: readonly RegionConfig[] = [
-  DEFAULT_REGION,
-  { country: "GB", name: "United Kingdom", defaultCurrency: "GBP", timeZone: "Europe/London", formatLocale: "en-GB", addressFormat: "generic" },
-  { country: "US", name: "United States", defaultCurrency: "USD", timeZone: "America/New_York", formatLocale: "en-US", addressFormat: "generic" },
-  { country: "CA", name: "Canada", defaultCurrency: "CAD", timeZone: "America/Toronto", formatLocale: "en-CA", addressFormat: "generic" },
-  { country: "AE", name: "United Arab Emirates", defaultCurrency: "AED", timeZone: "Asia/Dubai", formatLocale: "en-AE", addressFormat: "generic" },
-  { country: "AU", name: "Australia", defaultCurrency: "AUD", timeZone: "Australia/Sydney", formatLocale: "en-AU", addressFormat: "generic" },
-];
+/**
+ * Bangladesh only, prices in Taka (owner decision 2026-12-18). The money and
+ * address code still handles other ISO codes, so adding a region back later is
+ * a one-line change here plus platform_settings.regions.catalog.
+ */
+export const SUPPORTED_REGIONS: readonly RegionConfig[] = [DEFAULT_REGION];
 
 /** The eight administrative divisions of Bangladesh (districts are seeded data). */
 export const BD_DIVISIONS = [

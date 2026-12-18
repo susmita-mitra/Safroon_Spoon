@@ -15,10 +15,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("newTitle"), robots: { index: false } };
 }
 
-export default async function NewAddressPage() {
-  const session = await requireUser("/app/addresses/new");
+export default async function NewAddressPage({ searchParams }: { searchParams: Promise<{ from?: string | string[] }> }) {
+  // Only one place may ask to come back here after saving: checkout (fixed allowlist, no open redirect).
+  const fromCheckout = (await searchParams).from === "checkout";
+  const session = await requireUser(fromCheckout ? "/app/addresses/new?from=checkout" : "/app/addresses/new");
   const [t, ta, locale] = await Promise.all([getTranslations("customers.addresses"), getTranslations("customers"), getLocale()]);
-  const back = { href: "/app/addresses", label: t("back") };
+  const back = fromCheckout ? { href: "/checkout", label: t("backToCheckout") } : { href: "/app/addresses", label: t("back") };
   if (!can(session.roles, "addresses.manage")) {
     return (
       <AccountShell title={t("newTitle")} back={back}>
@@ -48,6 +50,7 @@ export default async function NewAddressPage() {
     <AccountShell title={t("newTitle")} back={back}>
       <AddressForm
         id={null}
+        returnTo={fromCheckout ? "/checkout" : "/app/addresses"}
         divisions={districtOptions(divisions, locale)}
         isCurrentDefault={false}
         initial={{

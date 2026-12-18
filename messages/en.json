@@ -75,7 +75,7 @@
       "ctaDiscover": "Discover food",
       "ctaChef": "Become a chef",
       "scrollHint": "Scroll to explore",
-      "cities": "Dhaka · London · Toronto",
+      "cities": "Dhaka · Chattogram · Sylhet",
       "listLabel": "Dishes from our home kitchens",
       "dishes": {
         "kacchi": {
@@ -633,6 +633,7 @@
     },
     "addresses": {
       "title": "Your addresses",
+      "backToCheckout": "Back to checkout",
       "newTitle": "Add an address",
       "editTitle": "Edit address",
       "back": "Back to your addresses",
@@ -691,7 +692,9 @@
         "remove": "Remove pin",
         "mapLabel": "Map: tap to place your delivery pin",
         "hint": "Tap the map or drag the pin to your door. Map data © OpenStreetMap contributors.",
-        "geoError": "We couldn't get your location. Allow location access or place the pin by hand.",
+        "geoError": "We couldn't get your location. Check that location is on for this device, or place the pin by hand on the map.",
+        "geoDenied": "Location access is blocked. Allow location for this site in your browser (the icon next to the address bar), or place the pin by hand on the map.",
+        "geoInsecure": "Your browser only shares location on a secure (https) or localhost link. Place the pin by hand on the map instead.",
         "pinned": "Pinned at {lat}, {lng}",
         "noPin": "No pin yet — the written address will be used.",
         "openInMap": "Open pin in OpenStreetMap"

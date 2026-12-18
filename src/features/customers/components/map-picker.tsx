@@ -32,21 +32,24 @@ export function MapPicker({ pin, countryCode, onChange }: { pin: Pin | null; cou
   const t = useTranslations("customers.addresses.map");
   const [open, setOpen] = useState(pin !== null);
   const [locating, setLocating] = useState(false);
-  const [geoError, setGeoError] = useState(false);
+  const [geoError, setGeoError] = useState<null | "geoInsecure" | "geoDenied" | "geoError">(null);
 
   const locate = () => {
-    if (!("geolocation" in navigator)) return setGeoError(true);
+    // Browsers only share location on https or localhost: a phone opening http://192.168.x.x gets nothing.
+    if (!window.isSecureContext) return setGeoError("geoInsecure");
+    if (!("geolocation" in navigator)) return setGeoError("geoError");
     setLocating(true);
-    setGeoError(false);
+    setGeoError(null);
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         setLocating(false);
         setOpen(true);
         onChange({ lat: pos.coords.latitude, lng: pos.coords.longitude });
       },
-      () => {
+      (err) => {
         setLocating(false);
-        setGeoError(true);
+        setOpen(true);
+        setGeoError(err.code === err.PERMISSION_DENIED ? "geoDenied" : "geoError");
       },
       { enableHighAccuracy: true, timeout: 10_000 },
     );
@@ -82,7 +85,7 @@ export function MapPicker({ pin, countryCode, onChange }: { pin: Pin | null; cou
       ) : null}
       <p role="status" className="text-sm">
         {geoError ? (
-          <span className="font-medium text-destructive">{t("geoError")}</span>
+          <span className="font-medium text-destructive">{t(geoError)}</span>
         ) : pin ? (
           <span className="text-foreground/80">{t("pinned", { lat: pin.lat.toFixed(5), lng: pin.lng.toFixed(5) })}</span>
         ) : (

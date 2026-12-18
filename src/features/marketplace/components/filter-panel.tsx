@@ -120,17 +120,21 @@ export function FilterPanel({
 
       <fieldset className="space-y-2">
         <legend className="text-sm font-bold tracking-wide">{t("priceRange")}</legend>
-        <label htmlFor={`${uid}-cur`} className="sr-only">
-          {t("currency")}
-        </label>
-        <select id={`${uid}-cur`} name="currency" defaultValue={filters.currency ?? ""} className={selectCls}>
-          <option value="">{t("currencyAny")}</option>
-          {facets.currencies.map((c) => (
-            <option key={c} value={c}>
-              {c}
-            </option>
-          ))}
-        </select>
+        {facets.currencies.length > 1 ? (
+          <>
+            <label htmlFor={`${uid}-cur`} className="sr-only">
+              {t("currency")}
+            </label>
+            <select id={`${uid}-cur`} name="currency" defaultValue={filters.currency ?? ""} className={selectCls}>
+              <option value="">{t("currencyAny")}</option>
+              {facets.currencies.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </>
+        ) : null /* one currency (Taka): price bounds default to it */}
         <div className="grid grid-cols-2 gap-2">
           {(["min", "max"] as const).map((k) => (
             <div key={k} className="space-y-1">

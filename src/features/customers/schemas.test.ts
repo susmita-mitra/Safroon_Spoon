@@ -41,15 +41,15 @@ describe("addressSchema", () => {
     expect(r).toMatchObject({ phone: "", area: "", isDefault: false, countryCode: "BD" });
   });
 
-  it("requires a district in Bangladesh and a city elsewhere", () => {
+  it("requires a district in Bangladesh", () => {
     expect(issues({ ...base, districtKey: "" })).toEqual({ districtKey: "districtRequired" });
     expect(issues({ ...base, districtKey: "Dhaka; drop" })).toEqual({ districtKey: "districtRequired" });
-    expect(issues({ ...base, countryCode: "GB", districtKey: "" })).toEqual({ city: "required" });
-    expect(addressSchema.safeParse({ ...base, countryCode: "GB", city: "London" }).success).toBe(true);
   });
 
   it("only accepts supported countries", () => {
     expect(issues({ ...base, countryCode: "ZZ" })).toHaveProperty("countryCode");
+    // Bangladesh only (Taka only, owner decision 2026-12-18).
+    expect(issues({ ...base, countryCode: "GB", city: "London" })).toHaveProperty("countryCode");
   });
 
   it("validates phone numbers and lengths", () => {

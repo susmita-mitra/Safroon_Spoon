@@ -151,7 +151,7 @@ describe("search_dishes — filters combine", () => {
   it("kitchen filter scopes to one kitchen", async () => {
     const rows = await search({ kitchen: "mama-ades-pot", limit: 48 });
     expect(rows.length).toBe(4);
-    expect(rows.every((r) => r.currency === "CAD")).toBe(true);
+    expect(rows.every((r) => r.currency === "BDT")).toBe(true);
   });
 
   it("availability filter uses computed availability, never raw stock", async () => {
@@ -189,7 +189,7 @@ describe("discover_facets & list_kitchens", () => {
     expect(f.dish_count).toBe(25);
     expect(f.kitchen_count).toBe(6);
     expect(f.cuisines.reduce((s, c) => s + c.count, 0)).toBe(25);
-    expect(f.currencies.map((c) => c.code).sort()).toEqual(["BDT", "CAD", "GBP"]);
+    expect(f.currencies.map((c) => c.code).sort()).toEqual(["BDT"]); // Taka only (owner decision 2026-12-18)
   });
 
   it("lists active kitchens with public dish counts and no private fields", async () => {
@@ -200,7 +200,7 @@ describe("discover_facets & list_kitchens", () => {
     expect(Object.keys(rows[0])).not.toContain("daily_order_limit");
     const levant = await t.as<{ slug: string }>(anon, `select slug from list_kitchens(p_cuisine => 'middle-eastern')`);
     expect(levant.map((r) => r.slug)).toEqual(["linas-levant-table"]);
-    const byCity = await t.as<{ slug: string }>(anon, `select slug from list_kitchens(p_query => 'Toronto')`);
+    const byCity = await t.as<{ slug: string }>(anon, `select slug from list_kitchens(p_query => 'Uttara')`);
     expect(byCity.map((r) => r.slug)).toEqual(["mama-ades-pot"]);
   });
 

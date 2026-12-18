@@ -131,12 +131,12 @@ export function CheckoutForm({
                   <span>{t("sharePhone")}</span>
                 </label>
               ) : null}
-              <Link href="/app/addresses/new" className="inline-block text-sm font-semibold text-primary underline underline-offset-4">{t("addAddress")}</Link>
+              <Link href="/app/addresses/new?from=checkout" className="inline-block text-sm font-semibold text-primary underline underline-offset-4">{t("addAddress")}</Link>
             </>
           ) : (
             <p className="rounded-2xl bg-secondary p-4 text-sm text-secondary-foreground">
               {t("noAddress")}{" "}
-              <Link href="/app/addresses/new" className="font-semibold underline underline-offset-4">{t("addAddress")}</Link>
+              <Link href="/app/addresses/new?from=checkout" className="font-semibold underline underline-offset-4">{t("addAddress")}</Link>
             </p>
           )}
         </section>

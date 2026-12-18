@@ -6,6 +6,7 @@ import type { AuthError } from "@supabase/supabase-js";
 import { publicEnv } from "@/lib/env";
 import { isServiceRoleConfigured } from "@/lib/env.server";
 import { safeNextPath } from "@/lib/auth/redirect";
+import { SUPPORTED_REGIONS } from "@/config/regions";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import {
@@ -154,6 +155,9 @@ export async function resetPasswordAction(input: Fields): Promise<ActionResult> 
 export async function completeOnboardingAction(input: Fields): Promise<ActionResult<{ role: string }>> {
   const parsed = onboardingSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "generic", fieldErrors: fieldErrors(parsed.error.issues) };
+  if (!SUPPORTED_REGIONS.some((r) => r.country === parsed.data.countryCode)) {
+    return { ok: false, error: "generic", fieldErrors: { countryCode: "required" } };
+  }
   const supabase = await createSupabaseServerClient();
   if (!supabase) return { ok: false, error: "notConfigured" };
 

@@ -118,7 +118,7 @@ export default function DesignSystemPage() {
         <ul className="space-y-1 font-mono text-sm">
           <li>{formatMoney(money(125050, "BDT"), "en-GB")} · BDT, en-GB</li>
           <li>{formatMoney(money(125050, "BDT"), "bn-BD")} · BDT, bn-BD</li>
-          <li>{formatMoney(money(1299, "GBP"), "en-GB")} · GBP</li>
+          <li>{formatMoney(money(125000, "BDT"), "en-GB")} · BDT (en)</li>
           <li>{formatMoney(money(1500, "JPY"), "ja-JP")} · JPY (0 minor digits)</li>
         </ul>
       </Section>

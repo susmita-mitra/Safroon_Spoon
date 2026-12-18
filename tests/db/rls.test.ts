@@ -131,9 +131,11 @@ describe("onboarding & tenant isolation", () => {
   });
 
   it("uses configured region defaults and rejects unsupported countries", async () => {
-    const [res] = await t.as<{ r: { business_id: string } }>(U(bob), `select complete_onboarding('home_chef', 'Bob', 'Bob Pot', 'London', 'GB') as r`);
-    const [b] = await t.as<{ currency: string }>(U(bob), `select currency from businesses where id = $1`, [res.r.business_id]);
-    expect(b.currency).toBe("GBP");
+    // Taka only (0030): countries outside Bangladesh are no longer enabled.
+    await expectDenied(t.as(U(bob), `select complete_onboarding('home_chef', 'Bob', 'Bob Pot', 'London', 'GB')`), /not enabled/);
+    const [res] = await t.as<{ r: { business_id: string } }>(U(bob), `select complete_onboarding('home_chef', 'Bob', 'Bob Pot', 'Sylhet', 'BD') as r`);
+    const [b] = await t.as<{ currency: string; time_zone: string }>(U(bob), `select currency, time_zone from businesses where id = $1`, [res.r.business_id]);
+    expect(b).toEqual({ currency: "BDT", time_zone: "Asia/Dhaka" });
     await expectDenied(t.as(U(carol), `select complete_onboarding('caterer', 'Carol', 'Feast', 'X', 'ZZ')`), /not enabled/);
   });
 

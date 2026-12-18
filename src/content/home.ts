@@ -35,8 +35,8 @@ export interface SampleChef {
 
 export const SAMPLE_CHEFS: readonly SampleChef[] = [
   { synthetic: true, id: "s1", name: "Ruma's Kitchen", nameBn: "রুমার রান্নাঘর", city: "Dhaka", cuisine: "bengali", specialty: "Shorshe ilish & bhorta platters", specialtyBn: "সর্ষে ইলিশ ও ভর্তার থালা", initials: "RK" },
-  { synthetic: true, id: "s2", name: "Lina's Levant Table", nameBn: "লিনার লেভান্ট টেবিল", city: "London", cuisine: "middleEastern", specialty: "Mezze boxes for sharing", specialtyBn: "ভাগ করে খাওয়ার মেজে বক্স", initials: "LL" },
-  { synthetic: true, id: "s3", name: "Mama Ade's Pot", nameBn: "মামা আদের হাঁড়ি", city: "Toronto", cuisine: "african", specialty: "Party jollof & suya", specialtyBn: "পার্টি জলোফ ও সুইয়া", initials: "MA" },
+  { synthetic: true, id: "s2", name: "Lina's Levant Table", nameBn: "লিনার লেভান্ট টেবিল", city: "Dhaka", cuisine: "middleEastern", specialty: "Mezze boxes for sharing", specialtyBn: "ভাগ করে খাওয়ার মেজে বক্স", initials: "LL" },
+  { synthetic: true, id: "s3", name: "Mama Ade's Pot", nameBn: "মামা আদের হাঁড়ি", city: "Dhaka", cuisine: "african", specialty: "Party jollof & suya", specialtyBn: "পার্টি জলোফ ও সুইয়া", initials: "MA" },
   { synthetic: true, id: "s4", name: "Chattogram Mezban House", nameBn: "চট্টগ্রাম মেজবান হাউস", city: "Chattogram", cuisine: "bengali", specialty: "Mezbani mutton for events", specialtyBn: "অনুষ্ঠানের মেজবানি খাসির মাংস", initials: "CM" },
 ];
 

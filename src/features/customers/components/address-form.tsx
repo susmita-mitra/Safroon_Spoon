@@ -82,11 +82,14 @@ export function AddressForm({
   initial,
   divisions,
   isCurrentDefault,
+  returnTo = "/app/addresses",
 }: {
   id: string | null;
   initial: AddressInput;
   divisions: DivisionOption[];
   isCurrentDefault: boolean;
+  /** Where to go after a successful save (checkout sends people back to finish the order). */
+  returnTo?: "/app/addresses" | "/checkout";
 }) {
   const t = useTranslations("customers.addresses.form");
   const te = useTranslations("customers.errors");
@@ -119,7 +122,7 @@ export function AddressForm({
       try {
         const res = await saveAddressAction(id, values);
         if (res.ok) {
-          router.push("/app/addresses");
+          router.push(returnTo);
           router.refresh();
           return;
         }

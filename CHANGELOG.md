@@ -4,6 +4,15 @@ All notable changes to KhaiKhai AI. Format: [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Taka only + checkout address fix (2026-12-18; migration 0030 NOT yet applied)
+- **Bangladesh / Taka (BDT) only** (owner decision): onboarding and addresses offer Bangladesh only (code + server check);
+  `0030` trims `platform_settings.regions.catalog` to BD so every new kitchen prices in BDT. The two sample kitchens that were in
+  London (GBP) and Toronto (CAD) are now Dhaka kitchens in BDT (re-run `npm run db:seed` to update the live rows). The currency
+  select on /discover hides when only one currency exists.
+- **Checkout delivery address**: "Add an address" from checkout now returns to checkout after saving (fixed allowlist, no open
+  redirect). "Use my location" now says why it failed: permission blocked, location off, or a non-https link (browsers only share
+  location on https or localhost, so a phone on http://192.168.x.x gets nothing); the map opens so the pin can be placed by hand.
+
 ### Renamed to Saffron Spoon (2026-12-18, owner decision; no migrations)
 - Brand **KhaiKhai AI → Saffron Spoon / স্যাফরন স্পুন** everywhere users see it: wordmark (no AI chip), intro curtain, titles and
   metadata, OG image, manifest, footer, all en/bn copy, AI assistant name and prompt, MCP server name, export file names, brand SVGs.

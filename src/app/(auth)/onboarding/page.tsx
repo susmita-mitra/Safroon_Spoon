@@ -16,7 +16,9 @@ export async function generateMetadata(): Promise<Metadata> {
 async function enabledCountries(locale: string) {
   const supabase = await createSupabaseServerClient();
   const { data } = (await supabase?.from("platform_settings").select("value").eq("key", "regions.catalog").maybeSingle()) ?? {};
-  const codes = data?.value && typeof data.value === "object" ? Object.keys(data.value as object) : SUPPORTED_REGIONS.map((r) => r.country);
+  const allowed = SUPPORTED_REGIONS.map((r) => r.country);
+  const fromDb = data?.value && typeof data.value === "object" ? Object.keys(data.value as object).filter((c) => allowed.includes(c)) : [];
+  const codes = fromDb.length ? fromDb : allowed;
   const names = new Intl.DisplayNames([locale === "bn" ? "bn" : "en"], { type: "region" });
   const sorted = codes.sort((a, b) => (a === DEFAULT_REGION.country ? -1 : b === DEFAULT_REGION.country ? 1 : 0));
   return sorted.map((code) => ({ code, name: names.of(code) ?? code }));
