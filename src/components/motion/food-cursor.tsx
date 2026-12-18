@@ -13,9 +13,7 @@ const INTERACTIVE = "a, button, [role='button'], label, select, summary";
  * Circle cursor (dot + lagging ring) plus a decorative food trail for marketing pages.
  * Mouse / trackpad only (fine pointer), off under reduced motion — the native cursor
  * stays there and on text fields. Never catches clicks, hidden from assistive tech.
- *
- * Decorative cursor trail for marketing pages. Mouse / trackpad only (fine pointer),
- * off under reduced motion, never catches clicks, hidden from assistive tech.
+ * Over links and buttons the ring turns into a filled gradient bubble with an ↗ arrow.
  */
 export function FoodCursor() {
   const layer = useRef<HTMLDivElement>(null);
@@ -101,10 +99,16 @@ export function FoodCursor() {
       <div ref={layer} aria-hidden className="pointer-events-none fixed inset-0 z-[70] overflow-hidden" />
       <div aria-hidden className="pointer-events-none fixed top-0 left-0 z-[71]">
         {/* GSAP moves the outer ring; the inner layer spins its gradient (one owner per element). */}
-        <div ref={ring} className="group/ring invisible absolute top-0 left-0 size-6 transition-[width,height] duration-200 data-[hot]:size-10">
-          <div className="kk-cursor-ring size-full rounded-full transition-opacity group-data-[hot]/ring:opacity-90" />
+        <div ref={ring} className="group/ring invisible absolute top-0 left-0 size-6 transition-[width,height] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] data-[hot]:size-10">
+          {/* On a link / button the bubble slides to the lower right so the link text stays readable. */}
+          <div className="relative size-full transition-[translate] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-data-[hot]/ring:translate-x-6 group-data-[hot]/ring:translate-y-6">
+            <div className="kk-cursor-ring size-full rounded-full" />
+            <svg viewBox="0 0 24 24" className="absolute inset-0 m-auto size-5 scale-0 -rotate-45 text-white opacity-0 transition-[scale,rotate,opacity] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-data-[hot]/ring:scale-100 group-data-[hot]/ring:rotate-0 group-data-[hot]/ring:opacity-100" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M7 17 17 7M8 7h9v9" />
+            </svg>
+          </div>
         </div>
-        <div ref={dot} className="invisible absolute top-0 left-0 size-1.5 rounded-full bg-[linear-gradient(135deg,#9b5cf0,#f0abfc)] transition-opacity data-[hot]:opacity-0" />
+        <div ref={dot} className="invisible absolute top-0 left-0 size-1.5 rounded-full bg-[linear-gradient(135deg,#9b5cf0,#f0abfc)] data-[hot]:scale-150" />
       </div>
     </>
   );

@@ -553,8 +553,14 @@ html.lenis body {
   mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
   animation: kk-cursor-spin 2.4s linear infinite;
 }
-[data-hot] > .kk-cursor-ring {
-  mask: radial-gradient(farthest-side, rgb(0 0 0 / 0.28) calc(100% - 2px), #000 calc(100% - 2px));
+/* Over links / buttons: a filled, glowing gradient bubble (the ↗ arrow sits on top). */
+[data-hot] .kk-cursor-ring {
+  -webkit-mask: none;
+  mask: none;
+  background: conic-gradient(from 0deg, #9b5cf0, #e879f9, #c4a8ff, #9b5cf0);
+  opacity: 0.92;
+  box-shadow: 0 0 18px 2px rgb(196 168 255 / 0.55);
+  animation-duration: 1.6s;
 }
 @keyframes kk-cursor-spin {
   to {
