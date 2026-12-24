@@ -29,7 +29,5 @@ npm run dev                    # http://localhost:3000
 Requirements: Node ≥ 22.12, npm 10. Supabase (free tier) for persistence; Gemini key optional.
 
 ## Documentation
-- [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md) — full product specification (verbatim)
-- [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) — phased strategy and exit criteria
-- [ARCHITECTURE.md](ARCHITECTURE.md) — system design, ADRs, data model, security, AI
-- [CHANGELOG.md](CHANGELOG.md)
+- [TASKS.md](TASKS.md) — status by phase
+- [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) — honest gaps and simulated parts

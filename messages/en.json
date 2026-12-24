@@ -2842,10 +2842,5 @@
       "disabled": "The demo is not available right now.",
       "failed": "Demo sign-in failed. The demo accounts may not be set up yet."
     }
-  },
-  "prompt": {
-    "eyebrow": "For reviewers",
-    "title": "Master build prompt",
-    "intro": "The full product brief this platform was built from, shown word for word."
   }
 }
