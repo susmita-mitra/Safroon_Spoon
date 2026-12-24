@@ -13,8 +13,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     // Generated output — never lint (playwright-report alone holds MBs of bundled JS)
-    // Locally installed third-party Claude skills/agents (gitignored, not project code)
-    ".claude/**",
+    // Local dot-folders (tool caches and editor settings; not project code)
+    ".*/**",
     ".open-next/**",
     ".wrangler/**",
     "playwright-report/**",

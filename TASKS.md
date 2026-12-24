@@ -30,7 +30,7 @@ Spec section references (§) point to [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT
 - [x] Vitest + Playwright configs (desktop, mobile, reduced-motion projects); foundation e2e spec
 - [x] `supabase init` (config.jsonc, project_id `khaikhai-ai`)
 - [x] npm scripts: typecheck, test, test:e2e, verify, check:contrast, db:types, cf:build/preview/deploy
-- [x] CLAUDE.md, IMPLEMENTATION_PLAN.md, TASKS.md, ARCHITECTURE.md, CHANGELOG.md, KNOWN_LIMITATIONS.md
+- [x] IMPLEMENTATION_PLAN.md, TASKS.md, ARCHITECTURE.md, CHANGELOG.md, KNOWN_LIMITATIONS.md
 - [x] Verbatim master prompt saved to docs/MASTER_PROMPT.md
 - [x] Verification: typecheck ✔ lint ✔ unit 17/17 ✔ contrast ✔ production build ✔ (e2e: see CHANGELOG)
 

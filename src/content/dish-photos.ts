@@ -5,7 +5,7 @@
  *  - Free-licence sources only (Unsplash License / Pexels License), self-hosted under
  *    /public/images/dishes, credited on the dish page with a link to the original.
  *  - Every photo was checked by eye: shows the dish (or, when marked "representative",
- *    a close stand-in), and complies with the project content policy (CLAUDE.md rule 11).
+ *    a close stand-in), and complies with the project content policy (project rule 11).
  *  - Only used for sample (`is_demo`) kitchens and labelled "not from this kitchen";
  *    a real chef's listing never shows a stock photo as if it were theirs.
  */

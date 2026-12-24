@@ -7,7 +7,7 @@ Migrations go live only when you run them in the Supabase SQL Editor.
 
 1. `npm run db:combine -- --from 20261215000025` → writes `supabase/combined/apply.sql` (0025 … 0027).
 2. Supabase Dashboard → SQL Editor → paste the file → Run.
-3. Tell Claude, so the docs can be marked "live" after a read-only check.
+3. Tell the developer, so the docs can be marked "live" after a read-only check.
 
 ## 2. Sample data and demo accounts (optional)
 - `npm run db:seed` — fictional sample kitchens (flagged `is_demo`, labelled "Sample"). `--remove` deletes them.

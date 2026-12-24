@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Seed (or remove) the SYNTHETIC marketplace fixture on the configured Supabase
- * project. Audited server path using the service-role key (CLAUDE.md rule 2).
+ * project. Audited server path using the service-role key (project rule 2).
  *
  *   node --env-file=.env.local scripts/seed-marketplace.mjs           # create/update (idempotent)
  *   node --env-file=.env.local scripts/seed-marketplace.mjs --remove  # delete seeded kitchens + owners

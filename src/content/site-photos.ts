@@ -3,7 +3,7 @@ import { DISH_PHOTOS, type DishPhoto } from "./dish-photos";
 /**
  * Homepage and kitchen-banner photographs (Unsplash / Pexels, free licences),
  * self-hosted under /public/images/site and credited on the homepage. Each one was
- * opened and checked by eye: content policy respected (CLAUDE.md rule 11), no identifiable faces, no logos.
+ * opened and checked by eye: content policy respected (project rule 11), no identifiable faces, no logos.
  * Verified 2026-12-09.
  */
 export type SitePhoto = Omit<DishPhoto, "match">;

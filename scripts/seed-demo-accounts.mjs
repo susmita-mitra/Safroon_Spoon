@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Create (or reset) the two SYNTHETIC demo accounts used by /demo. Owner-run, audited,
- * service-role path (CLAUDE.md rule 2). Requires the sample marketplace (`npm run db:seed`).
+ * service-role path (project rule 2). Requires the sample marketplace (`npm run db:seed`).
  *
  *   npm run db:demo              # create/update demo customer + demo chef (password = DEMO_PASSWORD)
  *   npm run db:demo -- --reset   # delete the demo accounts' own activity (orders, carts, chats …)

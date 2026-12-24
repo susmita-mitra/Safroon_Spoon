@@ -183,7 +183,7 @@ dish only through a button + confirmation.
   **`/app/admin/compliance`** (reviewers): queue, decisions with required notes, requirement list editor.
 - Tests: DB `pricing.test.ts` (SQL == TS on 200 random inputs, tenancy, apply/stale/audit) + `compliance.test.ts` (10);
   unit: pricing maths, compliance dates/alerts, document sniffing; E2E `business-tools.spec.ts` (gates, document 404).
-- eslint now ignores the locally installed `.claude/` skills.
+- eslint now ignores local tool folders.
 - Verified: verify ✔ (342 unit) · DB 175 ✔ · build ✔ · E2E business-tools 12/12 + catering 18/18 ✔.
 
 ### Phase 3 · Milestone 3 — event catering (2026-12-10, local; migration live)
@@ -595,7 +595,7 @@ its E2E result and its `business_closures.reason` finding are superseded by this
 - Supabase CLI `supabase init` (`supabase/config.jsonc`).
 - npm scripts: `typecheck`, `test`, `test:e2e`, `verify`, `check:contrast`, `db:types`, `cf:build`, `cf:preview`, `cf:deploy`.
 - Security headers in `next.config.ts` (nosniff, referrer policy, frame options, permissions policy).
-- Project docs: CLAUDE.md, IMPLEMENTATION_PLAN.md, TASKS.md, ARCHITECTURE.md (ADR-001…008), KNOWN_LIMITATIONS.md, docs/MASTER_PROMPT.md (verbatim spec).
+- Project docs: IMPLEMENTATION_PLAN.md, TASKS.md, ARCHITECTURE.md (ADR-001…008), KNOWN_LIMITATIONS.md, docs/MASTER_PROMPT.md (verbatim spec).
 
 #### Changed
 - `@types/node` ^20 → ^22 to satisfy Vitest 5 peer range (runtime is Node 22).

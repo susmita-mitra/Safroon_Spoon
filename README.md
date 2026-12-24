@@ -32,5 +32,4 @@ Requirements: Node ≥ 22.12, npm 10. Supabase (free tier) for persistence; Gemi
 - [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md) — full product specification (verbatim)
 - [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) — phased strategy and exit criteria
 - [ARCHITECTURE.md](ARCHITECTURE.md) — system design, ADRs, data model, security, AI
-- [CLAUDE.md](CLAUDE.md) — engineering rules for contributors and coding agents
 - [CHANGELOG.md](CHANGELOG.md)
